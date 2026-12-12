@@ -1,0 +1,29 @@
+\begin{tikzpicture}[font=\small, line width=0.6pt,
+  no/.pic={\draw (-0.35,0) -- (-0.12,0) (0.12,0) -- (0.35,0); \draw[thick] (-0.12,-0.22) -- (-0.12,0.22) (0.12,-0.22) -- (0.12,0.22);},
+  nc/.pic={\draw (-0.35,0) -- (-0.12,0) (0.12,0) -- (0.35,0); \draw[thick] (-0.12,-0.22) -- (-0.12,0.22) (0.12,-0.22) -- (0.12,0.22) (-0.2,-0.22) -- (0.2,0.22);},
+  coil/.pic={\draw (-0.4,0) -- (-0.2,0) (0.2,0) -- (0.4,0); \draw (0,0) circle (0.2);}]
+ \def\R{10.4}
+ \draw[rail] (0,0.6) -- (0,-5.4); \draw[rail] (\R,0.6) -- (\R,-5.4);
+ \node[above] at (0,0.6) {+24 V}; \node[above] at (\R,0.6) {0 V};
+ % rung 1: L_k = ST_{k-1} * feltétel
+ \draw (0,0) -- (1.5,0) (2.2,0) -- (3.6,0) (4.3,0) -- (8.9,0) (9.7,0) -- (\R,0);
+ \pic at (1.85,0) {no}; \node[above=2mm] at (1.85,0) {$ST_{k-1}$};
+ \pic at (3.95,0) {no}; \node[above=2mm] at (3.95,0) {$S_k$ (feltétel)};
+ \pic at (9.3,0) {coil}; \node[above=2mm] at (9.3,0) {$L_k$};
+ \node[below right, font=\scriptsize, text=tealc] at (4.6,-0.05) {átmenet: kiinduló állapot ÉS feltétel};
+ % rung 2: ST_k = (L_k + ST_k) * not L_{k+1}
+ \draw (0,-1.6) -- (1.5,-1.6) (2.2,-1.6) -- (3.6,-1.6) (4.3,-1.6) -- (8.9,-1.6) (9.7,-1.6) -- (\R,-1.6);
+ \pic at (1.85,-1.6) {no}; \node[above=2mm] at (1.85,-1.6) {$L_k$};
+ \draw (1.0,-1.6) -- (1.0,-2.6) -- (1.5,-2.6) (2.2,-2.6) -- (2.8,-2.6) -- (2.8,-1.6);
+ \fill (1.0,-1.6) circle (1.5pt); \fill (2.8,-1.6) circle (1.5pt);
+ \pic at (1.85,-2.6) {no}; \node[below=2mm] at (1.85,-2.6) {$ST_k$ (öntartás)};
+ \pic at (3.95,-1.6) {nc}; \node[above=2mm] at (3.95,-1.6) {$L_{k+1}$};
+ \pic at (9.3,-1.6) {coil}; \node[above=2mm] at (9.3,-1.6) {$ST_k$};
+ \node[below right, font=\scriptsize, text=tealc, align=left] at (4.6,-1.65) {állapot: beíró $L_k$, öntartó $ST_k$,\\ törlő a következő átmenet $L_{k+1}$};
+ % rung 3: output
+ \draw (0,-4.0) -- (1.5,-4.0) (2.2,-4.0) -- (8.9,-4.0) (9.7,-4.0) -- (\R,-4.0);
+ \pic at (1.85,-4.0) {no}; \node[above=2mm] at (1.85,-4.0) {$ST_k$};
+ \pic at (9.3,-4.0) {coil}; \node[above=2mm] at (9.3,-4.0) {$Y_k$};
+ \node[below right, font=\scriptsize, text=tealc] at (4.6,-4.05) {kimenet: a lépés tevékenysége (szelep)};
+ \node[font=\scriptsize] at (5.2,-5.1) {$L_k=ST_{k-1}\cdot S_k$,\qquad $ST_k=(L_k+ST_k)\cdot\nem{L_{k+1}}$,\qquad $Y_k=ST_k$};
+\end{tikzpicture}

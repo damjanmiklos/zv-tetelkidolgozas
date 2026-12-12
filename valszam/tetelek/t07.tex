@@ -1,0 +1,243 @@
+% =====================================================================
+%  7. TÉTEL – Elégséges statisztika, Rao–Blackwell, Fisher-információ,
+%             konfidenciaintervallum, Fisher–Bartlett
+% =====================================================================
+\clearpage
+\section{Elégséges statisztika, Fisher-információ; konfidenciaintervallumok}
+\label{sec:t7}
+\markboth{7.\ Elégséges stat., konfidenciaintervallum}{}
+
+\begin{tetelszoveg}
+\textbf{7.} Definiálja az elégséges statisztika fogalmát, mutassa be a Rao-Blackwell tétel és a Fisher információ
+használatát! Definiálja a konfidenciaintervallum fogalmát, tulajdonságait, és mutasson néhány példát! Mutassa be
+a Fisher-Bartlett tételt és használatát!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Elégséges statisztika: faktorizációs definíció, példák (Poisson, normális), kapcsolat az ML-lel. (2 perc)
+  \item Rao--Blackwell: torzítatlan \(T\) \(\to\) \(T^*=\E(T\mid S)\) hatásosabb; Poisson-példa \(X_1\to\Xbar\). (2,5 perc)
+  \item Fisher-információ, \(I_n=nI_1\), Cramér--Rao-korlát; Poisson: \(I_1=1/\lambda\) \(\Rightarrow\) \(\Xbar\) hatásos. (3 perc)
+  \item Konfidenciaintervallum definíciója, értelmezése (ábra), tulajdonságai; ismert \(\sigma\) levezetése. (3 perc)
+  \item Fisher--Bartlett tétel \(\to\) \(t\)-alapú intervallum, szórásnégyzetre \(\chi^2\); valószínűségre, ML-alapú
+        aszimptotikus; példa: vércukor. (4,5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Elégséges statisztika}
+% ---------------------------------------------------------------------
+\begin{fontos}[Elégséges statisztika (S3/2)]
+\(X_1,\dots,X_n\) független minta \(\theta\) paraméterű eloszlásból. A \(T\) statisztika \textbf{elégséges}
+\(\theta\)-ra, ha a likelihood-függvény felírható
+\[
+  L_{n,\theta}(X_1,\dots,X_n)=h(X_1,\dots,X_n)\cdot g_\theta\big(T(X_1,\dots,X_n)\big)
+\]
+alakban, ahol \(h\) nem függ \(\theta\)-tól (\emph{faktorizáció}). Szemléletesen: a mintából a \(\theta\)-ra vonatkozó
+teljes információ \(T\)-ben van, a minta többi része már nem mond semmit \(\theta\)-ról.
+\end{fontos}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Poisson:} az összeg (és az átlag) elégséges:\sajatjel{}
+        \(L=\prod_j\frac{\lambda^{X_j}}{X_j!}e^{-\lambda}=\underbrace{\textstyle\prod_j\frac1{X_j!}}_{h}\cdot
+        \underbrace{\lambda^{T}e^{-n\lambda}}_{g_\lambda(T)}\), \(T=\sum_jX_j\).
+  \item \textbf{Normális:} \((\Xbar,s_n)\), vagy \(\big(\sum_jX_j^2,\ \sum_jX_j\big)\) elégséges \(\theta=(m,\sigma)\)-ra.
+  \item Az elégséges statisztika \emph{nem egyértelmű} (bármely invertálható függvénye is az).
+  \item Ha létezik ML-becslés és \(T\) elégséges, akkor az ML-becslés \(u\big(T(X_1,\dots,X_n)\big)\) alakú, azaz az
+        elégséges statisztikából kifejezhető (\(L\) maximumhelye csak \(g_\theta(T)\)-n múlik).
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Rao--Blackwell tétel}
+% ---------------------------------------------------------------------
+\begin{fontos}[Rao--Blackwell tétel (S3/3)]
+Ha \(T\) torzítatlan becslés \(\theta\)-ra és \(S\) elégséges statisztika \(\theta\)-ra, akkor van olyan \(T^*\), hogy
+\(T^*=h(S)\) (az elégséges statisztika függvénye), \(T^*\) torzítatlan \(\theta\)-ra, és \(T^*\) \textbf{hatásosabb}
+\(T\)-nél. Ha \(S\) ráadásul \textbf{teljes} is (minden \(f\)-re \(\E_\theta f(S)=0\ \forall\theta\Rightarrow f(S)=0\)
+majdnem mindenütt), akkor \(T^*\) \textbf{hatásos} becslés.\\
+\emph{Bizonyítás alapja: a feltételes várható érték:} \(T^*=\E(T\mid S)\).
+\end{fontos}
+\begin{sajat}[a bizonyítás vázlata]
+\(T^*=\E(T\mid S)\) nem függ \(\theta\)-tól, mert \(S\) elégséges, így valóban statisztika. Torzítatlan:
+\(\E_\theta T^*=\E_\theta\big(\E(T\mid S)\big)=\E_\theta T=\theta\) (teljes várható érték tétele, \ref{sec:t3}.\ tétel).
+Szórás: \(\Dsz(T)=\E\big(\Dsz(T\mid S)\big)+\Dsz\big(\E(T\mid S)\big)\ge\Dsz(T^*)\).
+\end{sajat}
+\textbf{Használata} (S3/4): torzítatlan becslésből indulva, az elégséges statisztikára feltételes várható értéket
+véve egy kisebb szórású, szintén torzítatlan becslés készíthető. \emph{Poisson, \(\lambda\)-ra:} \(\E_\lambda X_1=\lambda\),
+tehát \(X_1\) torzítatlan (de rossz) becslés; \(\sum_jX_j\) elégséges; \(\E(X_1\mid X_1+\dots+X_n)=\Xbar\) továbbra is
+torzítatlan, de \(D_\lambda(\Xbar)=D_\lambda(X_1)/\sqrt n<D_\lambda(X_1)\). \textbf{Állítás} (S3/3): Poisson- és
+normális eloszlásnál a várható értékre a mintaelemek összege teljes elégséges statisztika, így \(\Xbar\)
+\emph{hatásos} becslés.
+
+% ---------------------------------------------------------------------
+\subsection{Fisher-információ és a Cramér--Rao-egyenlőtlenség}
+% ---------------------------------------------------------------------
+\begin{fontos}[Fisher-információ, Cramér--Rao (S3/5)]
+Egy mintaelem Fisher-információja (\(f_\theta\) a likelihood-függvény, azaz sűrűségfüggvény vagy valószínűség):
+\[
+  I_1(\theta)=\E_\theta\!\left(\Big(\frac{\partial}{\partial\theta}\log f_\theta(X_1)\Big)^{2}\right).
+\]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Regularitási feltételek mellett \(n\) elemű független, azonos eloszlású minta információja
+        \(I_n(\theta)=n\cdot I_1(\theta)\) (az információ additív).
+  \item Ha \(T\) elégséges, akkor \(T(X_1,\dots,X_n)\) Fisher-információja egyenlő a mintáéval (nem vész el információ).
+  \item \textbf{Cramér--Rao-egyenlőtlenség:} ha \(T\) torzítatlan \(\theta\)-ra, akkor
+        \(\displaystyle \Dsz\big(T(\mathbf X)\big)\ge\frac1{I_n(\theta)}=\frac1{nI_1(\theta)}\).
+        Pl.\ feleakkora szóráshoz kb.\ négyszer annyi mintaelem kell.
+\end{itemize}
+\end{fontos}
+Nevezetes értékek egy mintaelemre (S3/6): Bin\((n,p)\): \(I_1=\frac{n}{p(1-p)}\); Poisson\((\lambda)\): \(1/\lambda\);
+normális, \(\theta=(m,\sigma)\): \(\begin{psmallmatrix}1/\sigma^2&0\\0&2/\sigma^2\end{psmallmatrix}\) (mátrix, mert
+\(\theta\) kétdimenziós).
+
+\textbf{Levezetés Poissonra} (S3/7): \(\log f_\lambda(X_1)=X_1\log\lambda-\log X_1!-\lambda\), így
+\[
+  I_1(\lambda)=\E_\lambda\Big(\frac{X_1}{\lambda}-1\Big)^2
+  =\E_\lambda\Big(\frac{X_1^2}{\lambda^2}-\frac{2X_1}{\lambda}+1\Big)=\frac{\lambda+\lambda^2}{\lambda^2}-2+1=\frac1\lambda,
+\]
+mert \(\E X_1=\Dsz X_1=\lambda\Rightarrow\E X_1^2=\lambda+\lambda^2\). A Cramér--Rao-korlát tehát minden torzítatlan
+\(T\)-re \(\Dsz(T)\ge\frac{1}{nI_1(\lambda)}=\frac{\lambda}{n}\).\sajatjel{} \emph{(A dián \(\frac1{n\lambda}\) áll -- ez
+\(I_n\) maga, nem a reciproka, tehát elírás.)} Mivel \(\Dsz(\Xbar)=\lambda/n\), az átlag eléri a korlátot, tehát
+\(\Xbar\) hatásos -- összhangban a Rao--Blackwell utáni állítással.\sajatjel
+
+\textbf{A Fisher-információ használata} tehát: (1) alsó korlát bármely torzítatlan becslés szórásnégyzetére -- ha egy
+becslés eléri, hatásos; (2) az ML-becslés aszimptotikus szórása \(1/\sqrt{nI_1(\theta)}\) (S3/8:
+\(\sqrt{nI_1(\theta)}(\hat\theta_n-\theta)\to N(0,1)\) eloszlásban), amiből \textbf{aszimptotikus
+konfidenciaintervallum} készíthető (lásd lent).
+
+% ---------------------------------------------------------------------
+\subsection{A konfidenciaintervallum fogalma és tulajdonságai}
+% ---------------------------------------------------------------------
+\begin{fontos}[Konfidenciaintervallum (S3/15)]
+\((\Omega,\mathcal A,\mathcal P)\) statisztikai mező, \(\mathcal P=\{\PP_\theta:\theta\in\Theta\}\),
+\(\Theta\subseteq\R\), \(\mathbf X\) független, azonos eloszlású minta. A \(\big(T_1(\mathbf X),T_2(\mathbf X)\big)\)
+intervallum \textbf{legalább \(1-\alpha\) megbízhatósági szintű konfidenciaintervallum} \(\theta\)-ra, ha
+\[
+  \PP_\theta\big(T_1(\mathbf X)<\theta<T_2(\mathbf X)\big)\ge1-\alpha\qquad\text{minden }\theta\in\Theta\text{-ra.}
+\]
+\end{fontos}
+\textbf{Értelmezés és tulajdonságok} (S3/8--9, S3/16, S3/21):
+\begin{itemize}[itemsep=1pt]
+  \item Egyetlen becslés (pontbecslés) helyett \emph{intervallumbecslés}. \(\theta\) ismeretlen, de \emph{rögzített};
+        az intervallum végpontjai a \emph{véletlenek} (eloszlásuk \(\theta\)-tól függ). Tehát a 95\% azt jelenti,
+        hogy ismételt mintavételnél az intervallumok kb.\ 95\%-a tartalmazza \(\theta\)-t (\ref{fig:t7_ci}.\ ábra).
+  \item \textbf{Hossz:} kisebb mintaelemszámhoz nagyobb, nagyobb megbízhatósághoz szintén nagyobb intervallum
+        tartozik (a hossz \(\sim1/\sqrt n\)).
+  \item \textbf{Kétoldali} \((T_1,T_2)\) vagy \textbf{egyoldali} \((-\infty,T_2)\), ill.\ \((T_1,\infty)\).
+  \item \textbf{Pontos} (normális mintára, minden \(n\)-re) vagy \textbf{aszimptotikus} (csak \(n\to\infty\) esetén tart a
+        lefedési valószínűség \(1-\alpha\)-hoz; pl.\ ML-alapú, valószínűségre). A CHT miatt nagy mintánál
+        (pl.\ \(n\ge100\)) a normális eloszlásra kapott képletek más, véges szórású eloszlásra is használhatók (S3/21).
+\end{itemize}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.52\textwidth}\centering
+\begin{tikzpicture}
+\tikzset{ciHit/.style={plotA,line width=0.9pt}, ciMiss/.style={plotB,line width=1.3pt}}
+\begin{axis}[vsz,width=7.8cm,height=4.6cm,xmin=0,xmax=26,ymin=5.88,ymax=6.11,clip=false,
+  xlabel={ismétlés sorszáma},ylabel={intervallum},ytick={5.9,5.95,6,6.05,6.1},
+  yticklabel style={/pgf/number format/fixed,/pgf/number format/precision=2}]
+  \addplot[black,dashed,domain=0:26] {6};
+  \input{figs/t7_ci_sim.tex}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\caption{A konfidenciaintervallum jelentése (szimuláció\sajatjel): 25 független, \(n=60\) elemű minta
+\(N(6;\,0{,}2)\)-ből, mindegyikre a 95\%-os, ismert szórású intervallum. A valódi \(m=6\) (szaggatott) rögzített, az
+intervallumok véletlenek; 25-ből 2 (piros) nem fedi le \(m\)-et -- átlagosan 5\% ilyen.}
+\label{fig:t7_ci}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Példák konfidenciaintervallumra}
+% ---------------------------------------------------------------------
+\paragraph{(a) Várható érték, ismert szórás} (S3/13--15). \(X_1,\dots,X_n\) független \(N(m,\sigma)\), \(\sigma\)
+ismert (pl.\ a mérőeszköz hibája). Mivel \(\Xbar\sim N(m,\sigma/\sqrt n)\),
+\[
+  \PP_m\!\Big(\Xbar-\Phi^{-1}\!\big(1-\tfrac\alpha2\big)\tfrac{\sigma}{\sqrt n}\le m\le
+  \Xbar+\Phi^{-1}\!\big(1-\tfrac\alpha2\big)\tfrac{\sigma}{\sqrt n}\Big)
+  =\PP_m\!\Big(\Big|\tfrac{\Xbar-m}{\sigma/\sqrt n}\Big|\le\Phi^{-1}\!\big(1-\tfrac\alpha2\big)\Big)
+  =2\big(1-\tfrac\alpha2\big)-1=1-\alpha,
+\]
+tehát \(\big(\Xbar\mp\Phi^{-1}(1-\frac\alpha2)\frac{\sigma}{\sqrt n}\big)\) pontos \(1-\alpha\) szintű kétoldali
+intervallum. \(\alpha=0{,}05\)-re \(\Phi^{-1}(0{,}975)=1{,}96\) (\ref{fig:t7_kv}a ábra; a dián elírás:
+\(\Phi^{-1}(1{,}975)\)).
+
+\paragraph{(b) Szórásnégyzet} (S3/22): a Fisher--Bartlett tételből \(\frac{(n-1)s_n^{*2}}{\sigma^2}=
+\frac{\sum_j(X_j-\Xbar)^2}{\sigma^2}\sim\chi^2_{n-1}\), ezért
+\[
+  (T_1,T_2)=\left(\frac{\sum_j(X_j-\Xbar)^2}{c_{n-1;\,1-\alpha/2}}\;;\;\frac{\sum_j(X_j-\Xbar)^2}{c_{n-1;\,\alpha/2}}\right),
+\]
+ahol \(c_{f,q}\) az \(f\) szabadsági fokú \(\chi^2\)-eloszlás \(q\)-kvantilise (\ref{fig:t7_kv}c ábra; a
+\(\chi^2\) nem szimmetrikus, ezért két különböző kvantilis kell).
+
+\paragraph{(c) Valószínűség} (S3/24): \(n\) kísérletből \(A\) \(X\)-szer következik be, \(X\sim\mathrm{Bin}(n,p)\),
+\(\E(X/n)=p\), \(D(X/n)=\sqrt{p(1-p)/n}\). A relatív gyakoriságot normálissal közelítve (CHT), \(\hat p=X/n\)-nel az
+aszimptotikus intervallum \(\big(\hat p\mp\Phi^{-1}(1-\frac\alpha2)\sqrt{\hat p(1-\hat p)/n}\big)\).
+\emph{(A dián elírás: \(\Phi^{-1}(1-\frac1\alpha)\) szerepel.)}
+
+\paragraph{(d) Aszimptotikus intervallum ML-becslésből} (S3/8--11). Regularitási feltételek mellett az ML-becslés
+aszimptotikusan torzítatlan, hatásos és normális, így
+\(\big(\hat\theta_n\mp\Phi^{-1}(1-\frac\alpha2)/\sqrt{\hat I_n(\theta)}\big)\), ahol \(\hat I_n=nI_1(\hat\theta_n)\) (a
+Fisher-információba az ML-becslést írjuk). \emph{Példa:} \(f_\lambda(x)=\frac{\lambda^4}{6}x^3e^{-\lambda x}\) (\(x>0\)):
+\(\frac{\partial}{\partial\lambda}\log L=\frac{4n}{\lambda}-\sum_jX_j\Rightarrow\hat\lambda=4/\Xbar\);
+\(I_n(\lambda)=\Dsz\big(\sum_jX_j\big)=4n/\lambda^2\), így \(1/\sqrt{\hat I_n}=\hat\lambda/(2\sqrt n)=\frac{2}{\Xbar\sqrt n}\)
+és a 95\%-os intervallum \(\big(\frac4{\Xbar}\mp1{,}96\cdot\frac{2}{\Xbar\sqrt n}\big)\).\sajatjel{}
+\emph{(A dia az \(I_n\)-t \(I_1\)-nek hívja, és a félhosszt \(1{,}96\cdot4\Xbar^2/\sqrt n\)-nek írja -- ez dimenzióban
+sem stimmel; a fenti a helyes.)}
+
+% ---------------------------------------------------------------------
+\subsection{Fisher--Bartlett tétel és használata}
+% ---------------------------------------------------------------------
+\begin{fontos}[Fisher--Bartlett tétel (S3/17)]
+Ha \(X_1,\dots,X_n\) független, \(N(m,\sigma)\) eloszlású, akkor
+\begin{enumerate*}[label=(\roman*),itemjoin={;\quad}]
+  \item \(\Xbar\sim N\big(m,\sigma/\sqrt n\big)\)
+  \item \(\Xbar\) és \(s_n^*\) \textbf{függetlenek}
+  \item \(\dfrac{(n-1)s_n^{*2}}{\sigma^2}\sim\chi^2_{n-1}\)
+  \item \(\dfrac{\Xbar-m}{s_n^*}\sqrt n\sim t_{n-1}\).
+\end{enumerate*}
+\end{fontos}
+\textbf{Miért \(t\)?} (S3/19) \(Y=Z_0/\sqrt{(Z_1^2+\dots+Z_f^2)/f}\) (\(Z_i\) független standard normálisok)
+\(f\) szabadsági fokú \(t\)-eloszlású; \((iii)\) szerint \(s_n^{*2}\) épp ilyen négyzetösszeg, \((ii)\) adja a
+függetlenséget. \textbf{Használata:} ha \(\sigma\) nem ismert, \(s_n^*\)-gal helyettesítjük, és a normális kvantilis
+helyére a \(t_{n-1}\) kvantilis lép:
+\[
+  \text{kétoldali: }\Big(\Xbar-t_{n-1,1-\alpha/2}\frac{s_n^*}{\sqrt n}\;;\;\Xbar+t_{n-1,1-\alpha/2}\frac{s_n^*}{\sqrt n}\Big),
+  \qquad \text{egyoldali: }\Big(-\infty\;;\;\Xbar+\bar t_{n-1,1-\alpha}\frac{s_n^*}{\sqrt n}\Big)
+\]
+(\(\bar t\) az egyoldali kritikus érték). Továbbá \((iii)\) adja a szórásnégyzet intervallumát (b), és a tétel az
+egy- és kétmintás \textbf{\(t\)-próba} alapja (\ref{sec:t8}.\ tétel). A \(t\)-eloszlás vastagabb farkú a
+normálisnál, ezért \(t_{n-1,1-\alpha/2}>\Phi^{-1}(1-\alpha/2)\); \(n\to\infty\)-re a különbség eltűnik
+(\(t_{59;\,0,975}=2{,}001\) vs.\ \(1{,}96\)).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s3_13_normal_kv.png}\caption{\(N(0,1)\), \(\pm1{,}96\)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s3_18_t_kv.png}\caption{\(t_{59}\), \(\pm2{,}001\)}
+\end{subfigure}\\[3mm]
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s3_23_chi2_kv.png}\caption{\(\chi^2_{59}\), \(q=0{,}025;\ 0{,}975\)}
+\end{subfigure}
+\caption{Kétoldali kritikus értékek/kvantilisek \(\alpha=0{,}05\)-re, a piros farkak mindegyike 2,5\% (S3/13, 18, 23).
+A \(\chi^2\) aszimmetrikus, ezért két külön kvantilis kell.}
+\label{fig:t7_kv}
+\end{figure}
+
+\begin{pelda}[Példa: vércukorszint, 95\%-os intervallum a várható értékre (S3/12, S3/16, S3/20)]
+60 ember független mérése (mmol/l): \(n=60\), \(\Xbar=5{,}99\), \(s_n^*=0{,}18\); normális eloszlást feltételezünk.
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{\(\sigma=0{,}2\) ismert:} \(5{,}99\mp1{,}96\cdot\frac{0{,}2}{\sqrt{60}}=5{,}99\mp0{,}051=(5{,}94;\,6{,}04)\).
+  \item \textbf{\(\sigma\) ismeretlen} (\(t\), \(f=59\), \(t_{59;0,975}\approx2\)):
+        \(5{,}99\mp2\cdot\frac{0{,}18}{\sqrt{60}}=5{,}99\mp0{,}046=(5{,}94;\,6{,}04)\).
+\end{itemize}
+A dia szerint ,,nagyobb intervallumot kaptunk, mint ismert szórás esetén'' -- ez általában igaz (\(t>1{,}96\)),
+\emph{itt} azonban a félhossz \(0{,}046<0{,}051\), mert \(s_n^*=0{,}18<0{,}2=\sigma\); két tizedesre kerekítve
+a két intervallum egyforma.\sajatjel
+\end{pelda}
+
+\forras{S3/2--24 (elégséges statisztika, Rao--Blackwell, Fisher-információ, Cramér--Rao, ML-alapú aszimptotikus
+intervallum, konfidenciaintervallumok, Fisher--Bartlett, \(t\)- és \(\chi^2\)-kvantilisek).}

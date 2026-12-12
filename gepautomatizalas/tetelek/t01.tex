@@ -1,0 +1,229 @@
+% =====================================================================
+%  1. TÉTEL – Logikai elemek, De Morgan, kanonikus alakok
+% =====================================================================
+\clearpage
+\section{Logikai elemek, De Morgan azonosságok, kanonikus alakok}
+\label{sec:t1}
+\markboth{1.\ Logikai elemek, kanonikus alakok}{}
+
+\begin{tetelszoveg}
+\textbf{1.} Logikai elemek, relációk. De Morgan azonosságok. Logikai függvények szabályos (kanonikus) alakjai.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Miért bináris jelfeldolgozás? Logikai algebra, logikai függvény \(y=f(x_1,\dots,x_n)\), \(k=2^n\),
+        \(N=2^{2^n}\). (2 perc)
+  \item Logikai elemek (kapuk): NOT, AND, OR, majd NAND, NOR, inhibíció, implikáció, ekvivalencia --
+        jelkép, képlet, igazságtábla, relés (érintkezős) megvalósítás. (5 perc)
+  \item Boole-algebra alaptörvényei, \textbf{De Morgan azonosságok} (bizonyítás igazságtáblával, kapu-ekvivalencia,
+        NAND/NOR univerzalitás). (3 perc)
+  \item \textbf{Kanonikus alakok}: minterm, maxterm; diszjunktív (DNF, \(\Sigma m\)) és konjunktív (KNF, \(\Pi M\))
+        normálalak; példa: többségi függvény. (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Bináris jelfeldolgozás, logikai algebra, logikai függvény}
+% ---------------------------------------------------------------------
+Az ipari vezérlőberendezések jelfeldolgozó egységei igen gyakran \textbf{kétállapotú (bináris)} jelekkel
+dolgoznak: kétállapotú elemek a legegyszerűbben és legmegbízhatóbban valósíthatók meg, és a kettes
+számrendszerben a logikai műveletek egyszerűen végrehajthatók. A logikai jelfeldolgozó egységek elsősorban
+\textbf{vezérlési} feladatokat látnak el.
+\begin{itemize}
+  \item \textbf{Logikai algebra}: azoknak a módszereknek és szabályoknak a rendszere, amely a kétállapotú elemek és
+        jelek viselkedésének és összefüggéseinek matematikai leírására szolgál (matematikai logika, Boole-algebra;
+        G.\ Boole, C.\ Shannon).
+  \item \textbf{Kapcsolásalgebra}: a matematikai logika kapcsolóhálózatok szintézisére közvetlenül használható ága.
+  \item \textbf{Jelszintek}: a logikai értékhez fizikai mennyiség tartozik (feszültség, áram, nyomás, mechanikus
+        pozíció). Pl.\ 24 V-os rendszerben az alsó (0) és a felső (1) értéktartomány között \emph{biztonsági
+        tartomány} van, amelybe a jel csak átmenetkor eshet.
+\end{itemize}
+
+\begin{fontos}[Logikai függvény]
+\(y=f(x_1,x_2,\dots,x_n)\), ahol minden változó és a függvény értéke is 0 vagy 1.
+\begin{itemize}[nosep]
+  \item a bemeneti értékkombinációk száma: \(k=2^n\);
+  \item a definiálható függvények száma: \(N=2^k=2^{2^n}\) (\(n=1\): 4, \(n=2\): 16 függvény).
+\end{itemize}
+A függvényt legteljesebben az \textbf{igazságtábla} (értéktáblázat) adja meg; a függvény \emph{sorszáma} a kimeneti
+oszlop bináris értékének decimális megfelelője (\ref{sec:t2}.\ tétel).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Logikai elemek (relációk, kapuk)}
+% ---------------------------------------------------------------------
+A logikai elemek (a diákon: \emph{relációk}, kapuk) egy-egy alapműveletet valósítanak meg. A NOT egyváltozós,
+a többi két- vagy többbemenetű. Ugyanez a művelet \textbf{érintkezőkkel} (relével, kapcsolóval) is megvalósítható:
+\begin{itemize}
+  \item NOT \(\leftrightarrow\) \textbf{bontó} (nyugalmi) érintkező: ha \(A=1\) (működtetve), a kör megszakad;
+  \item AND \(\leftrightarrow\) záró érintkezők \textbf{sorosan}: csak akkor vezet, ha mindegyik zár;
+  \item OR \(\leftrightarrow\) záró érintkezők \textbf{párhuzamosan}: elég egyet működtetni.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.22\textwidth}\centering\includegraphics[width=\linewidth]{img/d162_not.png}\caption*{NOT: \(F=\nem A\)}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.25\textwidth}\centering\includegraphics[width=\linewidth]{img/d162_and.png}\caption*{AND: \(F=A\cdot B\cdots N\)}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.2\textwidth}\centering\includegraphics[width=\linewidth]{img/d162_or.png}\caption*{OR: \(F=A+B+\dots+N\)}\end{subfigure}
+\caption{Az alapkapuk jelképe (fent) és érintkezős megvalósítása (lent). A diákon a VAGY kapu jele ,,1'' (szabványos
+IEC jel: \(\geq1\)). (dia 162)}
+\label{fig:t1_alap}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.3\textwidth}\centering\includegraphics[width=\linewidth]{img/d163_nand.png}\end{subfigure}\hspace{4mm}
+\begin{subfigure}[b]{0.3\textwidth}\centering\includegraphics[width=\linewidth]{img/d163_nor.png}\end{subfigure}\\[2mm]
+\begin{subfigure}[b]{0.3\textwidth}\centering\includegraphics[width=\linewidth]{img/d163_inhib.png}\end{subfigure}\hspace{4mm}
+\begin{subfigure}[b]{0.3\textwidth}\centering\includegraphics[width=\linewidth]{img/d163_impl.png}\end{subfigure}\hspace{4mm}
+\begin{subfigure}[b]{0.3\textwidth}\centering\includegraphics[width=\linewidth]{img/d163_ekv.png}\end{subfigure}
+\caption{Összetett kapuk: NAND, NOR, inhibíció (\(\nem A B\)), implikáció (\(\nem A+B\)), ekvivalencia
+(\(A\odot B=AB+\nem A\,\nem B\)). (dia 163)}
+\label{fig:t1_osszetett}
+\end{figure}
+
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cc|ccc|cc|cc|cc@{}}
+\toprule
+ & & NOT & AND & OR & NAND & NOR & INH & IMP & EKV & XOR\sajatjel{}\\
+\(A\) & \(B\) & \(\nem A\) & \(AB\) & \(A{+}B\) & \(\nem{AB}\) & \(\nem{A{+}B}\) &
+\(\nem AB\) & \(\nem A{+}B\) & \(A\odot B\) & \(A\oplus B\)\\ \midrule
+0&0& 1&0&0& 1&1& 0&1& 1&0\\
+0&1& 1&0&1& 1&0& 1&1& 0&1\\
+1&0& 0&0&1& 1&0& 0&0& 0&1\\
+1&1& 0&1&1& 0&0& 0&1& 1&0\\ \bottomrule
+\end{tabular}
+\caption{A logikai elemek igazságtáblája. Az antivalencia (kizáró VAGY, XOR, \(A\oplus B=A\nem B+\nem AB\)) az
+ekvivalencia negáltja; a diákon nem szerepel.\sajatjel{}}
+\label{tab:t1_kapuk}
+\end{table}
+
+% ---------------------------------------------------------------------
+\Needspace{14\baselineskip}
+\subsection{A Boole-algebra azonosságai és a De Morgan azonosságok}
+% ---------------------------------------------------------------------
+\begin{sajat}[a diákon nem szerepel]
+\textbf{Alaptörvények} (mindegyiknek van ,,duálisa'': \(\cdot\leftrightarrow+\), \(0\leftrightarrow1\)):
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+név & ÉS alak & VAGY alak\\ \midrule
+konstansok & \(A\cdot0=0,\quad A\cdot1=A\) & \(A+1=1,\quad A+0=A\)\\
+idempotencia & \(A\cdot A=A\) & \(A+A=A\)\\
+komplemens & \(A\cdot\nem A=0\) & \(A+\nem A=1\)\\
+kettős tagadás & \multicolumn{2}{l}{\(\nem{\nem A}=A\)}\\
+kommutativitás & \(AB=BA\) & \(A+B=B+A\)\\
+asszociativitás & \((AB)C=A(BC)\) & \((A+B)+C=A+(B+C)\)\\
+disztributivitás & \(A(B+C)=AB+AC\) & \(A+BC=(A+B)(A+C)\)\\
+elnyelés & \(A(A+B)=A\) & \(A+AB=A\)\\
+egyszerűsítés & \(AB+A\nem B=A\) & \(A+\nem AB=A+B\)\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{fontos}[De Morgan azonosságok]
+\[
+\nem{A\cdot B}=\nem A+\nem B,\qquad\qquad \nem{A+B}=\nem A\cdot\nem B
+\]
+Általánosan \(n\) változóra: \(\nem{A_1A_2\cdots A_n}=\nem{A_1}+\dots+\nem{A_n}\) és
+\(\nem{A_1+\dots+A_n}=\nem{A_1}\cdots\nem{A_n}\).
+\textbf{Szabály:} egy kifejezés negáltja úgy kapható meg, hogy minden változót negálunk, és az ÉS és VAGY
+műveleteket felcseréljük (a műveleti sorrend megtartásával).
+\end{fontos}
+
+\textbf{Bizonyítás igazságtáblával} (\ref{tab:t1_kapuk}.\ táblázat): a NAND oszlop (\(1,1,1,0\)) azonos
+\(\nem A+\nem B\)-vel, mert ez csak \(A=B=1\) esetén 0; a NOR oszlop (\(1,0,0,0\)) azonos \(\nem A\cdot\nem B\)-vel,
+mert ez csak \(A=B=0\) esetén 1.
+
+\begin{center}
+\begin{tikzpicture}[circuit logic IEC, every circuit symbol/.style={thick, minimum height=9mm},
+   font=\small, logic gate inverted radius=0.9mm]
+  \node[nand gate] (g1) at (0,0) {};
+  \draw (g1.input 1) -- ++(-0.5,0) node[left]{$A$};
+  \draw (g1.input 2) -- ++(-0.5,0) node[left]{$B$};
+  \draw (g1.output) -- ++(0.5,0) node[right]{$\nem{A\cdot B}$};
+  \node at (2.55,0) {$\equiv$};
+  \node[or gate, inputs={ii}] (g2) at (4.0,0) {};
+  \draw (g2.input 1) -- ++(-0.5,0) node[left]{$A$};
+  \draw (g2.input 2) -- ++(-0.5,0) node[left]{$B$};
+  \draw (g2.output) -- ++(0.5,0) node[right]{$\nem A+\nem B$};
+  \node[nor gate] (g3) at (8.3,0) {};
+  \draw (g3.input 1) -- ++(-0.5,0) node[left]{$A$};
+  \draw (g3.input 2) -- ++(-0.5,0) node[left]{$B$};
+  \draw (g3.output) -- ++(0.5,0) node[right]{$\nem{A+B}$};
+  \node at (10.85,0) {$\equiv$};
+  \node[and gate, inputs={ii}] (g4) at (12.3,0) {};
+  \draw (g4.input 1) -- ++(-0.5,0) node[left]{$A$};
+  \draw (g4.input 2) -- ++(-0.5,0) node[left]{$B$};
+  \draw (g4.output) -- ++(0.5,0) node[right]{$\nem A\cdot\nem B$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Jelentőség:}
+\begin{itemize}[nosep]
+  \item Kifejezések negálása, átalakítása (pl.\ KNF \(\leftrightarrow\) DNF, \ref{sec:t1_kan}.\ pont).
+  \item \textbf{Univerzális kapuk}: De Morgan miatt bármely függvény felépíthető csak NAND (vagy csak NOR) kapukból:
+        \(\nem A=\nem{AA}\), \(AB=\nem{\nem{AB}}\), \(A+B=\nem{\nem A\cdot\nem B}\). Pl.\ az R-S tároló NOR kapukból
+        (\ref{sec:t3}.\ tétel).
+  \item Érintkezős értelmezés: sorba kötött \emph{bontó} érintkezők \(\nem A\cdot\nem B=\nem{A+B}\) (bármelyik
+        gomb megszakítja a kört -- pl.\ több STOP gomb sorosan).
+\end{itemize}
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Logikai függvények szabályos (kanonikus) alakjai}
+\label{sec:t1_kan}
+% ---------------------------------------------------------------------
+\begin{sajat}[a diákon csak példaként (\(f_9^2=AB+\nem A\,\nem B\)) szerepel]
+Az igazságtáblából a függvény algebrai alakja \emph{egyértelműen}, mechanikusan felírható -- ezek a szabályos
+(kanonikus, normál-) alakok:
+\begin{itemize}
+  \item \textbf{Minterm} (\(m_i\)): olyan ÉS-kapcsolat (szorzat), amelyben \emph{minden} változó pontosan egyszer
+        szerepel, negálva ha a sorban értéke 0. Pontosan egy sorban (\(i\)-edik) 1.
+        Pl.\ \(ABC=101\Rightarrow m_5=A\nem BC\).
+  \item \textbf{Maxterm} (\(M_i\)): olyan VAGY-kapcsolat (összeg), amelyben minden változó szerepel, negálva ha a
+        sorban értéke 1. Pontosan egy sorban 0. Pl.\ \(M_5=\nem A+B+\nem C\);\ \ \(M_i=\nem{m_i}\) (De Morgan).
+\end{itemize}
+
+\begin{fontos}[Kanonikus alakok]
+\textbf{Diszjunktív kanonikus alak (DNF, ,,mintermek összege'', SOP)}: az igazságtábla azon soraiból, ahol \(y=1\),
+a mintermek VAGY-kapcsolata: \(\;y=\sum m_i\).
+
+\textbf{Konjunktív kanonikus alak (KNF, ,,maxtermek szorzata'', POS)}: azon sorokból, ahol \(y=0\), a maxtermek
+ÉS-kapcsolata: \(\;y=\prod M_j\).
+
+A két alak ugyanazt a függvényt adja; a KNF-ben pontosan azok az indexek szerepelnek, amelyek a DNF-ben nem.
+\end{fontos}
+
+\textbf{Példa a diáról}: ekvivalencia (\(y=1\) a 00 és 11 sorban):
+DNF: \(f_9^2=\nem A\,\nem B+AB\) (\(=m_0+m_3\));\quad KNF: \(f_9^2=(A+\nem B)(\nem A+B)\) (\(=M_1M_2\)).
+
+\paragraph{Kidolgozott példa -- többségi (2 a 3-ból) függvény.} Egy biztonsági reteszelés csak akkor engedélyez
+(\(y=1\)), ha a három érzékelőből (\(A,B,C\)) legalább kettő jelez.
+\begin{center}\small
+\begin{tabular}{@{}c|ccc|c|l|l@{}}
+\toprule
+\(i\) & \(A\)&\(B\)&\(C\) & \(y\) & minterm (ha \(y=1\)) & maxterm (ha \(y=0\))\\ \midrule
+0&0&0&0&0& & \(A+B+C\)\\
+1&0&0&1&0& & \(A+B+\nem C\)\\
+2&0&1&0&0& & \(A+\nem B+C\)\\
+3&0&1&1&1& \(\nem ABC\) & \\
+4&1&0&0&0& & \(\nem A+B+C\)\\
+5&1&0&1&1& \(A\nem BC\) & \\
+6&1&1&0&1& \(AB\nem C\) & \\
+7&1&1&1&1& \(ABC\) & \\ \bottomrule
+\end{tabular}
+\end{center}
+\[
+\text{DNF: } y=\sum m(3,5,6,7)=\nem ABC+A\nem BC+AB\nem C+ABC
+\]
+\[
+\text{KNF: } y=\prod M(0,1,2,4)=(A+B+C)(A+B+\nem C)(A+\nem B+C)(\nem A+B+C)
+\]
+A kanonikus alak \emph{nem minimális} (itt 4 db 3-bemenetű ÉS kapu + egy 4-bemenetű VAGY). Egyszerűsítve
+\(y=AB+AC+BC\) (\ref{sec:t2}.\ tétel, minterm tábla).
+\end{sajat}
+
+\forras{dia 156--163, 173 (logikai algebra, egy-/kétváltozós függvények, kapuk, jelszintek). A Boole-algebrai
+azonosságok, a De Morgan azonosságok és a kanonikus alakok elmélete saját kiegészítés.}

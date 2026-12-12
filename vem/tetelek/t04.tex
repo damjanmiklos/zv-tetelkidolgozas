@@ -1,0 +1,213 @@
+% =====================================================================
+%  4. TÉTEL – Euler–Bernoulli gerendaelem
+% =====================================================================
+\clearpage
+\section{Az Euler--Bernoulli-féle gerendaelem}
+\label{sec:t4}
+\markboth{4.\ Euler--Bernoulli gerendaelem}{}
+
+\begin{tetelszoveg}
+\textbf{4.} Adja meg az Euler-Bernoulli-féle gerendaelem leírását beleértve a merevségi mátrix levezetésének főbb lépéseit.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Hajlított gerenda modellje: feltevések, Bernoulli-hipotézis, \(u=-yv'\), \(\varepsilon_x=-yv''\), \(\gamma_{xy}=0\),
+        \(\sigma_x=-Eyv''\), \(M_h=-IEv''\), \(U=\int\frac12IE(v'')^2\mathrm dx\). (4 perc)
+  \item A végeselem: 2 csomópont, csomópontonként \(v,\Theta\) \(\to\) 4 DoF; \(\vc U\), \(\vc F\). (1 perc)
+  \item Interpoláció: harmadfokú polinom, peremfeltételek \(\to\) Hermite-formafüggvények (\(x\) és \(\xi\)). (3 perc)
+  \item \(\mx B=\mx N''\); \(U=\frac12\vc U\T\mx K\vc U\), \(\mx K=\int IE\mx B\T\mx B\dd x\) \(\to\) \(4\times4\) mátrix;
+        külső erők: \(W=\vc U\T\vc F\), megoszló teher \(\vc F_p=\int p\mx N\T\dd x\); TPEME \(\to\mx K\vc U=\vc F\). (4 perc)
+  \item Származtatott mennyiségek, pontosság; példa: befogott konzol 1 elemmel (pontos). (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A hajlított gerenda (Euler--Bernoulli) modellje}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\textbf{Feltevések} (EA06/5): prizmatikus rúd; síkbeli eset (\(xy\) sík); lineárisan rugalmas, homogén,
+izotróp anyag (Hooke-törvény); kis alakváltozások és deformációk; terhelés: csak rúdra merőleges (\(y\) irányú)
+erő/megoszló erő, ill.\ az \(xy\) síkra merőleges (\(z\) irányú) koncentrált erőpár.\\[1mm]
+\textbf{Bernoulli-hipotézis} (EA06/6): a keresztmetszetek síkok maradnak, és merőlegesek maradnak a
+súlypontvonalra (a deformált rúdtengelyre).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea06_gerenda.png}\\{\footnotesize Hajlított gerenda (EA06/5)}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}[c]{0.66\textwidth}
+\textbf{Kinematika} (EA06/7--8). A \(v(x)\) lehajlásfüggvény első deriváltja a lehajlásfüggvény vízszintessel bezárt
+szögét adja: \(v'(x)=\operatorname{tg}\Theta(x)\). A Bernoulli-hipotézis miatt ez a \(\Theta\) szög a
+\textbf{keresztmetszet szögelfordulása}. A keresztmetszet \(P\) pontjának elmozdulása:
+\(u(x,y)=-y\sin\Theta\), \(v(x,y)=v(x)-y(1-\cos\Theta)\). Kis elmozdulásoknál \(\sin\Theta\approx\Theta\),
+\(\cos\Theta\approx1\), \(\operatorname{tg}\Theta\approx\Theta\), így
+\[
+u(x,y)=-y\,\Theta=-y\,v'(x),\qquad v(x,y)=v(x)
+\]
+(az \(y\) irányú elmozdulás nem függ \(y\)-tól).\\[1mm]
+\textbf{Alakváltozási állapot} (EA06/9):
+\[
+\varepsilon_x=\frac{\partial u_x}{\partial x}=-y\,v''(x),\qquad
+\gamma_{xy}=\frac{\partial u_x}{\partial y}+\frac{\partial u_y}{\partial x}=-v'(x)+v'(x)=0,
+\]
+\(\varepsilon_y=\varepsilon_z=-\nu\varepsilon_x\) (1D feszültségi állapot). Az Euler--Bernoulli-elmélet
+\textbf{nem képes a nyírásból származó deformációt modellezni}, ezért csúsztatófeszültségek sem ébrednek benne.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea06_kinem.png}\\{\footnotesize Keresztmetszet elfordulása (EA06/8)}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Feszültségi állapot, hajlítónyomaték} (EA06/10): \(\sigma_y=\sigma_z=0\),
+\(\sigma_x=E\varepsilon_x=-E\,y\,v''(x)\);
+\[
+M_h(x)=\int_{(A)}-E\,v''(x)\,y^2\dd A=-I_zE\,v''(x)\qquad\text{(a rugalmas szál differenciálegyenlete).}
+\]
+\textbf{Alakváltozási energia} (EA06/11):
+\(U=\int_{(l)}\frac12\frac{M_h^2}{IE}\dd x=\int_{(V)}\frac12\mx\sigma:\mx\varepsilon\dd V
+=\int_{(l)}\int_{(A)}\frac12Ey^2(v'')^2\dd A\dd x\), azaz
+\begin{fontos}[A gerenda alakváltozási energiája]
+\[ U=\int_{(l)}\frac12\,I_zE\,\bigl(v''(x)\bigr)^2\dd x . \]
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A síkbeli egyenes gerendaelem (BEAM)}
+% ---------------------------------------------------------------------
+\textbf{A végeselem leírása} (EA06/13--14): két csomópontú elem; csomóponti szabadsági fokok: \(v\) elmozdulás és
+\(\Theta\) szögelfordulás (2 DoF/csomópont), a teljes elem szabadsági foka 4 (\(v_1,\Theta_1,v_2,\Theta_2\)).
+\begin{figure}[H]
+\centering
+\dia[0.7\textwidth]{img/ea06_beam.png}
+\caption{Csomóponti elmozdulások/elfordulások és csomóponti erők/nyomatékok (EA06/14).}
+\end{figure}
+\[
+\vc U=\begin{bmatrix}v_1& \Theta_1& v_2& \Theta_2\end{bmatrix}\T,\qquad
+\vc F=\begin{bmatrix}F_1& M_1& F_2& M_2\end{bmatrix}\T .
+\]
+
+\paragraph{1. Az elmozdulásmező közelítése (interpoláció)} (EA06/15--17). 4 db csomóponti
+elmozdulás/elfordulásérték van, ezért a legegyszerűbb interpoláció harmadfokú polinom (4 együttható):
+\[
+v(x)=ax^3+bx^2+cx+d,\qquad v'(x)=3ax^2+2bx+c .
+\]
+Peremfeltételek: \(v(0)=v_1\Rightarrow d=v_1\); \(v'(0)=\Theta_1\Rightarrow c=\Theta_1\);
+\(v(L)=v_2\Rightarrow aL^3+bL^2+cL+d=v_2\); \(v'(L)=\Theta_2\Rightarrow 3aL^2+2bL+c=\Theta_2\). Megoldva:
+\[
+a=\frac{2}{L^3}(v_1-v_2)+\frac1{L^2}(\Theta_1+\Theta_2),\qquad
+b=-\frac{3}{L^2}(v_1-v_2)-\frac1L(2\Theta_1+\Theta_2),\qquad c=\Theta_1,\quad d=v_1 .
+\]
+Átrendezve \(v(x)=N_1v_1+N_2\Theta_1+N_3v_2+N_4\Theta_2=\mx N\vc U\), \(\mx N=[N_1\ N_2\ N_3\ N_4]\), a
+\textbf{formafüggvények} (harmadfokú Hermite-polinomok):
+\[
+N_1=1-3\Bigl(\frac xL\Bigr)^2+2\Bigl(\frac xL\Bigr)^3,\quad
+N_2=x-2x\frac xL+x\Bigl(\frac xL\Bigr)^2,\quad
+N_3=3\Bigl(\frac xL\Bigr)^2-2\Bigl(\frac xL\Bigr)^3,\quad
+N_4=-x\frac xL+x\Bigl(\frac xL\Bigr)^2 .
+\]
+(A diák a \(d\) együtthatót elírással \(u_1\)-nek írják; helyesen \(d=v_1\).)
+
+\noindent\begin{minipage}[c]{0.54\textwidth}
+\textbf{Lokális koordináta} (EA06/18--19): \(\xi=\frac2L x-1\in[-1,1]\), \(x=\frac L2(1+\xi)\),
+\(\mathrm d\xi=\frac2L\mathrm dx\), \(\mathrm dx=\frac L2\mathrm d\xi\). Ebben:
+\begin{align*}
+N_1(\xi)&=\tfrac14(1-\xi)^2(2+\xi), & N_2(\xi)&=\tfrac L8(1-\xi)^2(\xi+1),\\
+N_3(\xi)&=\tfrac14(1+\xi)^2(2-\xi), & N_4(\xi)&=\tfrac L8(1+\xi)^2(\xi-1).
+\end{align*}
+\(N_1,N_3\) a saját csomópontjukban 1 (meredekség 0), \(N_2,N_4\) a csomópontokban 0, de ott a meredekségük
+(\(\mathrm dN/\mathrm dx\)) 1.\sajatjel
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea06_forma.png}\\{\footnotesize Formafüggvények (EA06/19)}
+\end{minipage}
+
+\paragraph{2. Alakváltozási energia, merevségi mátrix} (EA06/20--23). Ki kell fejezni \(v''(x)\)-et:
+\(v''=N_1''v_1+N_2''\Theta_1+N_3''v_2+N_4''\Theta_2=\mx N''\vc U=\mx B\vc U\), ahol
+\[
+\mx B=\frac{\mathrm d^2}{\mathrm dx^2}\mx N=[N_1''\ N_2''\ N_3''\ N_4'']
+=\Bigl[\tfrac6{L^3}(2x-L)\ \ \tfrac2{L^2}(3x-2L)\ \ -\tfrac6{L^3}(2x-L)\ \ \tfrac2{L^2}(3x-L)\Bigr]
+\]
+az \textbf{elmozdulás--alakváltozás vektor}; lokális koordinátában
+\(\mx B(\xi)=\frac1{L^2}[6\xi\ \ L(3\xi-1)\ \ -6\xi\ \ L(3\xi+1)]\). Behelyettesítve
+(\(v''^2=(\mx B\vc U)\T(\mx B\vc U)=\vc U\T\mx B\T\mx B\vc U\)):
+\[
+U=\int_0^L\frac12I_zE(\mx B\vc U)\T(\mx B\vc U)\dd x=\frac12\vc U\T\Bigl(\int_0^LI_zE\,\mx B\T\mx B\dd x\Bigr)\vc U
+=\frac12\vc U\T\mx K\vc U .
+\]
+\begin{fontos}[Az Euler--Bernoulli gerendaelem merevségi mátrixa (EA06/23)]
+\[
+\mx K=\int_0^L I_zE\,\mx B\T\mx B\dd x=\int_{-1}^{1}I_zE\,\mx B\T(\xi)\mx B(\xi)\frac L2\dd\xi
+=\frac{I_zE}{L^3}\begin{bmatrix}
+12 & 6L & -12 & 6L\\ 6L & 4L^2 & -6L & 2L^2\\ -12 & -6L & 12 & -6L\\ 6L & 2L^2 & -6L & 4L^2\end{bmatrix}
+\]
+Szimmetrikus, \(\det\mx K=0\); az egyes elemek mértékegysége eltérő (N/m, N, Nm): \([K_{ij}]=[F_i]/[U_j]\).
+\end{fontos}
+\begin{sajat}[egy elem ellenőrzése]
+\(K_{11}=IE\int_0^L(N_1'')^2\dd x=IE\frac{36}{L^6}\int_0^L(2x-L)^2\dd x=IE\frac{36}{L^6}\cdot\frac{L^3}{3}=\frac{12IE}{L^3}\).
+\end{sajat}
+
+\paragraph{3. Külső erők potenciálja} (EA06/24--27): \(\Pi_k=-W\),
+\(W=v_1F_1+\Theta_1M_1+v_2F_2+\Theta_2M_2=\vc U\T\vc F\). Ha van megoszló erő is: \(\vc F=\vc F_k+\vc F_p\). A
+megoszló erőrendszer hatását két csomóponti erővel (és nyomatékkal) kell helyettesíteni, az egyenértékűség alapján
+(a helyettesítő erőrendszer munkája megegyezzen):
+\(W=\int_0^Lp(x)v(x)\dd x=\vc U\T\int_0^Lp(x)\mx N\T\dd x=\vc U\T\vc F_p\). Állandó \(p_0\) esetén:
+\[
+\vc F_p=\int_0^Lp_0\mx N\T\dd x=\frac{p_0L}{2}\begin{bmatrix}1& L/6& 1& -L/6\end{bmatrix}\T
+\]
+\begin{figure}[H]
+\centering
+\dia[0.62\textwidth]{img/ea06_megoszlo.png}
+\caption{Állandó megoszló terhelés helyettesítése csomóponti erőkkel és nyomatékokkal (EA06/26).}
+\end{figure}
+
+\paragraph{4. TPEME} (EA06/28): \(\Pi=U-W=\frac12\vc U\T\mx K\vc U-\vc U\T\vc F\); az interpoláció miatt \(\vc U\)
+tartalmazza az ismeretlen változókat: \(\delta\Pi=0\to\mathrm d\Pi=\frac{\partial\Pi}{\partial\vc U}\mathrm d\vc U=0
+\to\frac{\partial\Pi}{\partial\vc U}=\vc0\to\boxed{\mx K\vc U=\vc F}\) -- ugyanazt kapjuk, mint a szilárdságtani
+mátrix-merevségi módszerrel.
+
+\paragraph{Származtatott mennyiségek} (EA06/29): lehajlás \(v(x)=\mx N\vc U\) (harmadfokú);
+\(\varepsilon_x=-y\,\mx B\vc U\), \(\sigma_x=-yE\mx B\vc U\) (az elem mentén és a vastagság irányában is lineárisan
+változik); \(M_h(x)=-IE\mx B\vc U\) (az elem mentén lineáris).
+\textbf{Megjegyzések} (EA06/30): ha az elem terhelése csak koncentrált erő és erőpár a csomópontokban, a rugalmas
+szál DE alapján a lehajlásfüggvény harmadfokú, így az elem \emph{pontos} megoldást ad; megoszló terhelésnél a
+lehajlás magasabb fokú, a VEM csak \emph{közelítő} (elemszámmal, ill.\ magasabb fokú elemmel javítható). Az egymás
+melletti elemek lehajlás- és szögelfordulásfüggvénye folytonos, \(M_h(x)\) és \(V(x)\) szakadhat az elemek között.
+
+% ---------------------------------------------------------------------
+\subsection{Példa: befogott konzol, 1 elemmel}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.5\textwidth}\centering
+\dia[\linewidth]{img/ea06_pelda1.png}\\{\footnotesize EA06/31}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\textbf{Analitikusan} (rugalmas szál DE): \(v(x)=\frac{Fx^2}{6IE}(x-3L)\), \(\varphi(x)=\frac{Fx}{2IE}(x-2L)\),
+\(M_h(x)=F(x-L)\).\\[1mm]
+\textbf{Peremfeltételek} (EA06/33): (1) befogás: \(v_1=\Theta_1=0\) (\(F_1,M_1\neq0\) reakciók); (2) szabad vég:
+\(F_2=-F\), \(M_2=0\).
+\end{minipage}
+
+\medskip
+\noindent\textbf{Kondenzált egyenlet} (az 1--2.\ sor/oszlop törlése, EA06/34--35):
+\[
+\frac{IE}{L^3}\begin{bmatrix}12&-6L\\-6L&4L^2\end{bmatrix}\begin{bmatrix}v_2\\ \Theta_2\end{bmatrix}=\begin{bmatrix}-F\\0\end{bmatrix}
+\ \Rightarrow\
+\begin{bmatrix}v_2\\ \Theta_2\end{bmatrix}=\frac{L^3}{IE}\begin{bmatrix}1/3&1/(2L)\\1/(2L)&1/L^2\end{bmatrix}\begin{bmatrix}-F\\0\end{bmatrix}
+=-\frac{FL^2}{IE}\begin{bmatrix}L/3\\1/2\end{bmatrix}.
+\]
+Az elmozdulásmező \(v(x)=\mx N\vc U=-\Bigl[3\bigl(\tfrac xL\bigr)^2-2\bigl(\tfrac xL\bigr)^3\Bigr]\frac{FL^3}{3IE}
+-\Bigl[-x\tfrac xL+x\bigl(\tfrac xL\bigr)^2\Bigr]\frac{FL^2}{2IE}=\frac{Fx^2}{6IE}(x-3L)\) -- a \textbf{pontos
+megoldás}. Számokkal (\(IE=549{,}5\) Nm\(^2\)): \(v_2=-FL^3/(3IE)\approx-182\) mm,
+\(\Theta_2=-FL^2/(2IE)\approx-0{,}273\) rad.\sajatjel
+
+\noindent\begin{minipage}[c]{0.73\textwidth}
+\textbf{Összevetés megoszló terheléssel} (2.\ példa, kéttámaszú tartó, 1 elem, EA06/36--45): a VEM lehajlás csak
+másodfokú (\(v_{\max}^{VEM}=-pL^4/(96IE)=-5{,}684\) mm a pontos \(-5pL^4/(384IE)=-7{,}105\) mm helyett), a
+szögelfordulás lineáris (a kezdeti érintőt pontosan közelíti), a nyomaték konstans
+(\(-pL^2/12=-25\) Nm a pontos \(-pL^2/8=-37{,}5\) Nm helyett) -- több elem kell.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\textwidth}\centering
+\includegraphics[width=0.85\linewidth]{img/ea06_osszeh.png}\\{\footnotesize EA06/42}
+\end{minipage}
+
+\forras{EA06/5--30 (gerenda, BEAM elem), EA06/31--45 (példák).}

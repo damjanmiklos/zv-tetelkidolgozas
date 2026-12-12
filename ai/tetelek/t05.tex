@@ -1,0 +1,217 @@
+% =====================================================================
+%  5. TÉTEL – Tudásalapú rendszerek
+% =====================================================================
+\clearpage
+\section{Tudásalapú rendszerek, fogalmi modellezés, szabály- és esetalapú következtetés}
+\label{sec:t5}
+\markboth{5.\ Tudásalapú rendszerek}{}
+
+\begin{tetelszoveg}
+\textbf{5.} Ismertesse a gyakorlati tudásalapú rendszerek alapvető típusait! Mutassa be a fogalmi modellezés
+módszereit! Ismertesse a szabály-alapú és az eset-alapú következtetési módszerek sajátosságait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció: általános problémamegoldó helyett szakterületi tudás (DENDRAL, MYCIN). A tudásalapú (szakértői)
+        rendszer részei (ábra). (2 perc)
+  \item Típusok: reprezentációs formák (fogalmi háló, ontológia, szemantikus web, tudásgráf) és következtetési módszerek
+        (szabály-, eset-, adatalapú, korlátozás-programozás); deduktív/induktív/abduktív. (3 perc)
+  \item Fogalmi modellezés: osztály, alosztály, példány, tulajdonság, reláció, érték; is-a / instance-of; öröklődés
+        és konfliktus (M-33 példa); kapcsolat a logikával; alkalmazás: folyamattervezés. (4 perc)
+  \item Szabályalapú rendszer: adatbázis + szabálybázis, tüzelési ciklus, RETE, konfliktusfeloldás, példa (M17/G2),
+        előnyök/hátrányok. (4 perc)
+  \item Esetalapú rendszer: 4R ciklus (keresés, választás, módosítás, tárolás), hasonlóság, előnyök/hátrányok. (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Tudásalapú rendszerek és típusaik}
+% ---------------------------------------------------------------------
+Az MI korai (1950--60-as évekbeli) célja egy \emph{általános problémamegoldó} mechanizmus volt, ami azonban nehezen
+skálázódott. Az alternatíva a \textbf{szakterületi (domain-specific) tudás} integrálása: a szakértői tapasztalat gyors,
+célzott következtetést tesz lehetővé (E8/4). Korai \textbf{szakértői rendszerek}: \emph{DENDRAL} (1969, kémiai
+szerkezetmeghatározás szabályokkal és heurisztikákkal), \emph{MYCIN} (1972, fertőzések diagnosztikája, 450 szakértői
+szabály, bizonytalansági tényezőkkel, tapasztalt orvosokkal összemérhető teljesítmény). A 70--80-as évek a tudásalapú
+rendszerek fénykora.
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e8_d06_szakerto.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\small\textbf{A tudásalapú rendszer fő részei} (E8/5--6):
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{tudásbázis}: tények, fogalmak, szabályok, relációk;
+  \item \textbf{következtető mechanizmus} (inference engine): logikai vagy heurisztikus eljárásokkal új ismereteket
+        vezet le;
+  \item \textbf{tudásszerző modul}: bővítés új szabályokkal, tapasztalatokkal (a szakértőtől);
+  \item \textbf{felhasználói felület}: kérdés (query) be, javaslat (advice) ki.
+\end{itemize}
+\end{minipage}
+\caption{A szakértői rendszer felépítése (E8/6).}
+\label{fig:t5_szakerto}
+\end{figure}
+
+\begin{fontos}[Gyakorlati tudásalapú rendszerek típusai (E8/7--10)]
+\textbf{A tudásreprezentáció formája szerint:}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{fogalmi (szemantikus) hálók}: csomópontok (fogalmak) és élek (kapcsolatok), hierarchia és
+        tulajdonságöröklés;
+  \item \textbf{ontológiák}: egy szakterület fogalmainak, kapcsolatainak és szabályainak formális, géppel értelmezhető
+        leírása;
+  \item \textbf{szemantikus web}: webes adatok szabványos, géppel feldolgozható összekapcsolása ontológiákra építve;
+  \item \textbf{tudásgráf}: egyedek, tulajdonságok, kapcsolatok gráfként -- heterogén adatok integrálására, lekérdezésére
+        (a két utóbbi: \ref{sec:t7}.\ tétel).
+\end{itemize}
+\textbf{A következtetés módja szerint:} \textbf{szabályalapú} (HA--AKKOR szabályok), \textbf{esetalapú} (korábbi
+megoldott esetek alapján), \textbf{adatalapú} (adatmintákból, gépi tanulás, \ref{sec:t8}.\ tétel),
+\textbf{korlátozás-programozás} (\ref{sec:t4}.\ tétel). A következtetés jellege lehet \emph{deduktív} (szabályból
+tény), \emph{induktív} (példákból általánosítás) vagy \emph{abduktív} (magyarázatkeresés).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Fogalmi modellezés: fogalmi háló alapú reprezentáció}
+% ---------------------------------------------------------------------
+A fogalmi modellezés módszerei (E8/7--8): \emph{fogalmi (szemantikus) háló} és a vele rokon \emph{keretek},
+\emph{ontológiák}, \emph{tudásgráfok} (az utóbbiakat lásd a \ref{sec:t7}.\ tételben). A diák a fogalmi háló alapú
+reprezentációt részletezik.
+\textbf{Elemei} (E8/11--12):
+\begin{itemize}[nosep]
+  \item \textbf{osztály}: általános fogalom, kategória; a bizonyos szempontból hasonló objektumpéldányok közös osztályba
+        sorolhatók, az osztályok hierarchiába szervezhetők;
+  \item \textbf{alosztály}: specifikusabb változat, \emph{örökli} a fölérendelt osztály tulajdonságait;
+  \item \textbf{példány}: konkrét egyed, örökli az osztályai tulajdonságait;
+  \item \textbf{tulajdonság}: az osztályhoz/példányhoz tartozó jellemző (az osztályé az összes elemére érvényes lehet);
+  \item \textbf{reláció}: a fogalmak közötti kapcsolat -- ezek alkotják a hálót;
+  \item \textbf{érték}: opcionális, akár több is; osztályszinten \emph{default érték} adható a példányoknak.
+\end{itemize}
+\textbf{Hierarchia} (E8/13): speciális relációk, öröklődés akár több helyről: \textbf{is-a} (osztály--alosztály, pl.\
+szerszámgép $\leftarrow$ eszterga, marógép) és \textbf{instance-of} (osztály--példány, pl.\ marógép $\leftarrow$ M-21,
+M-22). \textbf{Kapcsolat a logikával} (E8/14): a keretek (\texttt{defframe}) osztályokat és példányokat írnak le;
+az is-a reláció \emph{univerzális kvantor}: $\forall x\ \textit{marógép-körasztallal}(x)\Rightarrow
+\textit{marógép}(x)$.
+
+\textbf{Konfliktus öröklődéskor} (E8/15--16): default értékeknél és több helyről örökölt értékeknél kérdés, melyiket
+vegye fel a változó -- a következtetés \textbf{nem monoton} (új tény felülírhat korábbi következtetést). Feloldás:
+\textbf{a közelebbi, specifikusabb érték számít}.
+\begin{figure}[H]
+\begin{minipage}[c]{0.55\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e8_d16_konfl.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}
+\caption{Hány vezérelt tengelye van M-33-nak, és szabad-e? A marógép defaultja 3 tengely és ,,szabad''; a körasztalos
+marógépé 4 tengely; a karbantartott berendezés ,,foglalt''. M-33 mindkét utóbbi példánya, így a közelebbi értékek
+érvényesek: \textbf{4 tengely, foglalt} (E8/16).}
+\label{fig:t5_konfl}
+\end{minipage}
+\end{figure}
+\textbf{Előnyei} (E8/17): a hétköznapi gondolkodáshoz illő, objektumok köré csoportosított tudás; hierarchikus
+osztályozás; a gráf könnyen érthető, ábrázolható, módosítható; hatékony következtetés az osztályok és példányok
+tulajdonságaiból. \textbf{Alkalmazás} (E8/18--32): \emph{alaksajátosság-alapú (feature-based) gyártási
+folyamattervezés} -- a CAD-modellből a rendszer felismeri az alaksajátosságokat (geometria + tűrések), ontológiában
+(OWL) tárolt technológiai tudás és szabálybázis alapján gépet, szerszámot, műveleteket választ, felírja a műveletek
+precedenciagráfját, és automatikusan generálja a műveleti sorrendtervet.
+
+% ---------------------------------------------------------------------
+\subsection{Szabályalapú rendszerek}
+% ---------------------------------------------------------------------
+(E8/33--34) \textbf{HA--AKKOR} szabályok, ahol a következmény nem egyszerű logikai állítás, hanem \textbf{javaslat egy
+akció végrehajtására}: \emph{feltétel $\Rightarrow$ akció}, ,,bármikor, ha a feltétel kielégül, hajtsd végre az
+akciót''.
+\begin{itemize}[nosep]
+  \item \textbf{Tudásbázis = adatbázis + szabálybázis}. Az adatbázis pozitív elemi tényállítások halmaza, \textbf{zárt
+        világ feltevéssel} (ami nincs benne, az hamis), pl.\ \texttt{(gép G2 szabad)}.
+  \item \emph{Feltétel}: adatbázisbeli tényekre vonatkozó minták (változókkal), ÉS/VAGY/tagadás. \emph{Akció}: tények
+        hozzáadása/törlése, mellékhatások (I/O).
+  \item A következtetés alapvetően \textbf{előre láncolás} (adatvezérelt): új tényeket ad hozzá, a hamissá váltakat törli.
+\end{itemize}
+
+\begin{figure}[H]
+\vspace{-4pt}
+\begin{minipage}[c]{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e8_d36_tuzeles.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.63\textwidth}
+\caption{A tüzelési ciklus (E8/36). \textbf{Mintaillesztés}: a feltételek változóinak lekötése az adatbázis tényeire
+-- hatékonyan a \textbf{RETE} algoritmussal (a szabályokat hálóvá fordítja, és csak a megváltozott tényekhez kapcsolódó
+csomópontokat frissíti, mert a változások lokálisak; nyilvántartja az aktiválható szabályokat). \textbf{Választás}
+(konfliktusfeloldás) az aktiválható szabálypéldányok közül. \textbf{Tüzelés}: a kiválasztott szabály végrehajtása,
+ami módosítja az adatbázist -- és a ciklus újraindul.}
+\label{fig:t5_tuzeles}
+\end{minipage}
+\end{figure}
+\textbf{Választás = konfliktusfeloldás} (E8/43): egy szabály feltétele többféleképpen is kielégülhet
+(\emph{szabálypéldányok}), és egyszerre több szabály is tüzelhet. Vezérlési stratégiák: a legfrissebb tényre illeszkedő
+tüzel; a \emph{legspecifikusabb} (legtöbb feltételű) tüzel; ugyanaz nem tüzel ismételten; a legnagyobb prioritású tüzel.
+
+\paragraph{Kidolgozott példa} (E8/35, 44). Szabály:
+\begin{center}\small\ttfamily
+\begin{tabular}{@{}l@{}}
+(defrule tégy-munkadarabot-gépre\\
+\ \ ?f1 <- (gép ?G szabad)\ \ \ ?f2 <- (munkadarab ?MD rendelkezésre-áll)\\
+\ \ (not (munkadarab ?MD kész))\ \ \ (igényli ?MD ?G)\\
+\ \ -> (add (munkadarab ?MD gépen ?G))\ \ (delete ?f1 ?f2))
+\end{tabular}
+\end{center}
+Adatbázis: \texttt{(gép G2 szabad)}, \texttt{(munkadarab M17 rendelkezésre-áll)}, \texttt{(igényli M17 G2)}. A
+mintaillesztés a $\{?G/G2,\ ?MD/M17\}$ lekötést találja; tüzeléskor új tény: \texttt{(munkadarab M17 gépen G2)} (és a
+gép foglalttá válik), törölt tények: \texttt{(munkadarab M17 rendelkezésre-áll)}, \texttt{(gép G2 szabad)}. Ha a gép
+jelzi a megmunkálás végét, a \texttt{munkadarab-elkészült} szabály tüzel: \texttt{(munkadarab M17 kész)}, \texttt{(gép
+G2 szabad)}.
+
+\textbf{Komplex rendszerek} (E8/45): strukturált adatbázis (fogalmi háló), csoportosított, priorizált szabálybázis,
+gazdag mintanyelv, adatvezérelt (előre), célvezérelt (hátra) vagy vegyes láncolás.
+
+
+% ---------------------------------------------------------------------
+\subsection{Esetalapú rendszerek (case-based reasoning, CBR)}
+% ---------------------------------------------------------------------
+(E8/47--48) \textbf{Alapfelvetés}: ,,amilyen volt a múlt, olyan lesz a jövő''; az igazi tapasztalat nehezen
+ragadható meg szabályokkal -- inkább többé-kevésbé általánosított \emph{esetek} szövevénye. \textbf{Módszer}: korábbi
+feladatok sikeres megoldásainak újrafelhasználása (a szabályalapú \emph{általánosított} tudásával szemben
+\emph{konkrét} esetekből, analógiával következtet). Analógia: angolszász precedensjog, variánsmódszer a mérnöki
+tervezésben. \textbf{Esetbázis}: feladatok + megoldásaik leírása; az esetleíró attribútumok lehetnek szöveges
+(,,maszatos oldalakat nyomtat''), numerikus (kor = 8 év), szimbolikus (gyártó = Canon), logikai (nyomtat = igen). Alkalmazás: intelligens súgó, válaszadás nagy
+adatbázisokban ,,puha'' illesztéssel.
+
+\begin{figure}[H]
+\vspace{-4pt}
+\begin{minipage}[c]{0.28\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e8_d49_cbr.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.68\textwidth}
+\small
+\textbf{Az esetalapú következtetés lépései} (E8/49--51):
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Keresés (visszakeresés)}: hasonló esetek illesztése; a távolság attribútumtípusonként más (folytonos:
+        normalizálás + euklideszi; bináris: Hamming), súlyozással egyetlen kombinált távolság;
+        \emph{$k$-legközelebbi szomszéd} elv.
+  \item \textbf{Választás}: a többé-kevésbé illeszkedő esetek közül a legalkalmasabb.
+  \item \textbf{Módosítás}: a régi megoldás adaptálása az új körülményekhez -- \emph{nagyon nehéz automatizálni}.
+  \item \textbf{Tárolás}: az új eset az esettárba kerül -- a \emph{tanulás} egy módja.
+\end{enumerate}
+\captionof{figure}{Az esetalapú következtetés ciklusa (E8/49): az esettár és a felhasználó (általános tudásbázis)
+minden lépésben részt vesz.}
+\end{minipage}
+\label{fig:t5_cbr}
+\end{figure}
+
+\noindent{\footnotesize
+\begin{tabular}{@{}p{0.11\textwidth}p{0.4\textwidth}p{0.43\textwidth}@{}}
+\toprule
+ & \textbf{Előnyök} & \textbf{Hátrányok} \\ \midrule
+\textbf{szabály\-alapú} (E8/46) &
+közel áll az emberi gondolkodáshoz; tudás-,,darabkák'' megragadására alkalmas; inkrementálisan fejleszthető (de csak
+egy bizonyos bonyolultságig) &
+\textbf{törékeny}: ha hiányzik egy szabály, nem ad választ vagy rosszat ad; a vezérlés szerepe nagy (hatékony
+következtetéshez kifinomult vezérlés kell); logikai jellegű, diszkrét döntésekre jó, folytonos optimalizálásra kevésbé \\
+\textbf{eset\-alapú} (E8/52) &
+általában egyszerű létrehozni; használat közben tovább fejlődik (feladatmegoldás és tanulás egyszerre) &
+informális (nem egzakt) megoldás; csak az esetek által lefedett problémákat oldja meg; az adaptálás nem automatikus \\
+\bottomrule
+\end{tabular}}
+
+
+
+\forras{E8 (Tudásalapú rendszerek) 4--52.\ dia.}

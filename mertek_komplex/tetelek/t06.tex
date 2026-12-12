@@ -1,0 +1,248 @@
+% =====================================================================
+%  6. TÉTEL – Szingularitások, Laurent-sor, reziduum-tétel; konform leképezések, alapfüggvények
+% =====================================================================
+\clearpage
+\section{Szingularitások, Laurent-sor, reziduum-tétel; konform leképezések}
+\label{sec:t6}
+\markboth{6.\ Laurent, reziduum, konform leképezések}{}
+
+\begin{tetelszoveg}
+\textbf{6.} Szinguláris helyek és osztályozásuk, Laurent-sorfejtés, reziduum, kapcsolat a szingularitásokkal,
+reziduum-tétel. Konform leképezések, alapfüggvények és tulajdonságaik.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Izolált szingularitás; megszüntethető, pólus (rend), lényeges; példák (\(\frac{\sin z}{z}\), \(\frac1{z^k}\), \(e^{1/z}\);
+        \(\log z\) nem izolált). (2 perc)
+  \item Laurent-sor körgyűrűben, együtthatók integrállal; kapcsolat a szingularitás típusával (negatív indexű tagok);
+        meromorf. (3 perc)
+  \item Reziduum \(=c_{-1}\); számítása (egyszerű pólus \(g/h'\), \(k\)-adrendű pólus képlet); reziduum-tétel;
+        példa: \(\frac1{(z-1)(z-2)}\) három tartományon. (4 perc)
+  \item Konform leképezés: szögtartó, \(f'\neq0\); egyrétű; Riemann-féle leképezési tétel. (2 perc)
+  \item Alapfüggvények: \(az+b\), \(1/z\), lineáris törtfüggvény (felbontás, körtartás, speciális esetek, 3 pont),
+        \(z^2\), \(e^z\), \(\log z\). (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Szinguláris helyek és osztályozásuk}
+% ---------------------------------------------------------------------
+\begin{defi}[izolált szingularitás]
+Ha \(f\) a \(z_0\) egy környezetében \(z_0\) kivételével mindenütt differenciálható, akkor \(z_0\) az \(f\)
+\textbf{izolált szingularitása}. Pl.\ \(z=0\) izolált szingularitása \(e^{1/z}\)-nek, de \emph{nem} izolált
+szingularitása \(\log z\)-nek (a 0 egyetlen kilyukasztott környezetében sem egyértékű analitikus: elágazási pont\sajatjel).
+\end{defi}
+\begin{fontos}[A szingularitások osztályozása]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Megszüntethető}: van \(w_0\in\C\), hogy az \(f(z_0)=w_0\) kiterjesztéssel \(f\) differenciálható lesz \(z_0\)-ban
+        (pl.\ \(\frac{\sin z}{z}\), \(w_0=1\)).
+  \item \textbf{Pólus}: nem megszüntethető, de van \(k\in\N\), hogy \(g(z)=f(z)(z-z_0)^k\) (alkalmas \(g(z_0)\)-lal) már
+        analitikus \(z_0\)-ban; a legkisebb ilyen \(k\) a \textbf{pólus rendje} (pl.\ \(\frac1{z^3}\): harmadrendű).
+  \item \textbf{Lényeges} szingularitás: se nem megszüntethető, se nem pólus (pl.\ \(e^{1/z}\) a 0-ban).
+\end{itemize}
+\end{fontos}
+Kérdés: hogyan fejthető sorba a függvény egy szingularitás \emph{körül}? \(\Rightarrow\) Laurent-sor.
+
+% ---------------------------------------------------------------------
+\subsection{Laurent-sorfejtés}
+% ---------------------------------------------------------------------
+\begin{tet}[Laurent-sorfejtés]
+Legyen \(f\) analitikus a \(z_0\) körüli \(\{z: r<|z-z_0|<R\}\) körgyűrűben. Ekkor a körgyűrű minden pontjában
+\[\boxed{f(z)=\sum_{n=-\infty}^{\infty}c_n(z-z_0)^n,\qquad c_n=\frac{1}{2\pi i}\oint_G\frac{f(\xi)}{(\xi-z_0)^{n+1}}\dd\xi\quad(n\in\Z),}\]
+ahol \(G\) a körgyűrűben haladó, \(z_0\)-t pozitív irányban egyszer körbejáró egyszerű zárt görbe.
+\end{tet}
+A \(n\ge0\) tagok a \textbf{reguláris rész} (Taylor-szerű), a \(n<0\) tagok a \textbf{főrész}\sajatjel. Ha \(f\) a teljes
+\(|z-z_0|<R\) körlapon analitikus, minden \(c_{-n}=0\) és a Taylor-sort kapjuk (\(c_n=f^{(n)}(z_0)/n!\), 5.\ tétel).
+
+\begin{fontos}[Kapcsolat a szingularitás típusával (\(z_0\) körüli Laurent-sor, \(0<|z-z_0|<R\))]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(z_0\) \textbf{megszüntethető} \(\Leftrightarrow\) minden \(c_{-n}=0\) (\(n\in\N\)): Taylor-sort kapunk;
+  \item \(z_0\) \textbf{\(k\)-adrendű pólus} \(\Leftrightarrow\) \(c_{-k}\neq0\), és \(c_{-m}=0\), ha \(m>k\) (véges sok negatív tag);
+  \item \(z_0\) \textbf{lényeges} \(\Leftrightarrow\) \textbf{végtelen sok} nemnulla negatív indexű tag
+        (pl.\ \(e^{1/z}=\sum_{n=0}^\infty\frac{1}{n!\,z^n}\)).
+\end{itemize}
+Egy \(T\) tartományban csak izolált szingularitásokkal, mégpedig \textbf{pólusokkal} rendelkező függvény
+\(T\)-ben \textbf{meromorf}.
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Reziduum és a reziduum-tétel}
+% ---------------------------------------------------------------------
+\begin{defi}[reziduum]
+Ha \(z_0\) az \(f\) izolált szinguláris helye, a \(z_0\) körüli Laurent-sor \(c_{-1}\) együtthatója a \(z_0\)-hoz tartozó
+\textbf{reziduum}:
+\(\displaystyle\Res(f,z_0)=c_{-1}=\frac{1}{2\pi i}\oint_Gf(z)\dd z\) (a \(c_n\) képlete \(n=-1\)-re).
+\end{defi}
+\textbf{Példák (KFT-6, 9--10.\ dia):}
+\(\frac1{z^3}+\frac2{z^2}+\frac4z+5+6z\): harmadrendű pólus, \(\Res=4\);\quad
+\(\frac{\sin z}z=1-\frac{z^2}{3!}+\dots\): megszüntethető, \(\Res=0\);\quad
+\(\frac{z+1}z=1+\frac1z\): elsőrendű pólus, \(\Res=1\);\quad
+\(e^{1/z}\): lényeges, \(\Res(f,0)=c_{-1}=\frac1{1!}=1\).
+
+\begin{tet}[reziduum-tétel]
+Legyen \(f\) analitikus a pozitív irányítású, egyszerű, zárt \(G\) görbén és belsejében, kivéve a belsejében fekvő véges
+sok \(z_1,\dots,z_n\) izolált szinguláris pontot. Ekkor
+\[\boxed{\oint_Gf(z)\dd z=2\pi i\sum_{i=1}^n\Res(f,z_i).}\]
+\end{tet}
+\biz\sajatjel{} A Cauchy-tétel általánosítása (5.\ tétel, \ref{fig:t5_gorbek}.\ ábra) szerint \(\oint_G=\sum_i\oint_{k_i}\)
+(kis körök a \(z_i\) körül). A \(k_i\)-n a Laurent-sort tagonként integrálva
+\(\oint_{k_i}(z-z_i)^n\dd z=2\pi i\) ha \(n=-1\), különben 0 \(\Rightarrow\oint_{k_i}f\dd z=2\pi i\,c_{-1}\).
+
+\begin{fontos}[A reziduum kiszámítása (KFT-6, 12.\ dia)]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Egyszerű pólus} \(f=g/h\) alakban: ha \(g,h\) analitikus, \(h(z_0)=0\), \(h'(z_0)\neq0\), akkor
+        \(\displaystyle\Res\Bigl(\frac gh,z_0\Bigr)=\frac{g(z_0)}{h'(z_0)}\).
+  \item \textbf{\(k\)-adrendű pólus}: \(g(z)=(z-z_0)^kf(z)\) mellett
+        \(\displaystyle\Res(f,z_0)=\frac{g^{(k-1)}(z_0)}{(k-1)!}\).
+\end{enumerate}
+\end{fontos}
+
+\begin{pelda}[\(f(z)=\frac{1}{(z-1)(z-2)}\): Laurent-sorok és reziduumok (KFT-6, 3.b feladat; saját jegyzet)]
+\begin{minipage}[c]{0.40\textwidth}\centering
+\resizebox{\linewidth}{!}{\input{figs/t6_laurent.tex}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+Parciális törtekre bontva \(f(z)=\frac{1}{z-2}-\frac{1}{z-1}\). A mértani sor \(\frac1{1-q}=\sum q^n\) (\(|q|<1\))
+mindig arra a hányadosra alkalmazandó, amelyik az adott tartományon 1-nél kisebb abszolút értékű:
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(\frac1{z-2}=-\frac12\cdot\frac1{1-z/2}=-\sum_{n\ge0}\frac{z^n}{2^{n+1}}\), ha \(|z|<2\);\quad
+        ill.\ \(\frac1z\cdot\frac1{1-2/z}=\sum_{n\ge1}\frac{2^{n-1}}{z^n}\), ha \(|z|>2\);
+  \item \(-\frac1{z-1}=\frac1{1-z}=\sum_{n\ge0}z^n\), ha \(|z|<1\);\quad
+        ill.\ \(-\frac1z\cdot\frac1{1-1/z}=-\sum_{n\ge1}\frac1{z^n}\), ha \(|z|>1\).
+\end{itemize}
+\end{minipage}
+
+\smallskip
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(|z|<1\): \(f=\sum_{n\ge0}\bigl(1-2^{-n-1}\bigr)z^n\) -- \textbf{Taylor-sor} (a 0 körül nincs szingularitás).
+  \item \(1<|z|<2\): \(f=-\sum_{n\ge1}z^{-n}-\sum_{n\ge0}\frac{z^n}{2^{n+1}}\) -- végtelen sok negatív tag, mégsem lényeges
+        szingularitás: ez nem a 0 \emph{kilyukasztott} környezetére vonatkozó sor; \(c_{-1}=-1\).
+  \item \(|z|>2\): \(f=\sum_{n\ge1}(2^{n-1}-1)z^{-n}=\frac1{z^2}+\frac3{z^3}+\frac7{z^4}+\dots\); \(c_{-1}=0\).
+\end{itemize}
+\textbf{Reziduumok} (egyszerű pólusok, 1.\ képlet): \(\Res(f,1)=\frac{1}{1-2}=-1\), \(\Res(f,2)=\frac1{2-1}=1\).
+\textbf{Reziduum-tétel}: \(\oint_{|z|=1{,}5}f\dd z=2\pi i\cdot(-1)=-2\pi i\) (csak \(z=1\) van belül) -- egyezik a gyűrűbeli sor
+\(c_{-1}=-1\) együtthatójával; \(\oint_{|z|=3}f\dd z=2\pi i(-1+1)=0\) -- egyezik a \(|z|>2\) sor \(c_{-1}=0\)-jával.
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{Konform leképezések}
+% ---------------------------------------------------------------------
+\begin{defi}[konform leképezés]
+\(f\) \textbf{konform a \(z_0\) pontban}, ha van olyan \(\varphi\) szög és \(a>0\) skalár, hogy bármely \(z_0\)-on áthaladó
+rektifikálható \(\gamma(t)\) görbére a \(z_0\)-beli érintővektort \(\varphi\) szöggel elforgatja és \(a\)-szorosára nyújtja
+(\(\Rightarrow\) \textbf{szögtartó}, irányítást is tart). Ha minden pontban konform: a tartományon konform leképezés.
+\end{defi}
+A konformitás \textbf{lokális}: különböző pontokban a forgatás (\(\varphi=\arg f'(z_0)\)) és a nyújtás (\(a=|f'(z_0)|\)) eltérhet.
+\begin{figure}[H]
+\centering
+\dia[0.62\textwidth]{img/kft7_03_konf.png}
+\caption{(KFT-7, 3.\ dia) Konform leképezés: a \(z_0\)-on átmenő \(\gamma_1,\gamma_2\) görbék érintői által bezárt szög a
+képgörbék (\(f\circ\gamma_1\), \(f\circ\gamma_2\)) érintői között \(w_0\)-ban megmarad.}
+\label{fig:t6_konf}
+\end{figure}
+
+\begin{fontos}[Konformitás és \(f'\) (KFT-7, 2--7.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Reguláris \(f\) akkor és csak akkor képezi le \(z_0\) egy környezetét \(w_0=f(z_0)\) egy környezetére
+        \textbf{kölcsönösen egyértelműen és konform módon}, ha \(\boxed{f'(z_0)\neq0}\).
+  \item \(f\) \textbf{egyrétű} \(T\)-n, ha holomorf és különböző pontokban különböző értéket vesz fel (injektív). Egyrétű
+        \(f\)-re \(f'\) sehol sem 0, és a leképezés mindenütt konform; \(T\)-t kölcsönösen egyértelműen és konform módon
+        képezi le egy \(T^*\) tartományra (a határt a határba, folytonosan és iránytartóan).
+  \item \textbf{Riemann-féle leképezési tétel}: minden egyszeresen összefüggő \(T\) tartomány, amelynek határa nem csak egy
+        pontból áll, kölcsönösen egyértelmű, folytonos és konform módon leképezhető a \textbf{kör belsejére}. (A gyakorlati
+        kérdés: adott tartományt adott tartományra vigyünk -- egyszeresen összefüggőek között ez mindig lehetséges.)
+  \item Az egységkör belsejét önmagára egyrétűen, a középpontot helyben hagyva leképező \(f\) \textbf{forgatás}:
+        \(f(z)=e^{i\theta}z\); az egységkört önmagára képező egyrétű függvények (tört)lineárisak.
+\end{itemize}
+\end{fontos}
+\noindent\sajatjel{} Mérnöki haszon: a Laplace-egyenlet konform leképezéssel invariáns, így bonyolult tartományon
+(pl.\ szárnyprofil körül) a potenciáláramlást egyszerű tartományra (kör) visszavezetve lehet megoldani -- vö.\ 4.\ tétel.
+
+% ---------------------------------------------------------------------
+\subsection{Alapfüggvények és tulajdonságaik}
+% ---------------------------------------------------------------------
+\paragraph{Lineáris egész függvény: \(w=az+b\) (\(a\neq0\)).} A teljes \(z\) és \(w\) síkok között kölcsönösen egyértelmű,
+\textbf{hasonlósági transzformáció}: \(a=re^{i\theta}\)-val \(r\)-szeres nyújtás, \(\theta\) forgatás, majd \(b\)-vel eltolás.
+Körtartó; fixpontja \(z=\frac{b}{1-a}\) (\(a\neq1\)); adott egyenes/kör adott egyenesbe/körbe vihető vele.
+
+\noindent\begin{minipage}[c]{0.6\textwidth}
+\textbf{Reciprok függvény: \(w=1/z\).} Kölcsönösen egyértelmű (\(0\leftrightarrow\infty\)); az \(|z|=1\) körre vett
+\textbf{inverzió} (\(z\mapsto1/\bar z\)) és a valós tengelyre vett \textbf{tükrözés} egymásutánja (\(|w|=1/|z|\),
+\(\arg w=-\arg z\)). Konform, fixpontjai \(z=\pm1\). \textbf{Körtartó}: origón átmenő egyenes \(\to\) origón átmenő
+egyenes; origón át nem menő egyenes \(\to\) origón átmenő kör, és fordítva; köröket és egyeneseket körökbe és
+egyenesekbe visz.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}\centering
+\dia[0.92\linewidth]{img/kft7_12_recip.png}
+\captionof{figure}{\(1/z\) szerkesztése: inverzió, majd tükrözés (KFT-7, 12.\ dia).}
+\label{fig:t6_recip}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.42\textwidth}\centering\dia[0.96\linewidth]{img/kft7_11_lin.png}\end{minipage}\hfill
+\begin{minipage}[c]{0.55\textwidth}\centering\dia[0.96\linewidth]{img/kft7_13_rec.png}\end{minipage}
+\caption{(KFT-7, 11.\ és 13.\ dia) Bal: \(w=az\) forgatva nyújt, \(w=az+b\) még el is told (az egységnégyzet képe).
+Jobb: \(w=1/z\): az origó körüli körök képe origó körüli kör, \(|z|<1\) és \(|z|>1\) helyet cserél, a körüljárás megfordul.}
+\label{fig:t6_lin}
+\end{figure}
+
+\paragraph{Lineáris törtfüggvény (Möbius-transzformáció):}
+\(\displaystyle w=\frac{az+b}{cz+d}\), \(ad-bc\neq0\). Ha \(c\neq0\): \(f(-\frac dc)=\infty\), \(f(\infty)=\frac ac\); ha \(c=0\):
+\(f(\infty)=\infty\) -- ezért a \textbf{Riemann-gömbön} (\(\C\cup\{\infty\}\), a sztereografikus vetítéssel) értelmes.
+\[c\neq0:\qquad w=\frac ac+\frac{bc-ad}{c^2}\cdot\frac{1}{z+\frac dc}\quad\Rightarrow\quad
+w_1=z+\tfrac dc,\quad w_2=\tfrac1{w_1},\quad w=\tfrac ac+\tfrac{bc-ad}{c^2}\,w_2.\]
+Tehát \textbf{eltolások, nemnulla konstanssal szorzás és az \(1/z\) generálja} -- mindazon tulajdonságokkal bír, mint ezek:
+bijekció a Riemann-gömbön, konform, \textbf{kört/egyenest körbe/egyenesbe visz}.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Felső félsík \(\to\) egységkörlemez}: \(w=e^{i\varphi}\frac{z-z_0}{z-\bar z_0}\) (\(\Im z_0>0\)\sajatjel):
+        \(\Im z>0\mapsto|w|<1\), \(\Im z=0\mapsto|w|=1\), \(\Im z<0\mapsto|w|>1\) (\ref{fig:t6_felsik}.\ ábra).
+  \item \textbf{Egységkörlemez \(\to\) önmaga}: \(w=e^{i\varphi}\frac{z-z_0}{1-\bar z_0z}\) (\(|z_0|<1\)).
+  \item \textbf{Felső félsík \(\to\) önmaga}: \(w=\frac{az+b}{cz+d}\), \(a,b,c,d\in\R\) (a dián \(ad-bc\neq0\); valójában
+        \(ad-bc>0\) kell, különben a felső félsík az alsóba kerül\sajatjel).
+  \item \textbf{Három pont}: \(z_1,z_2,z_3\mapsto w_1,w_2,w_3\) egyértelműen előírható:
+        \(f_1(z)=\frac{(z-z_1)(z_2-z_3)}{(z-z_3)(z_2-z_1)}\) a \(z_1,z_2,z_3\)-at \(0,1,\infty\)-be viszi, \(f_2(w)\) ugyanígy a
+        \(w_i\)-ket; a keresett leképezés \(f=f_2^{-1}\circ f_1\).
+\end{itemize}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.48\textwidth}\centering
+\dia[0.97\linewidth]{img/kft7_17_felsik.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.48\textwidth}
+\caption{(KFT-7, 17.\ dia) \(w=\frac{z-i}{z+i}\) (\(z_0=i\), \(\varphi=0\)): a felső félsík a \(|w|<1\) körlapba, a valós
+tengely az egységkörbe kerül (\(-1\mapsto i\), \(0\mapsto-1\), \(1\mapsto-i\), \(i\mapsto0\)); a vízszintes egyenesek képei
+az \(1\)-en átmenő, belül érintő körök.}
+\label{fig:t6_felsik}
+\end{minipage}
+\end{figure}
+
+\paragraph{\(w=z^2\).} \(z^2=(x^2-y^2)+i\,2xy\); polárisan \(r e^{i\varphi}\mapsto r^2e^{i2\varphi}\): a \(\varphi\) irányszögű sugár
+képe \(2\varphi\) irányszögű sugár (szögkétszerezés az origóban: ott \(f'(0)=0\), \textbf{nem konform}). Az első síknegyed
+függőleges egyeneseinek képe parabolák; a felső félsík a teljes síkra képeződik; \(z^2=(-z)^2\) miatt nem egyrétű a teljes
+síkon (\ref{fig:t6_alap}.\ ábra).
+
+\paragraph{\(w=e^z\).} \(e^{x+iy}=e^x(\cos y+i\sin y)\) (Euler-formula). \textbf{Függőleges} egyenesek (\(x=\)áll.) képe
+\textbf{origó körüli körök}, \textbf{vízszintes} egyenesek (\(y=\)áll.) képe \textbf{origóból induló sugarak}. Periodikus
+(\(2\pi i\) szerint): bármely \(2\pi\) széles vízszintes sáv (pl.\ \(-\pi<y\le\pi\)) képe a teljes sík az origó kivételével
+(\(e^z\neq0\)). \((e^z)'=e^z\neq0\), így mindenütt konform.
+\begin{figure}[H]
+\centering
+\dia[0.72\textwidth]{img/kft1_17_z2.png}\\[2.5mm]
+\dia[0.75\textwidth]{img/kft1_20_exp.png}
+\caption{(KFT-1, 17.\ és 20.\ dia) Fent: \(w=z^2\) -- az első negyed függőleges sávjainak képe parabolák által határolt
+tartományok. Lent: \(w=e^z\) -- függőleges egyenesek \(\to\) koncentrikus körök, vízszintesek \(\to\) sugarak.}
+\label{fig:t6_alap}
+\end{figure}
+
+\paragraph{\(z=\log w\).} Az \(e^z=w\) inverze, minden \(w\neq0\)-ra értelmezett, \textbf{végtelen sok értékű}:
+\(\log w=\ln|w|+i(\arg w+2k\pi)\), \(k\in\Z\). A \(-\pi<y<\pi\) sávba eső érték a \textbf{főérték}. Koncentrikus körök képe
+függőleges, sugarak képe vízszintes egyenes (az \(e^z\) fordítottja). \sajatjel{} Hasonlóan
+\(\cos z=\frac{e^{iz}+e^{-iz}}2\), \(\sin z=\frac{e^{iz}-e^{-iz}}{2i}\) (inverz Euler-formula) -- a komplexben nem korlátosak.
+
+\paragraph{Zsukovszkij-függvény (saját órai jegyzet).} \(w=\frac12\bigl(z+\frac1z\bigr)\): az \(|z|=r\) körök képe
+ellipszisek, az egységkör képe a \([-1,1]\) szakasz (\(z=e^{i\varphi}\mapsto\cos\varphi\)) -- a szárnyprofil-leképezések alapja\sajatjel.
+
+\forras{Komplex függvénytan KFT-6 (4--13.\ dia), KFT-7 (2--19.\ dia), KFT-1 (12, 15--24.\ dia); példa és Zsukovszkij:
+saját órai jegyzet (8--12.\ o.).}

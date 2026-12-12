@@ -1,0 +1,185 @@
+% =====================================================================
+%  4. TÉTEL – Vezérlések csoportosítása, programvezérlés, megbízhatóság, védelem
+% =====================================================================
+\clearpage
+\section{Vezérlések csoportosítása, megbízhatóság, védelmi funkciók}
+\label{sec:t4}
+\markboth{4.\ Vezérlések, megbízhatóság, védelem}{}
+
+\begin{tetelszoveg}
+\textbf{4.} A vezérlések csoportosítása. Programvezérlés fajtái. Vezérlések megbízhatóságának növelési lehetőségei.
+Védelmi funkciók ipari rendszerekben.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Vezérlés definíciója (nyílt hatáslánc), összevetés a szabályozással; a vezérlési lánc elemei. (3 perc)
+  \item Csoportosítás jelfeldolgozás szerint: szinkron / aszinkron, logikai (kombinációs) / lefutó
+        (szekvenciális); megvalósítás szerint: mechanikus, pneumatikus, relés, elektronikus, PLC. (4 perc)
+  \item Programvezérlés fajtái: idővezérelt és folyamatvezérelt lefutó vezérlés, példák. (2 perc)
+  \item Megbízhatóság: kádgörbe, nagy megbízhatóságú elemek, redundancia (fajták, szintek, struktúrák),
+        tartalékrendszerek, hibastatisztika. (4 perc)
+  \item Védelmi funkciók: vész- és védelmi feladatok, reteszelés -- prioritás. (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A vezérlés fogalma, a vezérlési lánc}
+% ---------------------------------------------------------------------
+\textbf{Irányítás}: olyan művelet, amely egy műszaki folyamatba annak elindítása, fenntartása, tervszerű lefolyásának
+biztosítása, megváltoztatása vagy megállítása végett beavatkozik. Lépései: érzékelés -- ítéletalkotás --
+rendelkezés -- jelformálás -- beavatkozás. Két fajtája:
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\toprule
+\textbf{Vezérlés} & \textbf{Szabályozás}\\ \midrule
+A rendelkezés és a beavatkozás az irányított jellemzőtől \emph{függetlenül}, külső jel hatására jön létre. &
+A rendelkezés az irányított jellemző tényleges és előírt értékének \emph{eltérése} alapján jön létre.\\
+\textbf{Nyílt} hatáslánc (open loop); az eredmény nem hat vissza. & \textbf{Zárt} hatáslánc (closed loop).\\
+Csak a tervezéskor ismert zavarásokat képes kiküszöbölni; a folyamat bemenő jeleit figyeli. &
+Ismeretlen zavarásokat is kompenzál (tűrésen belül tartja a jellemzőt).\\
+Nincs instabilitási probléma. & Instabilitás (lengés) léphet fel.\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/d052_lanc.png}
+\caption{A vezérlési lánc vázlata (dia 52). \emph{Érzékelő}: információ a folyamatról; \emph{vezérlő}: rendelkező
+jelet állít elő (vezetőjel és kezelő alapján); \emph{kezelő}: emberi parancsok (START/STOP);
+\emph{erősítő}: jel- és teljesítményillesztés; \emph{beavatkozó szerv}: közvetlenül hat (pl.\ munkahenger).
+Jelek: vezetőjel (célérték), rendelkező jel (információ), beavatkozó jel (energia), módosított jellemző.}
+\label{fig:t4_lanc}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{A vezérlések csoportosítása}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.44\textwidth]{img/d056_oszt.png}
+\caption{Vezérlések osztályozása jelfeldolgozás szerint (dia 56).}
+\label{fig:t4_oszt}
+\end{figure}
+\begin{itemize}
+  \item \textbf{Szinkron vezérlés}: a jelfeldolgozást \textbf{órajel} szinkronizálja (pl.\ PLC scan-ciklusa).
+  \item \textbf{Aszinkron vezérlés}: órajel nélkül működik, a jelváltozásokat kizárólag a bemenőjelek
+        megváltozása idézi elő (pl.\ relés, pneumatikus hálózat).
+  \item \textbf{Logikai (kombinációs) vezérlés}: a bemenőjelek állapotához a Boole-algebra műveletei szerint
+        rendeli a kimenőjeleket (\ref{sec:t3}.\ tétel, kombinációs hálózat).
+  \item \textbf{Lefutó (szekvenciális) vezérlés}: előre programozott sorrendben, \textbf{lépésenként} halad;
+        a következő lépésre a \textbf{léptetési feltételek} teljesülésekor lép (pl.\ A+B+A--B-- ciklus,
+        \ref{sec:t5}.\ tétel).
+\end{itemize}
+\textbf{A megvalósítás (vezérlőberendezés) szerint} is csoportosíthatunk (dia 109--111):
+\textbf{mechanikus} (bütykös tengely, kényszerpálya, lyukkártya), \textbf{pneumatikus} (szelepekkel),
+\textbf{elektromechanikus / relés} (huzalozott, fix; mozgó alkatrész, korlátozott élettartam és kapcsolási
+frekvencia; galvanikus leválasztás; terv: áramútterv/létradiagram), \textbf{huzalozott elektronikus}
+(dióda-tranzisztor, TTL, CMOS IC; gyors, nincs kopás, de zavarérzékeny) és \textbf{programozható}
+(PLC, \ref{sec:t9}.\ tétel: a működés a program cseréjével módosítható, huzalozás nélkül).
+
+% ---------------------------------------------------------------------
+\subsection{A programvezérlés fajtái}
+% ---------------------------------------------------------------------
+A program (lépéssorrend) szerint haladó, lefutó vezérlések típusai a \textbf{léptetési feltétel} szerint (dia 58):
+\begin{fontos}[Lefutó (program-) vezérlések]
+\begin{itemize}[nosep]
+  \item \textbf{Idővezérelt lefutó vezérlés}: a léptetési feltételek \emph{kizárólag időfüggőek}
+        (időzítő, programkapcsoló). Pl.\ közlekedési lámpa, mosógép-programkapcsoló, a laborban a
+        véghelyzetben adott ideig várakozó henger (időrelé).
+  \item \textbf{Folyamatvezérelt lefutó vezérlés}: a léptetési feltételek \emph{csak a vezérelt folyamat
+        jeleitől} (végálláskapcsolók, érzékelők) függenek. Pl.\ A+B+A--B-- szekvencia, ahol minden mozgás az
+        előző véghelyzetének elérésekor indul.
+\end{itemize}
+(Az ,,időfüggő vezérlés'' kifejezés a vezetőjel időfüggő megadására van fenntartva.)
+\end{fontos}
+A folyamatvezérelt megoldás \textbf{biztonságosabb}: ha egy mozgás elakad, a következő lépés nem indul el;
+az idővezérelt akkor is továbblép.\sajatjel{} A gyakorlatban vegyesek (pl.\ folyamatvezérelt lánc egy
+időzített várakozó lépéssel).
+
+A PLC felhasználói programja szerint a végrehajtás lehet (dia 139): \textbf{lépésorientált} (csak a következő
+lépés feltételeit vizsgálja, ma már nem szokásos), \textbf{ciklikus} (a teljes programot lineárisan, ciklikusan
+ismételve hajtja végre, elterjedt) és \textbf{strukturált ciklikus} (főprogram + alprogramok, elágazások).
+
+% ---------------------------------------------------------------------
+\subsection{A vezérlések megbízhatóságának növelése}
+% ---------------------------------------------------------------------
+Ipari környezetben gyakran kell \textbf{nagy biztonság} (vegyipar, energiaipar, vasúti biztosítóberendezés,
+életvédelmi eszközök) vagy \textbf{magas rendelkezésre állás} (ahol a leállás drága vagy az újraindítás lassú).
+\textbf{Megoldás}: nagy megbízhatóságú elemekből építkezés és \textbf{redundáns} eszközök, rendszerek beépítése.
+
+\noindent\begin{minipage}[c]{0.33\textwidth}
+\centering\includegraphics[width=\linewidth]{img/d210_kad.png}\\[-1mm]
+{\footnotesize Meghibásodási (,,kád-'') görbe (dia 210)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.64\textwidth}
+\small A meghibásodási tényező kezdetben nagy (,,gyermekbetegségek'' -- beégetéssel, próbaüzemmel kiszűrhető),
+majd a hasznos élettartam alatt kicsi és közel állandó, végül az élettartam végéhez közeledve (kopás,
+öregedés) ismét nő -- ekkor megelőző cserével kell védekezni. A karbantartás része az elektromechanikus elemek
+cseréje és durva külső hatás (villám, rövidzár) utáni átvizsgálás.
+\end{minipage}
+
+\paragraph{Redundancia} (dia 211):
+\begin{itemize}[nosep]
+  \item \textbf{fajtái}: \emph{gépi} (berendezések megkettőzése), \emph{információ} (járulékos információ, pl.\
+        paritásbit), \emph{program} (programegységek többszörözése);
+  \item \textbf{szintjei}: \emph{elem} szintű (áramköri elemek), \emph{modul} szintű (pl.\ szenzorok),
+        \emph{rendszer} szintű (teljes rendszerek többszörözése).
+\end{itemize}
+
+\begin{figure}[H]
+\vspace{-4pt}
+\centering
+\begin{subfigure}[b]{0.26\textwidth}\centering\includegraphics[width=\linewidth]{img/d213_kapcs.png}
+\caption{Tartalék modul átkapcsolással.}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.26\textwidth}\centering\includegraphics[width=\linewidth]{img/d213_szav.png}
+\caption{Háromszoros redundancia szavazóegységgel.}\end{subfigure}
+\vspace{-4pt}
+\caption{Redundancia struktúrák (dia 213). A szavazóegység a ,,2 a 3-ból'' többségi döntést hozza
+(\(y=AB+AC+BC\), \ref{sec:t1}.\ tétel), így egy modul hibája nem hat a kimenetre.}
+\label{fig:t4_red}
+\end{figure}
+
+\paragraph{Tartalékrendszerek} (dia 212):
+\begin{itemize}[nosep]
+  \item \textbf{Hidegtartalék}: hiba esetén be kell kapcsolni a tartalék vezérlést és frissíteni a folyamatadatokat
+        (lassú átállás).
+  \item \textbf{Melegtartalék}: a tartalék bekapcsolva, folyamatos adatfrissítéssel; bármely pillanatban át tudja
+        venni a vezérlést.
+  \item \textbf{Párhuzamos működésű}: a tartalék párhuzamosan működik, nem mindig dönthető el, melyik a tartalék.
+  \item \textbf{Automatikus átkapcsolás}: zökkenőmentes átállás.
+\end{itemize}
+\textbf{Hol érdemes kezdeni?} A hibák megoszlása PLC-s rendszerekben (dia 215): érzékelő, távadó 45\%,
+beavatkozó 30\%, kommunikáció 15\%, kábelezés 5\%, CPU 5\% -- tehát elsősorban a \emph{terepi eszközök}
+(szenzorok, beavatkozók) megbízhatósága és redundanciája számít.
+
+\enlargethispage{2.5\baselineskip}
+% ---------------------------------------------------------------------
+\subsection{Védelmi funkciók ipari rendszerekben}
+% ---------------------------------------------------------------------
+\begin{fontos}[Védelmi funkciók és prioritásuk (dia 214)]
+\begin{enumerate}[nosep]
+  \item \textbf{Vész- és védelmi feladatok} -- \emph{legmagasabb prioritás}; célja az élet- és vagyonvédelem.
+        Ha a folyamat veszélyes értéket közelít (túlnyomás, túlfeszültség), a berendezést le kell állítani;
+        a kezelő részéről vészleállítás.
+  \item \textbf{Reteszelés} -- prioritása közvetlenül a védelem után következik: valamely fontos feltétel nem
+        teljesülése esetén leállítás, ill.\ az indítás megakadályozása (pl.\ nyitott védőrács, nem működő
+        hűtőszivattyú).
+  \item Ezek után következik a normál technológiai (üzemi) vezérlés.
+\end{enumerate}
+\end{fontos}
+\begin{sajat}
+\small
+\begin{itemize}[nosep,leftmargin=*]
+  \item A vészleállító és STOP gombok \textbf{bontó érintkezővel} kötendők be (sorosan): vezetékszakadás vagy
+        laza érintkező is leállást okoz (,,fail-safe''), nem pedig a leállítás elmaradását.
+  \item Az öntartó kör \textbf{törlő-domináns} legyen (\ref{sec:t3}.\ tétel): egyszerre nyomott START és STOP
+        esetén a gép álljon.
+  \item A biztonsági funkciókat lehetőleg a PLC programtól független, huzalozott (vagy biztonsági PLC-s) körben is
+        meg kell valósítani; a PLC-ben a \emph{watchdog} jelzi a program elakadását (dia 136).
+\end{itemize}
+\end{sajat}
+
+\forras{dia 44--58 (irányítás, vezérlés/szabályozás, vezérlési lánc, osztályozás, lefutó vezérlések), 109--111
+(vezérlőberendezések), 139 (programvégrehajtás módjai), 209--215 (megbízhatóság, redundancia, tartalék, védelem,
+karbantartás); labor 1/e (időzítő).}

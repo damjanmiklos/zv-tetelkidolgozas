@@ -1,0 +1,144 @@
+% =====================================================================
+%  10. TÉTEL – Nyomáshatároló, hidraulikus fojtások
+% =====================================================================
+\clearpage
+\section{Nyomáshatároló a hidraulikus rendszerben; hidraulikus fojtások}
+\label{sec:t10}
+\markboth{10.\ Nyomáshatároló, fojtások}{}
+
+\begin{tetelszoveg}
+\textbf{10.} Nyomáshatároló szerepe a hidraulikus rendszerekben. Hidraulikus fojtások fajtái, jellemzői.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Miért kell nyomáshatároló (állandó térfogatkiszorítású szivattyú + összenyomhatatlan folyadék). (2 perc)
+  \item Felépítése, működése (erőegyensúly \(pA=F_F\)), jelképe; két szerepe: biztonsági szelep ill.\
+        rendszernyomás-tartó; összevetés a nyomáscsökkentővel. (5 perc)
+  \item Hidraulikus ellenállás: Reynolds-szám, lamináris \(\Delta p=R_Lq\), turbulens \(\Delta p=R_Tq^2\),
+        viszkozitásfüggés. (4 perc)
+  \item Fojtások fajtái: fojtó vs blende, fix vs állítható, fojtó-visszacsapó, építési módok táblázata;
+        terhelésfüggés \(\to\) áramállandósító. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A nyomáshatároló szerepe}
+% ---------------------------------------------------------------------
+\begin{sajat}
+A hidraulikus szivattyú többnyire \emph{térfogatkiszorítású}: fordulatonként adott térfogatot (\(V_s\))
+szállít, \(q=V_s n\) (dia 226), függetlenül a nyomástól. A folyadék gyakorlatilag összenyomhatatlan, ezért ha
+a szállított áram nem tud elfolyni (henger végállásban, elzárt szelep, túlterhelés), a nyomás elvben
+korlátlanul nőne -- cső, tömítés, szivattyú tönkremenne, a motor túlterhelődne. A nyomást (és így az
+erőt/nyomatékot, \(F=pA\), \(M=V\Delta p/2\pi\)) a \textbf{nyomáshatároló} korlátozza.
+\end{sajat}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d241_nyh.png}\\[-1mm]
+{\footnotesize (a) közvetlen működésű nyomáshatároló}
+\end{minipage}\hspace{3mm}
+\begin{minipage}[c]{0.15\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d241_jel.png}\\[-1mm]
+{\footnotesize (b) jelképe}
+\end{minipage}\hspace{4mm}
+\begin{minipage}[c]{0.19\textwidth}\centering
+\includegraphics[width=0.78\linewidth]{img/d242_jel.png}\\[-1mm]
+{\footnotesize (c) nyomáscsökkentő}
+\end{minipage}
+\caption{Nyomáshatároló (dia 241) és -- összehasonlításként -- a nyomáscsökkentő jelképe (dia 242). A
+szaggatott (sárga) vezérlővezeték mutatja, \emph{melyik} nyomást érzékeli a szelep.}
+\label{fig:t10_nyh}
+\end{figure}
+
+\begin{fontos}[Nyomáshatároló működése (dia 241)]
+Alaphelyzetben \textbf{zárt} szelep. A záróelemre (kúp, golyó, tolattyú) alulról a \textbf{bemeneti (P)
+nyomás} \(F_{hyd}=p\,A\) erővel, felülről a rugó \(F_F\) erővel hat. Amíg \(pA<F_F\), zárva marad; ha a
+nyomás eléri a \textbf{beállított nyitónyomást}
+\[ p_{ny}=\frac{F_F}{A}, \]
+a szelep kinyit, és a folyadék a tartályba (A/T) folyik -- a bemeneti nyomás nem nő tovább. A nyitónyomás a
+rugó előfeszítésével állítható (jelképen ferde nyíl a rugón).
+\end{fontos}
+
+\Needspace{5\baselineskip}\noindent\textbf{Szerepei a rendszerben:}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Biztonsági szelep (túlterhelés elleni védelem)}: normál üzemben \emph{zárva} van, csak
+        túlterheléskor vagy végállásban nyit (pl.\ mellékáramkörű fojtásos áttételváltoztatásnál \(q_{ny}=0\),
+        \ref{sec:t11}.\ tétel).
+  \item \textbf{Rendszernyomás tartása / beállítása}: főáramkörű fojtásos sebességállításnál
+        \emph{folyamatosan nyitva} van, rajta távozik a szivattyú fölös árama (\(q_{ny}=q_{sz}-q_m\)), így a
+        szivattyúnyomás állandó: \(p_{sz}=p_{ny}\) (\ref{sec:t11}.\ tétel). Ez energiaveszteség (hő).
+  \item Ellentartó szelepként (a visszafolyó ágban) húzó terhelésnél megakadályozza, hogy a fogyasztó elszaladjon.\sajatjel{}
+\end{itemize}
+\textbf{Különbség a nyomáscsökkentőtől} (dia 242): a nyomáscsökkentő alaphelyzetben \emph{nyitott}, a
+\emph{kimeneti} (A) nyomást érzékeli, és azt tartja a bemenetinél kisebb, állandó értéken (egy fogyasztó-ág
+számára); a nyomáshatároló a \emph{bemeneti} nyomást korlátozza, és a tartályba enged.
+
+% ---------------------------------------------------------------------
+\subsection{Hidraulikus ellenállás}
+% ---------------------------------------------------------------------
+Az áramlás jellegét a \textbf{Reynolds-szám} dönti el (dia 237): \(\mathrm{Re}=v d/\nu\) (\(v\) sebesség,
+\(d\) átmérő, \(\nu\) kinematikai viszkozitás); \(\mathrm{Re}<2320\) lamináris, \(\mathrm{Re}>2320\)
+turbulens. \(q=Av=\frac{d^2\pi}{4}v\).
+
+\noindent\begin{minipage}[c]{0.55\textwidth}
+\textbf{Lamináris ellenállás} (hosszú, szűk szakasz):
+\[ \Delta p=\frac{32\nu\rho l}{d^2}v=\frac{128\,\nu\rho\, l}{d^4\pi}\,q=R_L\,q \]
+lineáris; \(R_L\) a \textbf{viszkozitástól, így a hőmérséklettől függ}!\\[1mm]
+\textbf{Turbulens ellenállás} (rövid, éles élű szűkület, dia 238):
+\[ \Delta p=\xi\frac{\rho}{2}v^2=\frac{\xi\rho}{2A^2}q^2=R_T\,q^2 \]
+négyzetes (\(\xi\) alakellenállási tényező); \(R_T\) \textbf{viszkozitástól (hőmérséklettől) független}!
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d238_kar.png}\\
+{\footnotesize Az ellenállások \(\Delta p\)--\(q\) jelleggörbéje (dia 238)}
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{Hidraulikus fojtások fajtái, jellemzői}
+% ---------------------------------------------------------------------
+Sok vezérlésnél meghatározott nyomásesés (ellenállás) kell: ekkor \textbf{fojtószelepet} alkalmaznak
+(dia 239). A fojtás az áramlási keresztmetszetbe épített szűkítés; adott \(\Delta p\) mellett meghatározza
+az átfolyó \(q\)-t, ezzel a hidraulikus henger/motor \textbf{sebességét}.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Fojtó} (hosszú szűkület): közel \emph{lamináris} \(\to\) \(\Delta p\sim q\), de
+        hőmérséklet- (viszkozitás-)függő.
+  \item \textbf{Blende} (rövid, éles élű nyílás): \emph{turbulens} \(\to\) \(\Delta p\sim q^2\),
+        viszkozitásfüggetlen, ezért pontosabb.
+  \item \textbf{Állandó} vagy \textbf{állítható} keresztmetszetű (jelképen ferde nyíl); \textbf{fojtó-visszacsapó
+        szelep}: az egyik irányban fojt, a másikban a visszacsapón szabadon átenged (csak az egyik mozgásirány
+        sebességét állítja).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d239_fojto.png}\\[-1mm]
+{\footnotesize (a) fojtó és blende}\\[2mm]
+\includegraphics[width=0.8\linewidth]{img/d239_jel.png}\\[-1mm]
+{\footnotesize (b) állítható fojtás, fojtó-visszacsapó}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}\centering
+\includegraphics[width=0.82\linewidth]{img/d240_tabl.png}\\[-1mm]
+{\footnotesize (c) fojtószelepek építési módjai}
+\end{minipage}
+\caption{Fojtások (dia 239--240). A (c) táblázat sorait a dia nem nevezi meg, csak rajzolja (az első
+sor a rajz alapján kúpos tűszelep\sajatjel). Felülről lefelé a hosszú
+fojtószakaszú kivitelektől (nagy súrlódás, erős viszkozitásfüggés, kedvezőtlen felület/kerület arány, de
+egyszerű) halad az éles élű, blende-jellegű kivitelig (viszkozitásfüggetlen, finoman állítható, de költséges
+állítóprofil).}
+\label{fig:t10_fojto}
+\end{figure}
+
+\begin{fontos}[A fojtás fő jellemzője: terhelésfüggés]
+A fojtáson átfolyó áram a rajta eső nyomáskülönbségtől függ (pl.\ blendénél \(q=\sqrt{\Delta p/R_T}\)).
+Ha a fogyasztó terhelése (nyomása) nő, \(\Delta p_f\) csökken \(\to\) kisebb \(q\) \(\to\) \textbf{a sebesség
+terhelésfüggő}; a lamináris fojtásnál ráadásul a hőmérséklettől is függ. Terheléstől független
+térfogatáramot a \textbf{kétutas áramlásállandósító} ad (dia 243--244): egy nyomáskülönbség-szabályozó
+(mérleg) a mérőfojtáson \emph{állandó} \(\Delta p\)-t tart (\(A_kp_2=A_kp_3+F_F\Rightarrow
+p_2-p_3=F_F/A_k=\text{áll.}\)), így \(q\) állandó (,,áramgenerátor'').
+\end{fontos}
+
+\forras{dia 220--226 (alapfogalmak), 237--244 (hidraulikus ellenállás, fojtószelepek, nyomáshatároló,
+nyomáscsökkentő, áramlásállandósító).}

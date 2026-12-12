@@ -1,0 +1,211 @@
+% =====================================================================
+%  8. TÉTEL – Megfigyelhetőség, Kálmán-féle rangfeltétel, állapot-megfigyelő
+% =====================================================================
+\clearpage
+\section{Megfigyelhetőség, Kálmán-féle rangfeltétel és az állapot-megfigyelő tervezése}
+\label{sec:t8}
+\markboth{8.\ Megfigyelhetőség, állapot-megfigyelő}{}
+
+\begin{tetelszoveg}
+\textbf{8.} Folytonos idejű, lineáris, időinvariáns (LTI) rendszerek esetén mutassa be az állapot megfigyelhetőség definícióját,
+illetve a vizsgálathoz alkalmazott Kálmán-féle rangfeltételt! Vezesse le az állapot-megfigyelő tervezéséhez szükséges összefüggéseket!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció: az állapot-visszacsatolás minden állapotot ismertnek feltételez, de nem mérünk mindent. (1 perc)
+  \item \textbf{Megfigyelhetőség} és rekonstruálhatóság definíciója; folytonos LTI-nél ekvivalensek. (2 perc)
+  \item \textbf{Kálmán-féle rangfeltétel}: \(\Mo=[\mat C;\ \mat C\mat A;\ \dots;\ \mat C\mat A^{n-1}]\), \(\rank\Mo=n\); példa. (3 perc)
+  \item \textbf{Luenberger-megfigyelő}: \(\dot{\hat{\vec x}}=\mat F\hat{\vec x}+\mat Hu+\mat Ly\); hibaegyenlet levezetése
+        \(\Rightarrow\mat F=\mat A-\mat L\mat C\), \(\mat H=\mat B\), \(\dot{\vec e}=\mat F\vec e\); pólusválasztás. (5 perc)
+  \item \textbf{Tervezés}: megfigyelhetőségi kanonikus alak, \(\mat T=\tilde{\mat M}_o^{-1}\Mo\), \(\mat L=\mat T^{-1}\tilde{\mat L}\); Ackermann. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Motiváció és a megfigyelhetőség definíciója}
+% ---------------------------------------------------------------------
+Az állapot-visszacsatolás (\(u=\tilde r-\mat K\vec x\), \ref{sec:t5}.\ tétel) feltételezi, hogy \textbf{minden állapot mérhető}; ez
+általában nem igaz. \textbf{Cél}: az \(\vec x\) állapotot \textbf{állapot-megfigyelővel} becsülni a mért \(y\)-ból és az ismert \(u\)-ból
+(pl.\ DC motornál csak az áramot mérjük, a szögsebességet becsüljük -- zh2 diák 31--33.).
+\begin{fontos}[Megfigyelhetőség és rekonstruálhatóság (zh2 dia 27., EA10 1--2.\ o.)]
+\textbf{Megfigyelhetőség}: az \(\vec x(0)\) \textbf{kezdeti állapot} egyértelműen meghatározható az \(u(t)\) és \(y(t)\) \(t\in[0,T]\)
+intervallumon vett értékeiből.\\
+\textbf{Rekonstruálhatóság}: az \(\vec x(t)\) \textbf{állapot} egyértelműen meghatározható \(u(t)\) és \(y(t)\) \([0,T]\)-n vett értékeiből.\\
+A megfigyelhetőségből következik a rekonstruálhatóság (\(\vec x(0)\)-ból a megoldóképlet minden későbbi állapotot megad), fordítva nem.
+\textbf{Folytonos idejű LTI rendszernél a kettő egyenértékű.}
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A Kálmán-féle rangfeltétel}
+% ---------------------------------------------------------------------
+\begin{fontos}[Kálmán-féle rangfeltétel (zh2 dia 27., EA10 2.\ o.)]
+A rendszer megfigyelhető, ha a \textbf{megfigyelhetőségi mátrix} rangja \(n\):
+\[
+\Mo=\begin{bmatrix}\mat C\\ \mat C\mat A\\ \vdots\\ \mat C\mat A^{n-1}\end{bmatrix},\qquad
+\rank\Mo=n\quad(\text{SISO: }\det\Mo\ne0).
+\]
+\end{fontos}
+\noindent\textbf{Honnan jön a feltétel?}\sajatjel{} Legyen \(u\equiv0\) (az ismert \(u\) hatása levonható). A mért \(y\)-t és deriváltjait \(t=0\)-ban felírva:
+\[
+\begin{bmatrix}y(0)\\ \dot y(0)\\ \vdots\\ y^{(n-1)}(0)\end{bmatrix}
+=\begin{bmatrix}\mat C\vec x(0)\\ \mat C\mat A\vec x(0)\\ \vdots\\ \mat C\mat A^{n-1}\vec x(0)\end{bmatrix}=\Mo\,\vec x(0).
+\]
+A bal oldal a mérésből ismert, tehát \(\vec x(0)\) pontosan akkor számolható ki egyértelműen, ha \(\rank\Mo=n\). További deriváltak nem adnak új
+információt, mert \(\mat A^n\) már kifejezhető a kisebb hatványokkal (Cayley--Hamilton-tétel). \textbf{Dualitás}: \((\mat A,\mat C)\) megfigyelhető
+\(\Leftrightarrow\) \((\mat A\T,\mat C\T)\) irányítható; ezért minden képlet az állapot-visszacsatolásé transzponálva.\sajatjel
+
+\paragraph{Példa (EA10 2.\ o.):} tömeg, \(\mat A=\begin{bmatrix}0&1\\0&0\end{bmatrix}\):
+\[
+\text{pozíció: }\mat C=[1\ \ 0],\ \Mo=\begin{bmatrix}1&0\\0&1\end{bmatrix}\ \text{(megfigyelhető)};\quad
+\text{sebesség: }\mat C=[0\ \ 1],\ \Mo=\begin{bmatrix}0&1\\0&0\end{bmatrix}\ \text{(\textbf{nem})}
+\]
+(a sebességből a kezdeti pozíció nem határozható meg).
+
+% ---------------------------------------------------------------------
+\subsection{A Luenberger-féle állapot-megfigyelő}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  % rendszer
+  \node[blk, minimum width=26mm] (p) at (2.4,0) {$\xd=\mat A\vec x+\mat Bu$};
+  \node[blk] (c) at (5.6,0) {$\mat C$};
+  % megfigyelő
+  \node[blk, minimum width=26mm, fill=plotC!12] (o) at (2.4,-2.8) {$\dot{\hat{\vec x}}=\mat A\hat{\vec x}+\mat Bu+\mat L(y-\hat y)$};
+  \node[blk, fill=plotC!12] (c2) at (6.6,-2.8) {$\mat C$};
+  \node[sumn] (s) at (7.8,-1.4) {};
+  \node[blk, fill=plotB!8] (l) at (5.6,-1.4) {$\mat L$};
+  \draw[thick] (-1.2,0) node[left]{$u$} -- (-0.4,0) node[pnt]{};
+  \draw[sig] (-0.4,0) -- (p);
+  \draw[sig] (-0.4,0) |- ([yshift=-2mm]o.west);
+  \draw[sig] (p) -- node[above]{$\vec x$} (c);
+  \draw[sig] (c) -- (9.2,0) node[right]{$y$};
+  \draw[sig] (7.8,0) node[pnt]{} -- (s);
+  \draw[sig] (o) -- node[above]{$\hat{\vec x}$} (c2);
+  \draw[sig] (c2) -| node[below, pos=0.25]{$\hat y$} (s);
+  \node at (8.12,-1.78) {$-$};
+  \draw[sig] (s) -- node[above]{$y-\hat y$} (l);
+  \draw[sig] (l) -| ([xshift=4mm]o.north);
+  \draw[sig] (5.35,-2.8) node[pnt]{} |- (5.35,-3.8) -- (9.2,-3.8) node[right]{$\hat{\vec x}$};
+  \node[slbl] at (2.4,0.65) {rendszer (szakasz)};
+  \node[slbl, align=center] at (2.4,-3.75) {állapot-megfigyelő\\(a rendszer ,,másolata'' + korrekció)};
+\end{tikzpicture}
+\caption{Luenberger-féle állapot-megfigyelő (zh2 diák 28--29.): a modell ugyanazzal az \(u\)-val fut, és \(y-\hat y\)-nal korrigál.}
+\label{fig:t8_luenberger}
+\end{figure}
+\begin{fontos}[A megfigyelő egyenletei és a tervezendő mátrixok (zh2 dia 29., EA10 3.\ o., GY11 2.\ o.)]
+Rendszer: \(\xd=\mat A\vec x+\mat B u\), \(y=\mat C\vec x\) (\(u\): én adom ki, \(y\): mérhető -- ismertek).\quad
+Állapot-megfigyelő: \(\boxed{\dot{\hat{\vec x}}=\mat F\hat{\vec x}+\mat H u+\mat L y}\)
+(\(\mat F\hat{\vec x}\): a rendszerhez hasonló rész; \(\mat Hu\), \(\mat Ly\): bemenetet és kimenetet is megkapja).
+\(\hat{\vec x}\): megfigyelt állapot, \(\hat y=\mat C\hat{\vec x}\): megfigyelt állapotból a kimenet. \textbf{Tervezés: \(\mat F=?\), \(\mat H=?\), \(\mat L=?\)}\\[1mm]
+\textbf{Megfigyelési hiba}: \(\vec e:=\vec x-\hat{\vec x}\); cél: \(\lim_{t\to\infty}\vec e(t)=\mat0\), lehetőleg gyorsan.
+\[
+\dot{\vec e}=\xd-\dot{\hat{\vec x}}=\mat A\vec x+\mat Bu-\mat F\hat{\vec x}-\mat Hu-\mat L\underbrace{y}_{\mat C\vec x}
+=(\mat A-\mat L\mat C)\vec x-\mat F\hat{\vec x}+(\mat B-\mat H)u .
+\]
+Válasszuk \(\boxed{\mat F:=\mat A-\mat L\mat C}\) és \(\boxed{\mat H:=\mat B}\); ekkor
+\[
+\dot{\vec e}=(\mat A-\mat L\mat C)(\vec x-\hat{\vec x})=\mat F\vec e\quad\Rightarrow\quad\vec e(t)=e^{\mat Ft}\vec e_0 .
+\]
+Visszahelyettesítve a megfigyelő: \(\dot{\hat{\vec x}}=(\mat A-\mat L\mat C)\hat{\vec x}+\mat Bu+\mat Ly=\mat A\hat{\vec x}+\mat Bu+\mat L(y-\hat y)\)
+(\(y-\hat y=\mat C(\vec x-\hat{\vec x})=\mat C\vec e\)).
+\textbf{Egyetlen tervezendő mátrix: \(\mat L\)} (megfigyelő-erősítés), \(\mat L\in\mathbb R^{n\times p}\).
+\end{fontos}
+\noindent\textbf{Miért kell a korrekció?}\sajatjel{} Ha csak a modellt futtatnánk (\(\mat L=\mat0\)), a hiba \(\dot{\vec e}=\mat A\vec e\) szerint változna: instabil szakasznál
+elszállna, stabilnál pedig csak a szakasz saját sebességével csökkenne. Az \(y-\hat y\) visszacsatolásával a hiba dinamikáját mi írjuk elő,
+\(\mat L\) megválasztásával (\ref{fig:t8_hiba}.\ ábra).
+
+\paragraph{A megfigyelő pólusai} (EA10 4.\ o.). A hiba lecsengését \(\mat F=\mat A-\mat L\mat C\) sajátértékei adják. Ezek legyenek
+\textbf{gyorsabbak} a szabályozott rendszer pólusainál (kb.\ a domináns pólus \(5\)-szöröse), hogy a becslés hamarabb beálljon,
+mint ahogy szükség van rá.
+
+% ---------------------------------------------------------------------
+\subsection{A megfigyelő tervezése}
+% ---------------------------------------------------------------------
+\textbf{Megfigyelhetőségi kanonikus alak} (az irányíthatósági duálisa): \(\mat A_o=\mat A_c\T\), \(\mat B_o=\mat C_c\T\), \(\mat C_o=\mat B_c\T=[0\cdots0\ 1]\);
+a karakterisztikus polinom együtthatói \(\mat A_o\) \textbf{utolsó oszlopában} vannak (\(-a_0,\dots,-a_{n-1}\)).
+Mivel \(\mat C_o=[0\cdots0\ 1]\), az \(\tilde{\mat L}\mat C_o\) szorzat csak az \textbf{utolsó oszlopot} módosítja:
+\[
+\mat F_o=\mat A_o-\tilde{\mat L}\mat C_o=
+\begin{bmatrix}0&\cdots&0&-a_0-\tilde l_1\\1&\cdots&0&-a_1-\tilde l_2\\ \vdots&\ddots&&\vdots\\0&\cdots&1&-a_{n-1}-\tilde l_n\end{bmatrix}
+\stackrel{!}{=}
+\begin{bmatrix}0&\cdots&0&-\tilde a_0\\1&\cdots&0&-\tilde a_1\\ \vdots&\ddots&&\vdots\\0&\cdots&1&-\tilde a_{n-1}\end{bmatrix}
+\ \Rightarrow\ \boxed{\tilde l_i=\tilde a_{i-1}-a_{i-1}} .
+\]
+
+\noindent\textbf{Visszatranszformálás.} Az \(\tilde{\mat L}\) a kanonikus alak állapotaihoz tartozik (\(\vec z=\mat T\vec x\), így a hiba \(\tilde{\vec e}=\mat T\vec e\)). Az \(\dot{\vec e}=(\mat A-\mat L\mat C)\vec e\) egyenletbe
+\(\vec e=\mat T^{-1}\tilde{\vec e}\)-t írva:
+\[
+\dot{\tilde{\vec e}}=\bigl(\underbrace{\mat T\mat A\mat T^{-1}}_{\mat A_o}-\underbrace{\mat T\mat L}_{\tilde{\mat L}}\,\underbrace{\mat C\mat T^{-1}}_{\mat C_o}\bigr)\tilde{\vec e}
+\ \Rightarrow\ \tilde{\mat L}=\mat T\mat L\ \Rightarrow\ \boxed{\mat L=\mat T^{-1}\tilde{\mat L}} .
+\]
+A \(\mat T\) a két alak megfigyelhetőségi mátrixából adódik:
+\[
+\tilde{\mat M}_o=\begin{bmatrix}\mat C_o\\ \mat C_o\mat A_o\\ \vdots\end{bmatrix}=\begin{bmatrix}\mat C\mat T^{-1}\\ \mat C\mat A\mat T^{-1}\\ \vdots\end{bmatrix}=\Mo\mat T^{-1}
+\ \Rightarrow\ \boxed{\mat T=\tilde{\mat M}_o^{-1}\Mo},\qquad \mat T^{-1}=\Mo^{-1}\tilde{\mat M}_o
+\]
+(\(\Mo^{-1}\) csak megfigyelhető rendszernél létezik).
+
+\begin{fontos}[Az állapot-megfigyelő tervezésének menete (zh2 dia 30., EA10 4--5.\ o., GY11)]
+\begin{enumerate}[leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \textbf{Megfigyelhetőség}: \(\rank\Mo=n\) (SISO: \(\det\Mo\ne0\)).
+  \item \textbf{Pólusok}: gyorsak, kb.\ a domináns pólus \(\times5\).
+  \item \(\tilde p(s)=\prod(s-p_i)\Rightarrow\mat F_o=\mat F_c\T\) (utolsó oszlop: \(-\tilde a_0,\dots,-\tilde a_{n-1}\)).
+  \item \textbf{Megfigyelhetőségi kanonikus alak}: \(\mat A_o=\mat A_c\T\), \(\mat B_o=\mat C_c\T\), \(\mat C_o=\mat B_c\T\).
+  \item \(\mat F_o=\mat A_o-\tilde{\mat L}\mat C_o\Rightarrow\tilde{\mat L}\).
+  \item \textbf{Visszatérés}: \(\mat L=\mat T^{-1}\tilde{\mat L}\), \(\mat T=\tilde{\mat M}_o^{-1}\Mo\) (ha már kanonikus az alak: \(\mat L=\tilde{\mat L}\));
+        végül \(\mat H=\mat B\), \(\mat F=\mat A-\mat L\mat C\).
+\end{enumerate}
+\textbf{Ackermann-formulával} (2.\ lépéstől): \(\boxed{\mat L=\varphi_O(\mat A)\,\Mo^{-1}\vec e_n}\), \(\varphi_O(\mat A)=\tilde p(\mat A)\), \(\vec e_n=[0\cdots0\ 1]\T\).
+\end{fontos}
+
+\paragraph{Példa (GY11 4--5.\ o.).} \(\mat A=\begin{bmatrix}0&1\\-3&4\end{bmatrix}\), \(\mat B=\begin{bmatrix}0\\1\end{bmatrix}\), \(\mat C=[1\ \ 1]\)
+(irányíthatósági kanonikus alak); megfigyelő pólusai \(-1,-3\).
+\begin{enumerate}[align=left, leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \(\mat C\mat A=[-3\ \ 5]\), \(\Mo=\begin{bmatrix}1&1\\-3&5\end{bmatrix}\), \(\det\Mo=8\ne0\) -- megfigyelhető.
+  \item[1--2.] \(\tilde p(s)=(s+1)(s+3)=s^2+4s+3\), \(\mat F_o=\begin{bmatrix}0&-3\\1&-4\end{bmatrix}\).
+  \setcounter{enumi}{2}
+  \item \(\mat A_o=\mat A_c\T=\begin{bmatrix}0&-3\\1&4\end{bmatrix}\), \(\mat C_o=[0\ \ 1]\).
+  \item \(-3=-3-\tilde l_1\), \(-4=4-\tilde l_2\Rightarrow\tilde{\mat L}=\begin{bmatrix}0\\8\end{bmatrix}\).
+  \item \(\tilde{\mat M}_o=\begin{bmatrix}0&1\\1&4\end{bmatrix}\), \(\mat T^{-1}=\Mo^{-1}\tilde{\mat M}_o=\frac18\begin{bmatrix}5&-1\\3&1\end{bmatrix}\begin{bmatrix}0&1\\1&4\end{bmatrix}
+        =\frac18\begin{bmatrix}-1&1\\1&7\end{bmatrix}\), \(\mat L=\mat T^{-1}\tilde{\mat L}=\begin{bmatrix}1\\7\end{bmatrix}\).
+\end{enumerate}
+Ellenőrzés: \(\mat F=\mat A-\mat L\mat C=\begin{bmatrix}-1&0\\-10&-3\end{bmatrix}\), sajátértékei \(-1,-3\) \checkmark.
+(Ackermann-nal: \(\varphi_O(\mat A)=\begin{bmatrix}0&8\\-24&32\end{bmatrix}\), \(\Mo^{-1}\vec e_2=\frac18\begin{bmatrix}-1\\1\end{bmatrix}\Rightarrow\mat L=\begin{bmatrix}1\\7\end{bmatrix}\).)
+
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.7\textwidth, height=4.5cm, xmin=0, xmax=4, ymin=-2.4, ymax=1.5,
+  xlabel={$t$ [s]}, ylabel={hiba}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west}]
+  \addplot[plotA, thick, domain=0:4, samples=150] {exp(-x)};
+  \addplot[plotC, thick, domain=0:4, samples=150] {-5*exp(-x)+5*exp(-3*x)};
+  \addplot[plotB, thick, dashed, domain=0:0.85, samples=80] {1.5*exp(x)-0.5*exp(3*x)};
+  \legend{{$e_1$, $\mat L=[1\ \ 7]\T$}, {$e_2$, $\mat L=[1\ \ 7]\T$}, {$e_1$, $\mat L=\mat0$}}
+\end{axis}
+\end{tikzpicture}
+\caption{A példa becslési hibája \(\vec e_0=[1\ \ 0]\T\)-ból: korrekcióval \(\vec e(t)=e^{\mat Ft}\vec e_0\to\mat0\); korrekció nélkül elszáll, mert
+\(\mat A\) pólusai \(1\) és \(3\). (Saját számítás és ábra.)}
+\label{fig:t8_hiba}
+\end{figure}
+
+\paragraph{Összevetés az állapot-visszacsatolással (dualitás).}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & állapot-visszacsatolás (\ref{sec:t5}.\ t.) & állapot-megfigyelő (\ref{sec:t8}.\ t.)\\ \midrule
+feltétel & irányíthatóság, \(\Mc=[\mat B\ \mat A\mat B\cdots]\) & megfigyelhetőség, \(\Mo=[\mat C;\ \mat C\mat A;\cdots]\)\\
+módosított mátrix & \(\tilde{\mat A}=\mat A-\mat B\mat K\) & \(\mat F=\mat A-\mat L\mat C\) (\(\mat H=\mat B\))\\
+kanonikus alak & irányíthatósági (\(\mat A_c\)) & megfigyelhetőségi (\(\mat A_o=\mat A_c\T\))\\
+transzformáció & \(\mat K=\tilde{\mat K}\mat T\), \(\mat T=\tilde{\mat M}_c\Mc^{-1}\) & \(\mat L=\mat T^{-1}\tilde{\mat L}\), \(\mat T=\tilde{\mat M}_o^{-1}\Mo\)\\
+Ackermann & \(\mat K=\vec e_n\T\Mc^{-1}\varphi_C(\mat A)\) & \(\mat L=\varphi_O(\mat A)\Mo^{-1}\vec e_n\)\\ \bottomrule
+\end{tabular}
+\end{center}
+\forras{zh2 diák 27--34.; EA10 1--6.\ o.; GY11 1--7.\ o.; Képletgyűjtemény ZH2.}

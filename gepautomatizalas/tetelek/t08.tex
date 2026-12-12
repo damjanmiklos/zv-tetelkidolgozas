@@ -1,0 +1,130 @@
+% =====================================================================
+%  8. TÉTEL – SCAN-ciklus, PLC reakcióidő, real-time üzemmód
+% =====================================================================
+\clearpage
+\section{SCAN-ciklus, a PLC reakcióideje, real-time üzemmód}
+\label{sec:t8}
+\markboth{8.\ SCAN-ciklus, reakcióidő}{}
+
+\begin{tetelszoveg}
+\textbf{8.} Mit jelent a SCAN ciklus fogalma? Mekkora egy PLC reakcióideje? Mit nevezünk Real-time
+üzemmódnak?
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Ciklikus programvégrehajtás; a SCAN-ciklus lépései (ábra). (3 perc)
+  \item Blokkos be-/kimenetkezelés és következményei: nincs szoftveres hazárd, de jelvesztés lehet. (3 perc)
+  \item Ciklusidő; bemeneti és kimeneti jelkésleltetés; \(T_{r\min}\) és \(T_{r\max}\) levezetése az
+        idődiagramból, számpélda. (5 perc)
+  \item Real-time: kiszámítható, korlátos válaszidő; mire elég (mechanikus, pneumatikus, termikus folyamatok),
+        mire nem (pozíciószabályozás) \(\to\) gyors alrendszerek (HSC, szervomodul). (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A SCAN-ciklus (letapogatási ciklus)}
+% ---------------------------------------------------------------------
+A mai PLC-k a felhasználói programot \textbf{ciklikusan} hajtják végre (dia 139): a program az összes
+folyamateseményt a \emph{ciklikusan ismételt}, lineáris (utasításról utasításra haladó) végrehajtással figyeli
+(ennek strukturált változata főprogramból és szubrutinokból áll; a régi lépésorientált működés, amely csak a
+következő lépés feltételeit vizsgálta, ma már nem szokásos). Egy ilyen körbefutás a \textbf{SCAN-ciklus}
+(dia 140):
+
+\begin{figure}[H]
+\centering
+\input{figs/t8_scan.tex}
+\caption{A SCAN-ciklus lépései (dia 140 alapján). PII / PIQ: bemeneti / kimeneti folyamattükör
+(process image).\sajatjel{}}
+\label{fig:t8_scan}
+\end{figure}
+
+\begin{fontos}[Blokkos be- és kimenetkezelés (dia 141)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item A ciklus elején az összes bemenet (és belső változó) egy \textbf{közbenső memóriaterületre}
+        (folyamattükörbe) másolódik; a program végig ezzel az \textbf{egy pillanatban mintavételezett}
+        állapottal dolgozik, a kimenetek csak a ciklus végén íródnak ki.
+  \item Ha egy bemenet a program futása \emph{közben} változik, azt csak a \textbf{következő} ciklus dolgozza fel.
+  \item Ezért \textbf{nem lép fel hazárd} (,,szoftveres hazárd'': ugyanaz a változó egy cikluson belül nem
+        lehet két helyen eltérő értékű -- vö.\ \ref{sec:t3}.\ tétel).
+  \item Viszont a \textbf{rövid idejű jelek elveszhetnek} (ha két beolvasás közé esnek) \(\to\)
+        jelhosszabbítás (TP időzítő, \ref{sec:t7}.\ tétel) vagy gyorsszámláló (HSC) bemenet.
+\end{itemize}
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Ciklusidő és reakcióidő}
+% ---------------------------------------------------------------------
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Ciklusidő} (\(\Tc\)): egy SCAN-ciklus lefutásának időszükséglete, tipikusan
+        \textbf{10--50 ms}; a dia szerint csak kis mértékben függ a program hosszától.
+  \item \textbf{Bemeneti jelkésleltetés} (\(T_{bj}\approx 2\)--\(3\) ms): a bemeneti modul szűrője a
+        nagyfrekvenciás jeleket, zavarokat (prellezés) szűri ki.
+  \item \textbf{Kimeneti jelkésleltetés} (\(T_{kj}\approx 1\) ms): az induktív terhelések áramlökéseinek
+        csillapítására beépített RC-szűrők miatt.
+\end{itemize}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d143_ciklus.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\caption{A ciklusidő értelmezése (dia 143). Bal: a bemenet közvetlenül a beolvasás \emph{előtt} vált
+\(\to\) a kimenet ugyanazon ciklus végén vált (legjobb eset, \(\approx\Tc\)). Jobb: a bemenet közvetlenül a
+beolvasás \emph{után} vált \(\to\) csak a következő ciklus olvassa be, a kimenet annak végén vált (legrosszabb
+eset, \(\approx2\Tc\)).}
+\label{fig:t8_ciklus}
+\end{minipage}
+\end{figure}
+
+\begin{fontos}[A PLC reakcióideje (dia 142, 144)]
+\[
+T_{r\min}=\Tc+T_{bj}+T_{kj}\qquad\qquad
+\boxed{T_{r\max}=2\,\Tc+T_{bj}+T_{kj}}
+\]
+A PLC a bemenetére érkező jelre e két érték \emph{között} reagál; a szokásos érték néhányszor 10 ms.
+\end{fontos}
+\textbf{Számpélda:}\sajatjel{} \(\Tc=20\) ms, \(T_{bj}=3\) ms, \(T_{kj}=1\) ms \(\Rightarrow\)
+\(T_{r\min}=24\) ms, \(T_{r\max}=44\) ms. Egy bemenő jelet csak akkor látunk biztosan, ha legalább egy
+beolvasást átfog, azaz hossza \(>\Tc+T_{bj}\) (itt \(>23\) ms); periodikus jelnél ez kb.\
+\(f_{\max}\approx 1/(2\Tc)=25\) Hz határfrekvenciát jelent. A gyorsabb jelek \textbf{elvesznek}
+(\ref{fig:t8_jel}.\ ábra).
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d146_jelveszt.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\caption{Jelvesztés (dia 146): a programletapogatás (1--8) csak a beolvasás pillanatában látja a jelet; a
+különböző frekvenciájú a), b), c) impulzussorokból a \(\downarrow\)-lel jelölt impulzusok elvesznek, a
+számlált érték kisebb lesz. Megoldás: gyorsszámláló (HSC) bemenet.}
+\label{fig:t8_jel}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Real-time üzemmód}
+% ---------------------------------------------------------------------
+\begin{fontos}[Real-time működés (dia 144)]
+\textbf{Nem azt jelenti, hogy a PLC azonnal reagál}, hanem hogy \textbf{kontrollált, előre kiszámítható
+(garantált felső korlátú) időintervallumon belül} -- itt \(T_{r\max}\)-on belül -- válaszol a bemeneteire.
+\end{fontos}
+\begin{itemize}[itemsep=1pt]
+  \item A 10--50 ms-os válaszidő a szokásos \textbf{mechanikus, pneumatikus, termikus} folyamatok
+        vezérlésére tökéletesen megfelel (egy pneumatikus henger löketideje is több száz ms).
+  \item \textbf{Pozíciószabályozásra} az ennek megfelelő \textbf{20--100 Hz}-es mintavételezési frekvencia
+        \emph{alkalmatlan} (dia 145).
+  \item Gyorsabb feladatokhoz a PLC által \emph{felügyelt}, önállóan működő, gyors mikroprocesszoros
+        \textbf{alrendszer} kell: szervo-tengelyvezérlő modul, adatgyűjtő modul, gyorsszámláló (HSC),
+        impulzuskimenet.
+\end{itemize}
+\begin{sajat}
+\begin{itemize}[nosep,leftmargin=*]
+  \item Feltétele a \textbf{determinisztikus} ciklusidő: a \emph{watchdog} (ciklusidő-felügyelet) leállítja a
+        CPU-t, ha a ciklus túllépi a megengedett maximumot (pl.\ végtelen ciklus) (\ref{sec:t4}.\ tétel).
+  \item ,,Kemény'' real-time: a határidő túllépése hiba (gépvezérlés); ,,lágy'': csak minőségromlás (HMI).
+  \item Gyorsítás: gyorsabb CPU, rövidebb program, megszakításos programrész, közvetlen periféria-elérés.
+\end{itemize}
+\end{sajat}
+
+\forras{dia 139--146 (SCAN-ciklus, blokkos I/O, reakcióidő, real-time, jelvesztés).}

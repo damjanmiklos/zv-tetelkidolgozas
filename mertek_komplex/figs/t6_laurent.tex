@@ -1,0 +1,19 @@
+% Laurent-sor tartományai f(z)=1/((z-1)(z-2)) esetén: |z|<1, 1<|z|<2, |z|>2
+\begin{tikzpicture}[scale=1.05]
+  \fill[plotD!10] (-3.1,-3.1) rectangle (3.1,3.1);
+  \fill[plotA!14] (0,0) circle (2);
+  \fill[plotC!18] (0,0) circle (1);
+  \draw[dashed,thick] (0,0) circle (1);
+  \draw[dashed,thick] (0,0) circle (2);
+  \draw[ax] (-3.1,0) -- (3.3,0) node[below] {$\Re z$};
+  \draw[ax] (0,-3.1) -- (0,3.3) node[left] {$\Im z$};
+  \foreach \p in {1,2}{ \node[plotB,font=\large] at (\p,0) {$\times$}; }
+  \node[below,font=\scriptsize,plotB] at (1,-0.18) {$1$};
+  \node[below,font=\scriptsize,plotB] at (2,-0.18) {$2$};
+  \node[font=\scriptsize,align=center,plotC!50!black] at (-0.48,-0.42) {$|z|<1$\\Taylor};
+  \node[font=\scriptsize,plotA!70!black,fill=white,inner sep=1.5pt] (gy) at (-2.2,-2.6) {$1<|z|<2$: gyűrű};\draw[->,plotA!70!black] (gy.north) -- (-1.25,-1.0);
+  \node[font=\scriptsize,align=center,plotD!80!black] at (-2.3,2.55) {$|z|>2$};
+  % integrációs görbe a gyűrűben
+  \draw[thick,sajatc,postaction={decorate},decoration={markings,mark=at position 0.125 with {\arrow{Stealth[length=2.4mm]}}}] (0,0) circle (1.5);
+  \node[sajatc,font=\scriptsize] at (1.75,1.75) {$|z|=1{,}5$};
+\end{tikzpicture}

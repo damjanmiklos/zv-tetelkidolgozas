@@ -1,0 +1,216 @@
+% =====================================================================
+%  4. TÉTEL – Komplex differenciálhatóság, Cauchy–Riemann, harmonikus társ, komplex potenciál
+% =====================================================================
+\clearpage
+\section{Komplex differenciálhatóság, Cauchy--Riemann-egyenletek, harmonikus társ, komplex potenciál}
+\label{sec:t4}
+\markboth{4.\ Differenciálhatóság, C--R, komplex potenciál}{}
+
+\begin{tetelszoveg}
+\textbf{4.} Komplex függvény differenciálhatósága, Cauchy-Riemann egyenletek, harmonikus társ, komplex
+potenciál.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Komplex függvény, kanonikus alak \(f=u+iv\); a derivált definíciója (határérték \emph{minden} irányból). (2 perc)
+  \item Cauchy--Riemann-egyenletek levezetése (valós és képzetes irányú közelítés); szükséges, ill.\ totális
+        differenciálhatósággal szükséges és elégséges; \(f'\) képlete; \(\bar z\) ellenpélda. (4 perc)
+  \item Geometriai jelentés: \(|f'(z_0)|\) nyújtás, \(\arg f'(z_0)\) forgatás; analitikus/holomorf/reguláris;
+        analitikus \(\Rightarrow f'\) is analitikus. (2 perc)
+  \item Harmonikus függvény, Laplace-egyenlet (fizikai példák); \(u,v\) harmonikus; harmonikus társ, szintvonalak
+        merőlegesek; példa: \(u=x^3-3xy^2\) társa. (4 perc)
+  \item Komplex potenciál: síkáramlás (stacionárius, forrás- és örvénymentes), \(\operatorname{grad}u=\underline p\);
+        ekvipotenciális és áramvonalak; forrás, örvény, dipólus; szuperpozíció. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Komplex függvény differenciálhatósága}
+% ---------------------------------------------------------------------
+Komplex változós függvény: értelmezési tartománya és értékkészlete is komplex, \(w=f(z)\). \(z=x+iy\),
+\(w=u+iv\) esetén a \textbf{kanonikus alak}
+\[w=f(z)=u(x,y)+i\,v(x,y),\]
+azaz minden komplex függvény egy \((u,v)\) kétváltozós valós függvénypárral ekvivalens. Pl.\
+\(z^2=(x^2-y^2)+i\,2xy\).
+
+\begin{defi}[komplex differenciálhatóság]
+\(f\) a \(z_0\) helyen \textbf{differenciálható}, ha létezik a
+\[f'(z_0)=\frac{\mathrm df}{\mathrm dz}(z_0)=\lim_{z\to z_0}\frac{f(z)-f(z_0)}{z-z_0}\]
+határérték. (A \(z\to z_0\) határátmenet a síkon \emph{bármely irányból} történhet -- ez sokkal erősebb, mint a valós eset.)
+\end{defi}
+
+\begin{tet}[Cauchy--Riemann-egyenletek, szükséges feltétel]
+Ha \(f\) differenciálható \(z_0\)-ban, akkor \(u\) és \(v\) parciálisan differenciálható \((x_0,y_0)\)-ban, és
+\[\boxed{u'_x=v'_y,\qquad u'_y=-v'_x}\qquad\text{(Cauchy--Riemann-egyenletek).}\]
+\end{tet}
+\biz (saját órai jegyzet alapján) A határérték minden irányból ugyanaz. \textbf{Valós irányból} (\(\Delta z=\Delta x\)):
+\(f'(z_0)=\lim\frac{u(x+\Delta x,y)-u(x,y)+i[v(x+\Delta x,y)-v(x,y)]}{\Delta x}=u'_x+iv'_x\).
+\textbf{Képzetes irányból} (\(\Delta z=i\Delta y\)): \(f'(z_0)=\frac{u'_y+iv'_y}{i}=v'_y-iu'_y\).
+A kettő valós és képzetes részét egyenlővé téve: \(u'_x=v'_y\), \(v'_x=-u'_y\).
+
+\begin{tet}[szükséges és elégséges feltétel]
+\(f\) pontosan akkor differenciálható \(z_0\)-ban, ha \(u\) és \(v\) \textbf{totálisan differenciálható}
+\((x_0,y_0)\)-ban, \textbf{és} teljesülnek a Cauchy--Riemann-egyenletek. Ekkor
+\[f'(z)=u'_x+iv'_x=v'_y-iu'_y.\]
+\end{tet}
+Ha a parciális deriváltak léteznek és folytonosak, a függvény totálisan differenciálható (a gyakorlatban így
+ellenőrizzük). A C--R egyenletek önmagukban \emph{nem} elégségesek.
+
+\begin{itemize}[itemsep=1pt]
+  \item A differenciálhatóság maga után vonja a folytonosságot, fordítva nem; a deriválási szabályok és az elemi
+        függvények deriváltjai érvényben maradnak (pl.\ \((z^n)'=nz^{n-1}\), \((e^z)'=e^z\)).
+  \item \textbf{Mindenütt folytonos, sehol sem differenciálható}: \(f(z)=\bar z\) (\(u=x,\ v=-y\):
+        \(u'_x=1\ne-1=v'_y\)); valós irányból a differenciahányados \(\Delta x/\Delta x=1\), képzetesből
+        \((-i\Delta y)/(i\Delta y)=-1\). Hasonlóan \(\Re z\), \(\Im z\); \(|z|\) sehol sem differenciálható, \(|z|^2\) csak \(z=0\)-ban\sajatjel.
+\end{itemize}
+
+\begin{defi}[analitikus függvény]
+Ha \(f\) egy (nyílt) \(M\) halmaz minden pontjában differenciálható, akkor \(f\) ott \textbf{reguláris, analitikus,
+holomorf}.
+\end{defi}
+\begin{tet}
+Ha \(u,v\) kétszer folytonosan differenciálható és \(f=u+iv\) analitikus, akkor \(f'\) is analitikus -- tehát az
+analitikus függvény \textbf{végtelen sokszor differenciálható} (vö.\ 5.\ tétel: általánosított Cauchy-formula).
+\end{tet}
+
+\paragraph{Geometriai jelentés.} A komplex értelemben differenciálható függvény a \(z_0\) pont kis környezetét egy
+\textbf{forgatással és nyújtással} viszi a \(w_0=f(z_0)\) pont környezetébe:
+\(|f'(z_0)|\) a \textbf{nyújtás} együtthatója, \(\arg f'(z_0)\) az \textbf{elfordulási szög}. Az \(a\) közepű kis
+köröket (közelítőleg) \(f(a)\) közepű körökbe viszi, és \textbf{megtartja a görbék szögét} (ld.\ konform leképezés,
+6.\ tétel). Ahol \(f'\neq0\), a kis részletek képe hasonló az eredetihez.
+\begin{figure}[H]
+\centering
+\dia[0.50\textwidth]{img/kft2_05_geom.png}\hfill
+\dia[0.44\textwidth]{img/kft2_06_kor.png}
+\caption{(KFT-2, 5--6.\ dia) Bal: a \(z_0\)-on átmenő \(C\) görbe érintőjének \(\alpha\) szöge a képgörbén
+\(\beta=\alpha+\arg f'(z_0)\) lesz. Jobb: \(f(z)-f(a)=f'(a)(z-a)+\varepsilon(z)|z-a|\): forgatva nyújtás + hibatag.}
+\label{fig:t4_geom}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Harmonikus függvények, harmonikus társ}
+% ---------------------------------------------------------------------
+Sok fizikai mennyiség (skalármező) kielégíti a kétdimenziós \textbf{Laplace-egyenletet}
+\(\Delta g=g''_{xx}+g''_{yy}=0\): kissé deformált drótkeretben kifeszülő szappanhártya kitérése; stacionárius
+hővezetés hőmérséklet-eloszlása (hőforrás nélkül); összenyomhatatlan ideális folyadék sebességpotenciálja;
+elektrosztatikus potenciál vákuumban, mágneses skalárpotenciál árammentes helyen (kétdimenziós, ha az elrendezés a
+harmadik irányban hosszú és attól nem függ).
+
+\begin{defi}[harmonikus függvény]
+Egy kétszer folytonosan differenciálható \(g(x,y)\) \textbf{harmonikus}, ha kielégíti a Laplace-egyenletet:
+\(\Delta g=g''_{xx}+g''_{yy}=0\).
+\end{defi}
+\begin{tet}
+Ha \(f=u+iv\) az \(M\) halmazon legalább kétszer folytonosan differenciálható, akkor \(u\) és \(v\)
+\textbf{harmonikus}.
+\end{tet}
+\biz C--R-ből: \(u''_{xx}=(v'_y)'_x=v''_{yx}\), \(u''_{yy}=(-v'_x)'_y=-v''_{xy}\); összegük (Young-tétel) 0.
+Ugyanígy \(\Delta v=0\).\sajatjel{}
+Tehát \textbf{minden analitikus függvény valós és képzetes része automatikusan megoldja a 2D Laplace-egyenletet}.
+
+\begin{defi}[harmonikus társ]
+Az \(u\) és \(v\) kétváltozós valós függvények egymás \textbf{harmonikus társai}, ha van olyan analitikus \(f\), hogy
+\(\Re f=u\) és \(\Im f=v\).
+\end{defi}
+\begin{tet}
+Ha \(f=u+iv\) analitikus és \(f'(z)\neq0\), akkor \(u\) szintvonalai merőlegesek \(v\) szintvonalaira.
+\end{tet}
+\noindent\sajatjel{} Ok: \(\operatorname{grad}u\cdot\operatorname{grad}v=u'_xv'_x+u'_yv'_y=u'_xv'_x+(-v'_x)(u'_x)=0\) (C--R).
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.42\textwidth}\centering
+\input{figs/t4_z2.tex}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.54\textwidth}
+\caption{\(f(z)=z^2\): \(u=x^2-y^2\) (\textcolor{sajatc}{narancs}, hiperbolák; szaggatott: \(u=0\)) és
+\(v=2xy\) (\textcolor{plotA}{kék}; \(v=0\): a tengelyek) szintvonalai mindenütt merőlegesen metszik egymást,
+kivéve az origót, ahol \(f'(0)=0\). (A KFT-2 15.\ dia ábrájának újrarajzolása.)}
+\label{fig:t4_z2}
+\end{minipage}
+\end{figure}
+
+\begin{pelda}[harmonikus társ keresése (KFT-2, 5.b feladat; saját jegyzet)]
+Lehet-e \(u(x,y)=x^3-3xy^2\) differenciálható komplex függvény valós része? Ha igen, mi a függvény?
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Harmonikus-e?} \(u''_{xx}=6x\), \(u''_{yy}=-6x\) \(\Rightarrow\Delta u=0\). Igen (egyszeresen összefüggő
+        tartományon -- itt az egész síkon -- ekkor van társa).
+  \item \textbf{C--R 1.:} \(v'_y=u'_x=3x^2-3y^2\Rightarrow v=\int(3x^2-3y^2)\dd y=3x^2y-y^3+C(x)\).
+  \item \textbf{C--R 2.:} \(v'_x=6xy+C'(x)\) és \(v'_x=-u'_y=6xy\Rightarrow C'(x)=0\), \(C(x)=C\) konstans.
+  \item \(v=3x^2y-y^3+C\), és \(f=u+iv=(x^3-3xy^2)+i(3x^2y-y^3)+iC=\boxed{z^3+iC}\)
+        (ellenőrzés: \((x+iy)^3=x^3+3ix^2y-3xy^2-iy^3\)).
+\end{enumerate}
+Ellenpélda: \(u=2x^3-2y^2+x-y\) (5.a): \(\Delta u=12x-4\neq0\) \(\Rightarrow\) nem lehet analitikus függvény valós része.
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{Komplex potenciál}
+% ---------------------------------------------------------------------
+Egyszeresen összefüggő tartományban az analitikus komplex függvények és a \textbf{divergencia- és rotációmentes
+síkbeli vektormezők} ,,ugyanazok'': ezt fejezi ki a komplex potenciál. Alkalmazási területek: mozgó folyadék
+sebességtere, elektrosztatikus erőtér, hőáramlás. Feltesszük, hogy a tér
+\textbf{stacionárius} (időben állandó) és \textbf{planparalel} (a vektorok egy síkkal párhuzamosak, a síkra merőleges
+egyenes mentén azonosak) -- így két kétváltozós skalárfüggvény leírja. Hidrodinamikai síkáramlásra
+\(\underline F(x,y)=(u(x,y),v(x,y))\):
+\begin{itemize}[nosep]
+  \item \textbf{összenyomhatatlan} (\(\rho\) állandó) \(\Rightarrow\) nincs forrás/nyelő: \(\operatorname{div}\underline F=0\);
+  \item \textbf{örvénymentes} (zárt görbén a munka 0, különben kimeríthetetlen energiaforrás lenne):
+        \(\operatorname{rot}\underline F=0\).
+\end{itemize}
+
+\begin{defi}[komplex potenciál]
+Legyen \(\underline p(x,y)=p_1\underline i+p_2\underline j\) az egyszeresen összefüggő \(D\) tartományon folytonosan
+differenciálható síkbeli vektormező. A kétszer folytonosan differenciálható \(f(z)=u(x,y)+iv(x,y)\) analitikus
+függvény a \(\underline p\) \textbf{komplex potenciálja}, ha minden \((x,y)\in D\)-ben
+\[\operatorname{grad}u=\underline p,\qquad\text{azaz}\qquad u'_x=p_1,\quad u'_y=p_2.\]
+\end{defi}
+Ekkor C--R miatt \(f'(z)=u'_x+iv'_x=u'_x-iu'_y=\boxed{p_1-ip_2=\overline{p}}\) (a mező konjugáltja) -- ezzel
+számoljuk ki a potenciált.
+
+\begin{tet}
+Komplex potenciállal rendelkező \(\underline p\) síkbeli vektormező \textbf{örvény- és forrásmentes}
+(\(\operatorname{rot}\underline p=0\), \(\operatorname{div}\underline p=0\)).
+\end{tet}
+(\(\operatorname{rot}\underline p=u''_{yx}-u''_{xy}=0\); \(\operatorname{div}\underline p=\Delta u=0\), mert \(u\) harmonikus.)
+\begin{fontos}[A komplex potenciál szintvonalai]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(u(x,y)=c\): \textbf{ekvipotenciális vonalak}; \quad \(v(x,y)=k\): \textbf{erő-} (ill.\ \textbf{áram-}) \textbf{vonalak}.
+  \item Síkáramlásnál \(u\) a \textbf{sebességpotenciál}, \(v\) az \textbf{áramfüggvény}; a kettő merőleges egymásra.
+  \item Alkalmazás: egyszerűen előállíthatók és \textbf{szuperpozícióval} kombinálhatók az áramképek: párhuzamos
+        áramlás (\(f=Vz\)), forrás/nyelő (\(a\log z\)), potenciálos örvény (\(i\log z\)), dipólus (\(1/z\)), sarok körüli áramlás.
+\end{itemize}
+\end{fontos}
+
+\textbf{Példa (forrás, KFT-2 24.\ dia):} \(\underline p=a\bigl(\frac{x}{x^2+y^2},\frac{y}{x^2+y^2}\bigr)\) (forrás / pozitív
+töltés az origóban), az origón kívül forrás- és örvénymentes.
+\(f'(z)=p_1-ip_2=a\frac{x-iy}{x^2+y^2}=a\frac{\bar z}{z\bar z}=\frac az\) analitikus, így \(\boxed{f(z)=a\log z}\):
+\(u=a\ln|z|\) (ekvipotenciális vonalak: körök), \(v=a\arg z\) (áramvonalak: sugarak), \ref{fig:t4_forras}.\ ábra.
+
+\begin{figure}[H]
+\centering
+\dia[0.22\textwidth]{img/kft2_24_forras.png}\hfill
+\dia[0.73\textwidth]{img/kft2_15_log.png}
+\caption{Bal: a forrás \(\underline p\) vektormezője (KFT-2, 24.\ dia). Jobb: \(\log z=\ln r+i\theta\) valós részének
+szintvonalai (körök = ekvipotenciális vonalak), képzetes részének szintvonalai (sugarak = áramvonalak) és a kettő
+együtt -- mindenütt merőlegesek (KFT-2, 15.\ dia).}
+\label{fig:t4_forras}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\dia[0.48\textwidth]{img/kft2_26_tabl.png}\hfill
+\dia[0.48\textwidth]{img/kft2_27_tabl.png}
+\caption{(KFT-2, 26--27.\ dia) Áramképek és komplex potenciáljuk: örvény (\(i\log z\)); két forrás \(\pm1\)-ben
+(\(\log(z-1)(z+1)\); a megadott \((0,\frac{2y}{y^2+1})\) mező csak a képzetes tengelyen érvényes értéke);
+párhuzamos áramlás + forrás (\(z+a\log z\)); forrás és nyelő (\(\log\frac{z-2}{z+2}\)).}
+\label{fig:t4_tabl}
+\end{figure}
+
+\textbf{Alkalmazás (KFT-2, 28--30.\ dia):} az origóba \(\nu=1\) erősségű dipólust és \(\Gamma=1\) erősségű örvényt
+helyezünk, és \(V=1\) sebességű párhuzamos áramlást szuperponálunk:
+\[f(z)=\underbrace{\tfrac1z}_{\text{dipólus}}+\underbrace{\tfrac{i\log z}{2\pi}}_{\text{örvény}}+\underbrace{z}_{\text{párh.}},
+\qquad v(x,y)=\Im f=\frac{-y}{x^2+y^2}+\frac{\log\sqrt{x^2+y^2}}{2\pi}+y.\]
+Az egységkörön (\(x=\cos\varphi,\ y=\sin\varphi\)): \(v=-\sin\varphi+0+\sin\varphi=0\) \(\Rightarrow\) az
+\textbf{egységkör áramvonal} (rajta az áramfüggvény állandó) -- ez egy forgó henger körüli áramlás modellje\sajatjel.
+
+\forras{Komplex függvénytan KFT-2 (2--31.\ dia); C--R levezetés és a példa: saját órai jegyzet (1--3.\ o.).}

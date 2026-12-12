@@ -1,0 +1,189 @@
+% =====================================================================
+%  4. TÉTEL – Markov- és Csebisev-egyenlőtlenség, NSZT, CHT
+% =====================================================================
+\clearpage
+\section{Markov- és Csebisev-egyenlőtlenség; a nagy számok törvényei és a centrális határeloszlás-tétel}
+\label{sec:t4}
+\markboth{4.\ Egyenlőtlenségek, NSZT, CHT}{}
+
+\begin{tetelszoveg}
+\textbf{4.} Mondja ki a Markov- és Csebisev egyenlőtlenségeket, és vázolja a bizonyítás menetét! Mutassa be
+a Nagy számok tételkört és a Centrális határeloszlás tételt!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Motiváció: közvélemény-kutatás -- hány embert kérdezzünk meg? (1 perc)
+  \item Markov-egyenlőtlenség: kimondás + bizonyítás (\(Y=t\cdot\Ind\{X\ge t\}\le X\)). (2,5 perc)
+  \item Csebisev-egyenlőtlenség: kimondás + bizonyítás (Markov a \((X-\E X)^2\)-re). (2,5 perc)
+  \item NSZT: átlag várható értéke, szórása \(\sigma/\sqrt n\); gyenge törvény (Bernoulli, általános) Csebisevvel
+        bizonyítva; erős törvény (1 valószínűséggel). (4 perc)
+  \item CHT kimondása, jelentése, ábra; a példa: Csebisevvel \(n\ge50\,000\), CHT-vel \(n\approx9600\). (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+\noindent\textbf{Motiváció} (V6/3--4): egy véletlenszerűen választott ember \(p\) (ismeretlen) valószínűséggel szavaz egy
+pártra. Hány embert kell megkérdezni, hogy a pártra szavazók \emph{aránya} legalább 95\% valószínűséggel
+legfeljebb 1\%-kal térjen el \(p\)-től, \emph{bármely} \(p\)-re? Kell: (1) hogyan csökken az átlag szórása; (2) a kis
+szórásból hogyan következik, hogy nagy valószínűséggel keveset tévedünk \(\to\) Markov és Csebisev.
+
+% ---------------------------------------------------------------------
+\subsection{Markov- és Csebisev-egyenlőtlenség}
+% ---------------------------------------------------------------------
+\begin{fontos}[Markov-egyenlőtlenség (V6/4, V6/9)]
+Ha \(X\ge0\) (azaz \(\PP(X<0)=0\)) és \(\E(X)\) véges, akkor minden \(t>0\)-ra
+\[
+\PP(X\ge t)\le\frac{\E(X)}{t}.
+\]
+Egy nemnegatív mennyiség csak kis valószínűséggel lesz lényegesen nagyobb a várható értékénél.
+\end{fontos}
+\noindent\textbf{Bizonyítás} (V6/9): legyen \(Y=t\), ha \(X\ge t\), és \(Y=0\), ha \(X<t\). Mivel \(X\ge0\), mindkét esetben
+\(Y\le X\) (\ref{fig:t4_markov}.\ ábra), így \(\E(Y)\le\E(X)\). Másrészt
+\(\E(Y)=0\cdot\PP(Y=0)+t\cdot\PP(Y=t)=t\cdot\PP(X\ge t)\). Tehát \(t\,\PP(X\ge t)\le\E(X)\); \(t>0\)-val osztunk.
+\hfill\(\square\)
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.44\textwidth}\centering
+\begin{tikzpicture}[xscale=0.95,yscale=0.85]
+  \draw[->] (0,0) -- (5.3,0) node[right] {\(X(\omega)\)};
+  \draw[->] (0,0) -- (0,3.5) node[above] {};
+  \draw[thick,plotA] (0,0) -- (4.8,3.2) node[right,font=\small] {\(X\)};
+  \draw[very thick,plotB] (0,0.02) -- (2.4,0.02);
+  \draw[very thick,plotB] (2.4,1.6) -- (4.8,1.6) node[right,font=\small] {\(Y\)};
+  \fill[plotB] (2.4,1.6) circle (1.5pt);
+  \draw[dashed] (2.4,0) node[below] {\(t\)} -- (2.4,1.6);
+  \draw[dashed] (0,1.6) node[left] {\(t\)} -- (2.4,1.6);
+  \node[font=\scriptsize,align=center] at (3.6,0.6) {\(Y\le X\)\\ mindenhol};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\caption{A Markov-egyenlőtlenség bizonyításának ötlete: az \(Y=t\cdot\Ind(X\ge t)\) lépcső mindenhol \(X\) alatt
+marad, ezért \(t\,\PP(X\ge t)=\E(Y)\le\E(X)\).\sajatjel{} (Az ábra saját.)}
+\label{fig:t4_markov}
+\end{minipage}
+\end{figure}
+
+\begin{fontos}[Csebisev-egyenlőtlenség (V6/5, V6/10)]
+Ha \(X\) véges szórású, \(\E(X)=m\), \(D(X)=\sigma\), akkor minden \(t>0\)-ra
+\[
+\PP\big(|X-m|\ge t\big)\le\frac{\sigma^2}{t^2},\qquad\text{ill.}\qquad \PP\big(|X-m|<t\big)\ge1-\frac{\Dsz(X)}{t^2}.
+\]
+A véletlen mennyiségek a várható értékük körül ingadoznak; a szórásnál lényegesen nagyobb kilengés
+ritka (pl.\ \(t=3\sigma\): legfeljebb \(1/9\) valószínűséggel\sajatjel).
+\end{fontos}
+\noindent\textbf{Bizonyítás} (V6/10): legyen \(Z=(X-\E X)^2\ge0\), erre a Markov-egyenlőtlenség \(t^2>0\)-val:
+\(\PP(|X-\E X|\ge t)=\PP(Z\ge t^2)\le\E(Z)/t^2=\Dsz(X)/t^2\). (A V6/5 következmény-alakjában a nevezőben
+\(t\) áll -- helyesen \(t^2\).) \hfill\(\square\)
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.46\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[vsz,width=7.2cm,height=3.9cm,xmin=-3.6,xmax=3.6,ymin=0,ymax=0.45,
+  xtick={-2,0,2},xticklabels={\(m-t\),\(m\),\(m+t\)},ytick=\empty,axis y line=none]
+  \addplot[name path=g,thick,plotA,domain=-3.6:3.6] {exp(-x^2/2)/sqrt(2*pi)};
+  \path[name path=ax] (axis cs:-3.6,0) -- (axis cs:3.6,0);
+  \addplot[plotB!40] fill between[of=g and ax,soft clip={domain=-3.6:-2}];
+  \addplot[plotB!40] fill between[of=g and ax,soft clip={domain=2:3.6}];
+  \draw[dashed] (axis cs:-2,0) -- (axis cs:-2,0.3);
+  \draw[dashed] (axis cs:2,0) -- (axis cs:2,0.3);
+  \node[font=\scriptsize,plotB,anchor=south west] at (axis cs:2.05,0.09) {\(\PP(|X-m|\ge t)\)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.50\textwidth}
+\caption{A Csebisev-egyenlőtlenség a két ,,farok'' összvalószínűségét becsüli felülről \(\sigma^2/t^2\)-tel --
+\emph{bármilyen} eloszlásra (ezért durva: normálisnál \(t=2\sigma\)-ra a valódi érték 0,046, a korlát
+0,25).\sajatjel}
+\label{fig:t4_cseb}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{A nagy számok törvényei}
+% ---------------------------------------------------------------------
+Végezzük el ugyanazt a kísérletet \(n\)-szer függetlenül; \(X\) a sikerek száma, \(p\) a siker valószínűsége.
+Azt várjuk, hogy a relatív gyakoriság \(X/n\) nagy \(n\)-re jól közelíti \(p\)-t -- ezt formalizálja a nagy számok
+törvénye (V6/13). Általánosabban: \(X_1,\dots,X_n\) független, azonos eloszlású, \(m=\E(X_1)\),
+\(\sigma=D(X_1)\); ekkor (\ref{sec:t3}.\ tétel)
+\(\E(\Xbar)=m\), \(\Dsz(\Xbar)=\sigma^2/n\) (V6/14).
+
+\begin{fontos}[A nagy számok törvényei (V6/15--17)]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Bernoulli-féle (gyenge) törvény:} \(X\sim\mathrm{Bin}(n,p)\) esetén minden \(\delta>0\)-ra
+        \(\displaystyle\PP\Big(\Big|\frac Xn-p\Big|\ge\delta\Big)\to0\) \((n\to\infty)\).
+  \item \textbf{Gyenge törvény (általános):} ha \(X_i\) független, azonos eloszlású, \emph{véges szórású}, akkor
+        minden \(\delta>0\)-ra \(\PP\big(|\Xbar_n-\E X_1|\ge\delta\big)\to0\), azaz
+        \(\Xbar_n\to\E(X_1)\) \textbf{sztochasztikusan}.
+  \item \textbf{Erős törvény:} ha \(X_i\) független, azonos eloszlású és \emph{csak} \(\E(X_1)\) véges, akkor
+        \(\Xbar_n\to\E(X_1)\) \textbf{1 valószínűséggel}.
+\end{enumerate}
+\end{fontos}
+\noindent\textbf{Bizonyítás (gyenge törvény, Csebisevvel)} (V6/14--15):
+\[
+\PP\big(|\Xbar_n-m|\ge\delta\big)\le\frac{\Dsz(\Xbar_n)}{\delta^2}=\frac{\sigma^2}{n\delta^2}\xrightarrow[n\to\infty]{}0;
+\]
+Bernoulli-esetben (\(t=n\delta\), \(\E X=np\), \(\Dsz X=np(1-p)\)):\quad
+\(\PP\big(|\tfrac Xn-p|\ge\delta\big)=\PP(|X-np|\ge n\delta)\le\frac{np(1-p)}{n^2\delta^2}=\frac{p(1-p)}{n\delta^2}\to0.\)
+\textbf{Jelentés:} a kísérletek számának növelésével a relatív gyakoriság egyre nagyobb valószínűséggel közelíti
+\(p\)-t; ha egy mennyiséget (pl.\ szakítószilárdság) sokszor, függetlenül mérünk, az átlag a valódi értékhez tart
+(V6/16). Ez indokolja a valószínűség ,,relatív gyakoriság'' értelmezését és a statisztika alaptételét
+(\ref{sec:t5}.\ tétel). A különbség a két törvény közt a konvergencia fajtája (\ref{sec:t1}.\ tétel,
+\ref{fig:t1_konv}.\ ábra): az erős törvény az egyes megvalósult sorozatokról is állít valamit.
+
+% ---------------------------------------------------------------------
+\subsection{A centrális határeloszlás-tétel}
+% ---------------------------------------------------------------------
+Az NSZT szerint az összegből a várható értéket levonva és \(n\)-nel (a szórásnál jóval nagyobb számmal) osztva a
+fluktuációk eltűnnek. Mi történik, ha csak \(\sigma\sqrt n\)-nel osztunk? (V6/18)
+\begin{fontos}[Centrális határeloszlás-tétel (CHT) (V6/18)]
+Ha \(X_1,X_2,\dots\) független, azonos eloszlásúak, \(\E(X_1)=m\) és \(\sigma^2=\Dsz(X_1)\) véges, akkor minden
+\(x\in\R\)-re
+\[
+\PP\bigg(\frac{\sum_{i=1}^{n}X_i-nm}{\sigma\sqrt n}\le x\bigg)\longrightarrow\Phi(x)=\PP(\eta\le x),\qquad
+\eta\sim N(0,1),\quad n\to\infty,
+\]
+azaz a standardizált összeg \textbf{eloszlásban} tart a standard normálishoz; közelítőleg
+\(\sum X_i\approx N(nm,\sigma\sqrt n)\), \(\Xbar\approx N(m,\sigma/\sqrt n)\).
+\end{fontos}
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Az eredeti eloszlás tetszőleges} (csak véges szórás kell) -- ezért olyan gyakori a normális eloszlás:
+        sok, egymástól független kis hatás összege (\ref{fig:t4_cht}.\ ábra).
+  \item Lényegesen jobb becslést ad, mint az NSZT (Csebisev), kevesebb minta is elég; a matematikai statisztika
+        legalapvetőbb tétele (V6/18).
+  \item Példa (V6/19): \(X_i\) független exponenciálisok, \(\E=2\Rightarrow D=2\); ekkor
+        \(\PP(X_1+\dots+X_n-2n<2\sqrt n)=\PP\big(\frac{\sum X_i-2n}{2\sqrt n}<1\big)\to\Phi(1)\approx0{,}84\).
+\end{itemize}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[vsz,width=7.6cm,height=4.6cm,xmin=-3,xmax=3,ymin=0,ymax=1.05,
+  xlabel={\(z\)},ylabel={sűrűség},legend pos=north east,legend cell align=left]
+  \input{figs/t4_cht_data.tex}
+  \addplot[black,dashed,thick,domain=-3:3] {exp(-x^2/2)/sqrt(2*pi)};
+  \legend{\(n=1\),\(n=3\),\(n=30\),{\(N(0,1)\)}}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{A CHT szemléltetése:\sajatjel{} \(n\) darab független Exp(1) változó standardizált összegének
+\(\big(\sum X_i-n\big)/\sqrt n\) sűrűségfüggvénye (pontosan számolva, Gamma-eloszlásból). Az erősen ferde
+exponenciális (\(n=1\)) is gyorsan a standard normálishoz (szaggatott) közelít.}
+\label{fig:t4_cht}
+\end{minipage}
+\end{figure}
+
+\begin{pelda}[Példa: hány embert kérdezzünk meg? -- Csebisev kontra CHT (V6/6--8, V6/21--23)]
+\(X\sim\mathrm{Bin}(n,p)\), \(\E(X/n)=p\), \(D(X/n)=\sqrt{p(1-p)/n}\), és \(p(1-p)\le\frac14\) (számtani--mértani
+közép). Feltétel: \(\PP(|X/n-p|>0{,}01)\le0{,}05\) minden \(p\)-re.
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Csebisevvel:} \(\PP(|X/n-p|\ge0{,}01)\le\frac{p(1-p)}{0{,}01^2n}\le\frac{1}{4\cdot0{,}01^2\,n}\le0{,}05
+        \ \Rightarrow\ n\ge\frac{1}{4\cdot0{,}01^2\cdot0{,}05}=\mathbf{50\,000}\) (0,5\%-os pontossághoz 200\,000).
+  \item \textbf{CHT-vel:} \(\PP(|X/n-p|\le0{,}01)\approx2\Phi\Big(\frac{0{,}01\sqrt n}{\sqrt{p(1-p)}}\Big)-1\ge0{,}95\)
+        \(\Rightarrow\) \(\frac{0{,}01\sqrt n}{\sqrt{p(1-p)}}\ge\Phi^{-1}(0{,}975)=1{,}96\)
+        \(\Rightarrow\) \(n\ge\frac14\cdot\frac{1{,}96^2}{0{,}01^2}\approx\mathbf{9604}\) (a dián 9607).
+\end{itemize}
+A CHT kb.\ ötödannyi mintát ír elő -- a Csebisev-korlát minden eloszlásra érvényes, ezért pazarló.
+\end{pelda}
+
+\forras{V6/3--25 (Markov, Csebisev + bizonyítások, NSZT, CHT, közvélemény-kutatás példa).}

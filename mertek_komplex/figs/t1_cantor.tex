@@ -1,0 +1,36 @@
+% Cantor-halmaz első lépései (C0..C4), a kihagyott nyílt intervallumok szürke szaggatottal
+\begin{tikzpicture}[x=10.6cm,y=0.9cm]
+  \foreach \n/\y in {0/0,1/-0.6,2/-1.2,3/-1.8,4/-2.4}{
+    \node[left,font=\small] at (0,\y) {$C_{\n}$};
+  }
+  % C0
+  \draw[line width=3pt,bmeblue] (0,0) -- (1,0);
+  % C1
+  \foreach \a in {0,2/3}{ \draw[line width=3pt,bmeblue] (\a,-0.6) -- ++(1/3,0); }
+  % C2
+  \foreach \a in {0,2/9,6/9,8/9}{ \draw[line width=3pt,bmeblue] (\a,-1.2) -- ++(1/9,0); }
+  % C3
+  \foreach \a in {0,2/27,6/27,8/27,18/27,20/27,24/27,26/27}{
+     \draw[line width=3pt,bmeblue] (\a,-1.8) -- ++(1/27,0); }
+  % C4
+  \foreach \a in {0,2,6,8,18,20,24,26,54,56,60,62,72,74,78,80}{
+     \draw[line width=3pt,bmeblue] (\a/81,-2.4) -- ++(1/81,0); }
+  % kihagyott középső harmadok jelölése
+  \draw[dashed,megjc] (1/3,-0.6) -- (2/3,-0.6);
+  \node[above,font=\scriptsize,megjc] at (0.5,-0.6) {$(\tfrac13,\tfrac23)$ kivéve};
+  \draw[dashed,megjc] (1/9,-1.2) -- (2/9,-1.2);
+  \draw[dashed,megjc] (7/9,-1.2) -- (8/9,-1.2);
+  \node[above,font=\scriptsize,megjc] at (1.5/9,-1.2) {$(\tfrac19,\tfrac29)$};
+  \node[above,font=\scriptsize,megjc] at (7.5/9,-1.2) {$(\tfrac79,\tfrac89)$};
+  % tengely-feliratok
+  \node[below,font=\scriptsize] at (0,-2.5) {$0$};
+  \node[below,font=\scriptsize] at (1/3,-2.5) {$\tfrac13$};
+  \node[below,font=\scriptsize] at (2/3,-2.5) {$\tfrac23$};
+  \node[below,font=\scriptsize] at (1,-2.5) {$1$};
+  % mértékek jobb oldalt
+  \node[right,font=\small] at (1.02,0)    {$\lambda=1$};
+  \node[right,font=\small] at (1.02,-0.6) {$\lambda=\tfrac23$};
+  \node[right,font=\small] at (1.02,-1.2) {$\lambda=(\tfrac23)^2$};
+  \node[right,font=\small] at (1.02,-1.8) {$\lambda=(\tfrac23)^3$};
+  \node[right,font=\small] at (1.02,-2.4) {$\lambda=(\tfrac23)^4$};
+\end{tikzpicture}

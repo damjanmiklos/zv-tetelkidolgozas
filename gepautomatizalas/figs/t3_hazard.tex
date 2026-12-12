@@ -1,0 +1,43 @@
+\begin{tikzpicture}[circuit logic IEC, every circuit symbol/.style={thick, minimum height=8mm},
+   font=\small, logic gate inverted radius=0.8mm]
+ % ---- kapcsolás ----
+ \node[and gate] (a1) at (2.6,1.0) {};
+ \node[not gate] (n1) at (1.0,-0.6) {};
+ \node[and gate] (a2) at (2.6,-1.0) {};
+ \node[or gate, inputs={nnn}, minimum height=11mm] (o1) at (4.8,-0.3) {};
+ \node[and gate, draw=plotC, dashed] (a3) at (2.6,-2.6) {};
+ \node[left] (A) at (-0.6,1.2) {$A$};
+ \node[left] (C) at (-0.6,0.2) {$C$};
+ \node[left] (B) at (-0.6,-1.4) {$B$};
+ \draw (A.east) -- (a1.input 1);
+ \draw (C.east) -- ++(0.6,0) coordinate (cc) |- (a1.input 2);
+ \fill (cc) circle (1.3pt);
+ \draw (cc) |- (n1.input);
+ \draw (n1.output) -- ++(0.35,0) |- (a2.input 1); \node[above, font=\scriptsize] at ($(n1.output)+(0.3,0)$) {$\nem C$};
+ \draw (B.east) -- ++(1.6,0) coordinate (bb) |- (a2.input 2);
+ \draw (a1.output) -- ++(0.3,0) |- (o1.input 1);
+ \draw (a2.output) -- ++(0.75,0) |- (o1.input 2);
+ \draw (o1.output) -- ++(0.5,0) node[right]{$y$};
+ \node[above, font=\scriptsize] at ($(a1.output)+(0.35,0)$) {$AC$};
+ \node[above, font=\scriptsize] at ($(a2.output)+(0.3,0)$) {$B\nem C$};
+ % hazárdmentesítő tag
+ \fill (bb) circle (1.3pt);
+ \draw[plotC, dashed] (bb) |- (a3.input 2);
+ \draw[plotC, dashed] (-0.35,1.2) |- (a3.input 1);
+ \fill[plotC] (-0.35,1.2) circle (1.3pt);
+ \draw[plotC, dashed] (a3.output) -- ++(0.55,0) |- (o1.input 3);
+ \node[plotC, below, font=\scriptsize, align=center] at (a3.south) {$AB$ (redundáns tag)};
+ % ---- idődiagram ----
+ \begin{scope}[xshift=7.6cm, yshift=-2.9cm, x=7mm, y=4.2mm]
+  \foreach \n/\y in {$C$/9, $\nem C$/7, $AC$/5, $B\nem C$/3, $y$/1} \node[left] at (0,\y+0.4) {\n};
+  \draw[thick] (0,9.8) -- (3,9.8) -- (3,9) -- (8,9);
+  \draw[thick] (0,7) -- (4,7) -- (4,7.8) -- (8,7.8);
+  \draw[thick] (0,5.8) -- (3.4,5.8) -- (3.4,5) -- (8,5);
+  \draw[thick] (0,3) -- (4.4,3) -- (4.4,3.8) -- (8,3.8);
+  \draw[very thick, plotB] (0,1.8) -- (3.8,1.8) -- (3.8,1) -- (4.8,1) -- (4.8,1.8) -- (8,1.8);
+  \draw[dashed, gray] (3,0.6) -- (3,10.2); \draw[dashed, gray] (4,0.6) -- (4,10.2);
+  \draw[<->, gray] (3,10.4) -- node[above, font=\scriptsize]{$\tau_{\mathrm{NOT}}$} (4,10.4);
+  \node[plotB, right, font=\scriptsize, align=left] at (5,0.9) {statikus 1-hazárd\\(tüske)};
+  \node[font=\scriptsize] at (4,-0.3) {$A=B=1$};
+ \end{scope}
+\end{tikzpicture}

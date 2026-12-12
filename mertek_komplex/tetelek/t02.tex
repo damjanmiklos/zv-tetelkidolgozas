@@ -1,0 +1,242 @@
+% =====================================================================
+%  2. TÉTEL – Mérhető függvények, integrál, Lebesgue-integrál
+% =====================================================================
+\clearpage
+\section{Mérhető függvények és integráljuk, a Lebesgue-integrál}
+\label{sec:t2}
+\markboth{2.\ Mérhető függvények, Lebesgue-integrál}{}
+
+\begin{tetelszoveg}
+\textbf{2.} Mérhető függvények: definíció, tulajdonságok, majdnem-mindenütt konvergencia, mérhető
+függvények sorozatai, mértékbeli konvergencia, nemnegatív függvények. Nemnegatív mérhető függvények
+integrálja, mérhető függvények integrálja, Lebesgue integrál.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Mérhető függvény: mérhető halmaz ősképe mérhető (vö.\ folytonosság: nyílt ősképe nyílt); Borel-mérhető;
+        elég nyílt halmazokra / \(\{f>a\}\) halmazokra nézni; folytonos \(\Rightarrow\) Borel-mérhető;
+        műveletekre zárt. (3 perc)
+  \item Majdnem mindenütt; m.m.\ konvergens sorozat határa mérhető; mértékbeli konvergencia; Lebesgue-tétel
+        (véges mértéken m.m.\ \(\Rightarrow\) mértékben), Riesz-tétel (részsorozat). (3 perc)
+  \item Egyszerű függvény, indikátor; approximációs tétel; pozitív és negatív rész. (2 perc)
+  \item Nemnegatív függvény integrálja: \emph{értékkészlet} felosztása, \(s(f,y)=\sum y_i\mu(A_i)\), szupremum
+        (ábra, példa); tulajdonságok; Beppo Levi. (3 perc)
+  \item Mérhető függvény integrálja: \(\int f^+-\int f^-\); ,,létezik'' vs.\ ,,integrálható''; tulajdonságok;
+        Lebesgue majorált konvergencia tétele. (2 perc)
+  \item Lebesgue-integrál: Riemann-integrálható \(\Rightarrow\) Lebesgue-integrálható, egyenlők; Dirichlet-függvény;
+        Lebesgue-kritérium. (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Mérhető függvények: definíció és tulajdonságok}
+% ---------------------------------------------------------------------
+Jelölés: \(f^{-1}(H)=\{x\in D_f: f(x)\in H\}\) az ősképe. Analógia:
+\textbf{folytonosság}: minden nyílt halmaz ősképe nyílt; \textbf{mérhetőség}: minden mérhető halmaz ősképe mérhető.
+
+\begin{defi}[mérhető függvény]
+Legyenek \((X,\A)\) és \((Y,\B)\) mérhető terek, \(f:A\to Y\), \(A\subset X\). \(f\) \textbf{\((\A,\B)\)-mérhető}, ha
+\(f^{-1}(B)\in\A\) minden \(B\in\B\) esetén. Valós (\(\Rb^n\)-értékű) \(f\) esetén \(\B=\B(\Rb^n)\) a Borel-halmazok:
+\(f\) \textbf{\(\A\)-mérhető}, ha minden Borel-halmaz ősképe \(\A\)-beli (ha \(\A\)-n \(\mu\) mérték van:
+\(\mu\)-mérhető). Ha még \(X=\Rb^k\), \(\A=\B(\Rb^k)\) is: \textbf{Borel-mérhető} függvény.
+\end{defi}
+
+\begin{fontos}[A mérhető függvények tulajdonságai (EA2, 14--20.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Elég a nyílt halmazokat nézni:} \(f:A\to\Rb^n\) pontosan akkor \(\A\)-mérhető, ha minden
+        \emph{nyílt} \(H\) halmazra \(f^{-1}(H)\in\A\). (A dián: ,,azaz ha minden nyílt halmaz ősképe \emph{nyílt}'' --
+        helyesen: \emph{mérhető}.)
+  \item \textbf{Folytonos \(\Rightarrow\) Borel-mérhető}: \(f\) folytonos \(\Leftrightarrow\) nyílt halmaz ősképe nyílt,
+        a nyílt halmazok pedig Borel-halmazok.
+  \item \textbf{Valós függvényre egyszerűbb kritérium:} \(f:A\to\Rb\) esetén ekvivalensek:
+        \(f\) \(\A\)-mérhető \(\Leftrightarrow X(f>a)\in\A\ \forall a\in\R\)
+        \(\Leftrightarrow X(f<a)\in\A\) \(\Leftrightarrow X(f\ge a)\in\A\) \(\Leftrightarrow X(f\le a)\in\A\);
+        ekkor \(X(f=a)\in\A\) is.
+  \item \textbf{Kompozíció}: \((\A,\B)\)-mérhető \(f\) és \((\B,\mathcal C)\)-mérhető \(g\) esetén \(g\circ f\)
+        \((\A,\mathcal C)\)-mérhető.
+  \item \textbf{Műveletek}: ha \(f,g\) \(\A\)-mérhetők, akkor \(c f\), \(|f|\), \(1/f\), \(\max\{f,g\}\), \(f+g\), \(f\cdot g\) is.
+  \item \textbf{Indikátor}: \(\chi_A\) pontosan akkor \(\A\)-mérhető, ha \(A\in\A\).
+\end{itemize}
+\end{fontos}
+\noindent\textit{Pl.\ a kritérium indoklása (saját jegyzet):} \(X(f>a)=f^{-1}((a,\infty])\), és az \((a,\infty]\) alakú
+halmazokból megszámlálható műveletekkel minden intervallum előáll, pl.\ \((a,b)=\bigcup_n(a,b_n]\),
+\((a,b]=(a,\infty]\setminus(b,\infty]\) -- ezek pedig generálják a Borel-halmazokat.
+
+% ---------------------------------------------------------------------
+\subsection{Majdnem mindenütt; mérhető függvények sorozatai; mértékbeli konvergencia}
+% ---------------------------------------------------------------------
+\begin{defi}[majdnem mindenütt]
+Legyen \((X,\A,\mu)\) mértéktér, \(T\) egy tulajdonság, \(X(T)\) azon pontok halmaza, ahol \(T\) teljesül. \(T\)
+\textbf{\(\mu\)-majdnem mindenütt} (m.m.) teljesül, ha \(X\setminus X(T)\) nullmértékű. (A mértéktér \textbf{teljes},
+ha minden nullmértékű halmaz minden részhalmaza mérhető.)
+\end{defi}
+\begin{itemize}[itemsep=1pt]
+  \item Teljes mértéktérben: ha \(g\) mérhető és \(f=g\) m.m., akkor \(f\) is mérhető (a nullmértékű halmazon
+        bármit csinálhat). Pl.\ a Dirichlet-függvény (\(\Q\)-n 1, máshol 0) \(\lambda\)-m.m.\ egyenlő 0-val.
+\end{itemize}
+
+\begin{tet}[sorozat határértéke]
+Ha \(f_n:X\to\R\) \(\A\)-mérhetők, akkor a határfüggvény \(f(x)=\lim f_n(x)\) mérhető a konvergenciatartományon, és a
+konvergenciatartomány is mérhető. \textbf{Teljes} mértéktérben: ha \(f_n\) \(\mu\)-mérhetők és
+\(\lim f_n=f\) \textbf{\(\mu\)-m.m.}, akkor \(f\) is \(\mu\)-mérhető.
+\end{tet}
+
+\begin{defi}[mértékbeli konvergencia]
+A \(\mu\)-mérhető \(f_n\) sorozat \textbf{\(\mu\)-mértékben konvergál} \(f\)-hez, ha minden \(\varepsilon>0\) esetén
+\[\lim_{n\to\infty}\mu\bigl(X(|f_n-f|>\varepsilon)\bigr)=0,\]
+azaz az ,,\(\varepsilon\)-nál jobban eltérő'' pontok halmazának mértéke 0-hoz tart. Valószínűségszámításban:
+\textbf{sztochasztikus konvergencia} (pl.\ Bernoulli-féle nagy számok törvénye: a relatív gyakoriság
+valószínűségben tart a valószínűséghez).
+\end{defi}
+
+\begin{fontos}[M.m.\ konvergencia \(\leftrightarrow\) mértékbeli konvergencia]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Lebesgue-tétel}: \textbf{véges} mértéktérben \(f_n\to f\) m.m.\ \(\Rightarrow\) \(f_n\to f\) mértékben.
+  \item A megfordítás nem igaz, de \textbf{Riesz-féle kiválasztási tétel}: ha \(f_n\to f\) mértékben, akkor van olyan
+        \(f_{n_k}\) részsorozat, amely \(f\)-hez m.m.\ konvergál.
+\end{itemize}
+\end{fontos}
+\begin{sajat}[ellenpéldák]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \emph{Mértékben, de nem m.m.} (,,vándorló púp''): \([0,1]\)-en \(f_1=\chi_{[0,1]}\), \(f_2=\chi_{[0,1/2]}\),
+        \(f_3=\chi_{[1/2,1]}\), \(f_4=\chi_{[0,1/4]}\),\,\dots: a tartók hossza \(\to0\), így \(f_n\to0\) mértékben, de
+        minden pontban végtelen sokszor 1 \(\Rightarrow\) sehol sem konvergál. A \(\chi_{[0,2^{-k}]}\) részsorozat m.m.\ \(\to0\) (Riesz).
+  \item \emph{Végtelen mértéken a Lebesgue-tétel nem igaz}: \(f_n=\chi_{[n,n+1]}\to0\) mindenütt \(\R\)-en, de
+        \(\lambda(|f_n|>\tfrac12)=1\).
+\end{itemize}
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Egyszerű függvények, nemnegatív függvények}
+% ---------------------------------------------------------------------
+\begin{defi}[egyszerű függvény, indikátor]
+A \textbf{véges értékkészletű} függvények az egyszerű függvények. Az \(A\subset X\) \textbf{indikátora}:
+\(\chi_A(x)=1\), ha \(x\in A\), különben 0. Minden egyszerű függvény indikátorok véges lineáris kombinációja:
+\(s=\sum_{i=1}^kc_i\chi_{C_i}\).
+\end{defi}
+\begin{tet}[approximációs tétel]
+Ha \(f:X\to[0,\infty]\) \(\A\)-mérhető, akkor vannak olyan \(\A\)-mérhető \textbf{egyszerű} \(s_n\ge0\) függvények, hogy
+\(s_1\le s_2\le\dots\) és \(\lim_n s_n=f\).
+\end{tet}
+\noindent\sajatjel{} Egy konkrét választás: \(s_n=\sum_{k=1}^{n2^n}\frac{k-1}{2^n}\chi_{X(\frac{k-1}{2^n}\le f<\frac{k}{2^n})}
++n\,\chi_{X(f\ge n)}\) (az értékkészletet \(2^{-n}\) finomságban ,,lefelé kerekítjük'').
+
+\begin{defi}[pozitív és negatív rész]
+\(f^+(x)=f(x)\), ha \(f(x)>0\), különben 0; \(f^-(x)=-f(x)\), ha \(f(x)<0\), különben 0. Mindkettő \(\ge0\), és
+\[f=f^+-f^-,\qquad |f|=f^++f^-,\qquad f^+=\tfrac12(|f|+f),\quad f^-=\tfrac12(|f|-f),\]
+\((f+g)^+\le f^++g^+\), \((f+g)^-\le f^-+g^-\).
+\end{defi}
+\begin{itemize}[itemsep=1pt]
+  \item \(f\) pontosan akkor \(\mu\)-mérhető, ha \(f^+\) és \(f^-\) az; \(f=g\) m.m.\ \(\Leftrightarrow\) \(f^\pm=g^\pm\) m.m.
+  \item Következmény: \textbf{minden mérhető \(f\) előáll} \(\displaystyle f=\lim_{n\to\infty}\sum_{i=1}^{h_n}c_{ni}\chi_{C_{ni}}\)
+        alakban (\(C_{ni}\in\A\)) -- a mérhető függvények vizsgálata visszavezethető az egyszerű függvényekére.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Nemnegatív mérhető függvények integrálja}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.5\textwidth}
+A Riemann-integrálnál az \emph{értelmezési tartományt} osztjuk fel -- egy általános \(X\) halmaznál ez nem megy (nem
+feltétlenül számhalmaz). Ezért \textbf{fordítva}: az \textbf{értékkészletet} osztjuk fel, és ebből generáljuk az
+értelmezési tartomány egy beosztását (\ref{fig:t2_riemleb}.\ és \ref{fig:t2_leb}.\ ábra).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}\centering
+\dia[0.96\linewidth]{img/ea3_03_riemleb.png}
+\captionof{figure}{Riemann: függőleges sávok (az értelmezési tartomány felosztása); Lebesgue: vízszintes sávok
+(az értékkészlet felosztása) (EA3, 3.\ dia).}
+\label{fig:t2_riemleb}
+\end{minipage}
+
+\begin{defi}[nemnegatív függvény integrálja]
+Legyen \(f:X\to[0,\infty]\) \(\mu\)-mérhető, \(0\le y_1\le y_2\le\dots\le y_n\), és
+\[A_i=X(y_i\le f<y_{i+1})\ (i<n),\qquad A_n=X(y_n\le f).\]
+Az \textbf{integrálközelítő összeg} \(s(f,y)=\sum_{i=1}^ny_i\,\mu(A_i)\), az \textbf{integrál} ezek szupremuma:
+\[\boxed{\int f\dd\mu:=\sup\{s(f,y): n\in\N,\ y\in D_n\}}\qquad\Bigl(\int_Af\dd\mu:=\int f\chi_A\dd\mu\Bigr).\]
+\end{defi}
+\noindent\textbf{Minden} nemnegatív mérhető függvénynek \textbf{létezik} integrálja, értéke \([0,\infty]\)-beli.
+Az \(A_i\) a legbővebb olyan diszjunkt mérhető halmazok, amelyeken \(y_i\le f\) -- vagyis \(s(f,y)\) egy \(f\) alatti
+egyszerű függvény integrálja.
+
+\begin{figure}[H]
+\centering
+\scalebox{0.74}{\input{figs/t2_lebsum.tex}}
+\caption{Riemann (alsó) közelítő összeg és Lebesgue-féle integrálközelítő összeg az \(f(x)=x^2/10\) függvényre
+\([-10,10]\)-en. Jobbra: \(y=(0{,}4;\,1{,}6;\,3{,}6;\,6{,}4)\), az \(A_i\) halmazok a vízszintes sávok ősképei.\sajatjel}
+\label{fig:t2_leb}
+\end{figure}
+
+\begin{pelda}[integrálközelítő összeg (EA3, 4.\ dia)]
+A Lebesgue-mértéktér \([-10,10]\)-hez tartozó alterén \(n=4\), \(y=(0{,}4;\,1{,}6;\,3{,}6;\,6{,}4)\) mellett
+\(A_1=(-4,-2]\cup[2,4)\), \(A_2=(-6,-4]\cup[4,6)\), \(A_3=(-8,-6]\cup[6,8)\), \(A_4=[-10,-8]\cup[8,10]\), mindegyik
+mértéke \(\mu(A_i)=4\), így
+\[s(f,y)=4\cdot0{,}4+4\cdot1{,}6+4\cdot3{,}6+4\cdot6{,}4=48.\]
+\textit{Megjegyzés:} a dián \(f(x)=x^2\) áll, de a megadott \(A_i\)-k az \(f(x)=x^2/10\) függvényhez tartoznak (pl.\
+\(x^2/10\ge0{,}4\Leftrightarrow|x|\ge2\)); \(f=x^2\)-hez \(y=(4,16,36,64)\) és \(s=480\) tartozna.
+Ellenőrzés: \(\int_{-10}^{10}x^2/10\dd x=66{,}7\ge48\), finomítással \(s\to66{,}7\).
+\end{pelda}
+
+\begin{fontos}[Tulajdonságok (\(f,g\ge0\) mérhetők)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(\mu(A)=0\Rightarrow\int_Af\dd\mu=0\). \quad \(f\le g\) m.m.\ \(\Rightarrow\int f\le\int g\) (monotonitás);
+        \(f=g\) m.m.\ \(\Rightarrow\int f=\int g\).
+  \item \textbf{Markov-egyenlőtlenség}: \(\int f\dd\mu\ge\alpha\,\mu(X(f\ge\alpha))\), \(\alpha\in[0,\infty)\).
+  \item \(\int f\dd\mu<\infty\Rightarrow f<\infty\) m.m.; \quad \(\int f\dd\mu=0\Leftrightarrow f=0\) m.m.
+  \item Pozitív homogenitás: \(\int\alpha f=\alpha\int f\) (\(\alpha\ge0\)); tagonként integrálás:
+        \(\sum_i\int f_i\dd\mu=\int\sum_if_i\dd\mu\) (\(f_i\ge0\)).
+\end{itemize}
+\end{fontos}
+
+\begin{tet}[Beppo Levi -- monoton konvergencia tétel]
+Ha \(f_n:X\to[0,\infty]\) \(\mu\)-mérhetők és \(f_1\le f_2\le\dots\), akkor
+\(\displaystyle\lim_{n\to\infty}\int f_n\dd\mu=\int\lim_{n\to\infty}f_n\dd\mu.\)
+\end{tet}
+\biz (saját órai jegyzet) \(f=\lim f_n\) mérhető. \(\int f_n\) monoton növő, \(\le\int f\), tehát
+\(\lim\int f_n\le\int f\). Fordítva: legyen \(0\le s\le f\) egyszerű, \(0<c<1\), \(E_n=X(f_n\ge cs)\); ezek
+növők és uniójuk \(X\). \(\int f_n\ge\int_{E_n}f_n\ge c\int_{E_n}s\to c\int s\) (a mérték folytonossága). \(c\to1\) és
+\(\sup_s\) után \(\lim\int f_n\ge\int f\).
+
+% ---------------------------------------------------------------------
+\subsection{Mérhető függvények integrálja}
+% ---------------------------------------------------------------------
+\begin{defi}[mérhető függvény integrálja]
+\(f:X\to\Rb\) \(\mu\)-mérhető. \(f\)-nek \textbf{létezik az integrálja}, ha \(\int f^+\dd\mu<\infty\) \emph{vagy}
+\(\int f^-\dd\mu<\infty\) (nem mindkettő végtelen), és ekkor
+\[\boxed{\int f\dd\mu:=\int f^+\dd\mu-\int f^-\dd\mu.}\]
+Ha \(\int f\dd\mu\in\R\) (véges), \(f\) \textbf{integrálható}. \(A\in\A\) feletti integrál: \(\int_Af\dd\mu=\int f\chi_A\dd\mu\).
+\end{defi}
+Pl.\ a valószínűségszámításban a valószínűségi változó \textbf{várható értéke} a valószínűség szerinti integrálja.
+
+\begin{fontos}[Tulajdonságok (EA3, 13--15.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(\mu(A)=0\Rightarrow f\) integrálható \(A\) felett és \(\int_Af=0\); \(f=g\) m.m.\ \(\Rightarrow\) az integrálok
+        egyszerre léteznek és egyenlők.
+  \item \(f\) integrálható \(\Leftrightarrow|f|\) integrálható; ekkor \(\bigl|\int f\dd\mu\bigr|\le\int|f|\dd\mu\).
+  \item Homogenitás \(\int\alpha f=\alpha\int f\); additivitás \(\int(f+g)=\int f+\int g\) (ha a jobb oldal értelmezett);
+        monotonitás \(f\le g\Rightarrow\int f\le\int g\).
+  \item \textbf{Majoráns kritérium}: \(|f|\le g\) m.m.\ és \(g\) integrálható \(\Rightarrow f\) integrálható.
+  \item \textbf{Az integrál \(\sigma\)-additivitása} (halmazok felett): diszjunkt \(A_i\), \(A=\bigcup A_i\) esetén
+        \(\int_Af\dd\mu=\sum_i\int_{A_i}f\dd\mu\).
+\end{itemize}
+\end{fontos}
+
+\begin{tet}[Lebesgue majorált konvergencia tétele]
+Ha \(g\) integrálható, \(|f_n|\le g\) m.m.\ minden \(n\)-re és \(f_n\to f\) m.m., akkor \(f\) és minden \(f_n\)
+integrálható, és \(\displaystyle\lim_{n\to\infty}\int f_n\dd\mu=\int f\dd\mu.\) \sajatjel{} A majoráns kell:
+\(f_n=n\chi_{(0,1/n)}\to0\) mindenütt, de \(\int f_n\dd\lambda=1\not\to0\).
+\end{tet}
+
+% ---------------------------------------------------------------------
+\subsection{A Lebesgue-integrál}
+% ---------------------------------------------------------------------
+\begin{tet}[Riemann \(\Rightarrow\) Lebesgue]
+A \textbf{Lebesgue-mérték szerinti} integrál a \textbf{Lebesgue-integrál}. Ha \(f:[a,b]\to\R\) Riemann-integrálható, akkor Lebesgue-integrálható is, és
+\(\displaystyle\int_{[a,b]}f\dd\lambda=\int_a^bf(x)\dd x.\)
+\end{tet}
+A megfordítás nem igaz: a \textbf{Dirichlet-függvény} (\(f=1\) a \(\Q\)-n, 0 máshol, \([0,1]\)-en) Riemann szerint nem
+integrálható (alsó összeg 0, felső 1), Lebesgue szerint igen:
+\(\int f\dd\lambda=1\cdot\lambda(\Q\cap[0,1])+0=0\), mert \(\Q\) nullmértékű. A Lebesgue-integrál tehát a Riemann-integrál
+\textbf{általánosítása}. \textbf{Lebesgue-kritérium:} korlátos \(f\) pontosan akkor Riemann-integrálható
+\([a,b]\)-n, ha ott \(\lambda\)-m.m.\ folytonos.
+
+\forras{Mértékelmélet EA2 (11--26.\ dia), EA3 (2--17.\ dia); bizonyítás-vázlatok: saját órai jegyzet (14--15.\ o.).}

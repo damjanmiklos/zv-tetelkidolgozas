@@ -1,0 +1,151 @@
+% =====================================================================
+%  2. TÉTEL – Várható érték és szórás; az exponenciális eloszlás várható értéke
+% =====================================================================
+\clearpage
+\section{Várható érték és szórás; az exponenciális eloszlás várható értéke}
+\label{sec:t2}
+\markboth{2.\ Várható érték és szórás}{}
+
+\begin{tetelszoveg}
+\textbf{2.} Definiálja a várható érték és a szórás fogalmát diszkrét és folytonos valószínűségi változókra is, és
+mutassa be legfontosabb tulajdonságaikat! Vezesse le az exponenciális eloszlás várható értékére
+vonatkozó képletet!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Motiváció: átlagos nyeremény, a relatív gyakoriságok súlyozott átlaga (kockadobás ábra). (1 perc)
+  \item Várható érték definíciója diszkrét és folytonos esetre, abszolút konvergencia; Szentpétervári
+        paradoxon. (3 perc)
+  \item Tulajdonságok: linearitás, additivitás, konstans, korlátok, indikátor, \(\E(g(X))\), független szorzat. (3 perc)
+  \item Szórásnégyzet és szórás definíciója; \(\Dsz=\E(X^2)-\E^2(X)\); tulajdonságok; független összeg. (3 perc)
+  \item Kockadobás-példa számokkal. (1 perc)
+  \item \textbf{Levezetés:} \(\E(X)=1/\lambda\) parciális integrálással (+ szórás, örökifjúság). (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A várható érték}
+% ---------------------------------------------------------------------
+Szerencsejátékban a pontos nyeremény nem látható előre, de az \emph{átlagos} nyereményről mondhatunk valamit:
+szabályos kockánál ez \((1+\dots+6)/6=3{,}5\), ha az 1-es helyén is 6-os van, \(13/3\approx4{,}33\). Sok
+dobás átlaga ehhez az értékhez közelít (\ref{fig:t2_kocka}.\ ábra; pontosan a nagy számok törvénye,
+\ref{sec:t4}.\ tétel) (V2/7--8).
+
+\begin{fontos}[A várható érték definíciója (V2/7, V3/21)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Diszkrét} \(X\), eloszlása \((x_i,p_i)\): \qquad
+        \(\displaystyle\E(X):=\sum_{i} x_i\,p_i\), \quad ha a sor \textbf{abszolút konvergens}.
+  \item \textbf{Folytonos} \(X\), sűrűségfüggvénye \(f\): \qquad
+        \(\displaystyle\E(X):=\int_{-\infty}^{\infty} t\,f(t)\dd t\), \quad ha \(\displaystyle\int_{-\infty}^{\infty}|t|f(t)\dd t<\infty\).
+\end{itemize}
+Az abszolút konvergencia miatt a (véges) várható érték egyértelmű (nem függ az összegzés sorrendjétől).
+\end{fontos}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.45\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v2_08_kockaatlag.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\textwidth}
+\caption{Kockadobások átlagának változása a dobások számával (V2/8): szabályos kockánál 3,5-hez, az
+,,1-es helyett 6-os'' kockánál \(13/3\)-hoz tart (vörös vonalak = a várható értékek).}
+\label{fig:t2_kocka}
+\end{minipage}
+\end{figure}
+
+\noindent\textbf{Nem minden változónak van véges várható értéke} (V2/9): \emph{Szentpétervári paradoxon} -- ha
+\(\PP(X=2^k)=2^{-k}\) (\(2^k\) Ft-ot kapunk, ha szabályos érmével a \(k\)-adik dobás az első fej), akkor
+\(\E(X)=1+1+\dots=\infty\), vagyis a játék ,,igazságos ára'' végtelen. (Folytonos példa: Cauchy-eloszlás, V4/23.)
+
+\begin{fontos}[A várható érték tulajdonságai (V2/10, V2/28, V3/22--23)]
+\begin{enumerate}[nosep,label=\arabic*.,leftmargin=*]
+  \item \textbf{Linearitás:} \(\E(aX+b)=a\,\E(X)+b\);\quad \textbf{additivitás:} \(\E(X+Y)=\E(X)+\E(Y)\)
+        (ha a jobb oldal véges) -- \emph{függetlenség nélkül is!}
+  \item Konstans: ha \(X=c\) 1 valószínűséggel, \(\E(X)=c\). Korlátok: \(a\le X\le b\Rightarrow a\le\E(X)\le b\).
+  \item Indikátor: \(X=\Ind_A\Rightarrow\E(X)=\PP(A)\).
+  \item Függvény várható értéke: \(\E(g(X))=\sum_i g(x_i)p_i\), illetve
+        \(\E(g(X))=\int_{-\infty}^{\infty}g(x)f(x)\dd x\). Speciálisan a \(k\)-adik \textbf{momentum}:
+        \(\E(X^k)=\int x^k f(x)\dd x\).
+  \item \textbf{Független} \(X,Y\) esetén \(\E(X\cdot Y)=\E(X)\cdot\E(Y)\).
+\end{enumerate}
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A szórásnégyzet és a szórás}
+% ---------------------------------------------------------------------
+Nem mindegy, mekkora a véletlen mennyiség \emph{ingadozása} (pl.\ egy mérőeszköz bizonytalansága). Ennek mértéke
+a várható értéktől vett átlagos négyzetes eltérés (V2/11).
+\begin{fontos}[Szórásnégyzet (variancia) és szórás (V2/11, V3/22)]
+Ha \(\E(X^2)\) véges:\qquad
+\(\displaystyle \Dsz(X):=\E\big[(X-\E X)^2\big],\qquad D(X):=\sqrt{\E\big[(X-\E X)^2\big]}.\)\\[1mm]
+\emph{Diszkrét:} \(\Dsz(X)=\sum_i (x_i-\E X)^2 p_i\);\qquad
+\emph{folytonos:} \(\Dsz(X)=\int (x-\E X)^2 f(x)\dd x\)\sajatjel.\\[1mm]
+\textbf{Számolásra:}\qquad \(\boxed{\Dsz(X)=\E(X^2)-\big(\E(X)\big)^2}\)\qquad
+(folytonos: \(\int x^2f(x)\dd x-\big(\int xf(x)\dd x\big)^2\)).
+\end{fontos}
+\begin{itemize}[itemsep=1pt]
+  \item \(\Dsz(X)\ge0\), és \(\Dsz(X)=0\) \(\iff\) \(X=c\) 1 valószínűséggel.
+  \item \(\Dsz(aX+b)=a^2\Dsz(X)\), azaz \(D(aX+b)=|a|D(X)\) -- eltolás nem változtat a szóráson.
+  \item \textbf{Független} \(X,Y\): \(\Dsz(X+Y)=\Dsz(X)+\Dsz(Y)\); általában
+        \(\Dsz(X+Y)=\Dsz X+\Dsz Y+2\cov(X,Y)\) (\ref{sec:t1}.\ tétel).
+  \item Ebből \(n\) független, azonos eloszlású változó átlagára \(\E(\Xbar)=m\), \(D(\Xbar)=\sigma/\sqrt n\)
+        (V5/12--13; \ref{sec:t3}--\ref{sec:t4}.\ tétel).
+\end{itemize}
+\begin{sajat}
+A \(\Dsz=\E(X^2)-\E^2(X)\) azonosság a linearitásból:
+\(\E\big[(X-m)^2\big]=\E(X^2)-2m\E(X)+m^2=\E(X^2)-m^2\), ahol \(m=\E X\).
+\end{sajat}
+
+\begin{pelda}[Példa: szabályos kocka (V2/12)]
+\(\E(X)=3{,}5\);\quad \(\E(X^2)=\frac16(1+4+9+16+25+36)=\frac{91}{6}\);\quad
+\(\Dsz(X)=\frac{91}{6}-3{,}5^2=\frac{35}{12}\approx2{,}92\);\quad \(D(X)\approx1{,}71\).
+(Általában \(n\) oldalú kockára \(D(X)=\sqrt{(n^2-1)/12}\).)
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{Az exponenciális eloszlás várható értéke -- levezetés}
+% ---------------------------------------------------------------------
+Az \(X\) \(\lambda>0\) paraméterű exponenciális eloszlású (V4/9), ha
+\[
+f(x)=\begin{cases}\lambda e^{-\lambda x}, & x\ge0\\ 0, & x<0\end{cases}\qquad\qquad
+F(x)=\begin{cases}1-e^{-\lambda x}, & x\ge0\\ 0, & x<0.\end{cases}
+\]
+\begin{fontos}[Levezetés: \(\E(X)=1/\lambda\) (parciális integrálással)\sajatjel]
+\begin{align*}
+\E(X)&=\int_{-\infty}^{\infty}x f(x)\dd x=\int_0^\infty x\cdot\lambda e^{-\lambda x}\dd x
+  \qquad\big(u=x,\ u'=1;\ \ v'=\lambda e^{-\lambda x},\ v=-e^{-\lambda x}\big)\\
+&=\Big[-x\,e^{-\lambda x}\Big]_0^\infty+\int_0^\infty e^{-\lambda x}\dd x
+ =(0-0)+\Big[-\tfrac1\lambda e^{-\lambda x}\Big]_0^\infty=\frac1\lambda .
+\end{align*}
+(A határérték \(\lim_{x\to\infty}x e^{-\lambda x}=0\), mert az exponenciális gyorsabban nő bármely polinomnál.
+Az abszolút integrálhatóság teljesül, mert az integrandus nemnegatív.)
+\end{fontos}
+\begin{sajat}[a szórás is ugyanígy]
+\(\E(X^2)=\int_0^\infty x^2\lambda e^{-\lambda x}\dd x=\big[-x^2e^{-\lambda x}\big]_0^\infty+2\int_0^\infty x e^{-\lambda x}\dd x
+=\frac2\lambda\cdot\frac1\lambda=\frac2{\lambda^2}\), így \(\Dsz(X)=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}\),
+\(D(X)=\frac1\lambda\) -- az exponenciális eloszlás várható értéke és szórása egyenlő.
+\emph{Másik út:} nemnegatív \(X\)-re \(\E(X)=\int_0^\infty\PP(X>x)\dd x=\int_0^\infty e^{-\lambda x}\dd x=1/\lambda\).
+\end{sajat}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.45\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v4_11_exp.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.51\textwidth}
+\caption{Exponenciális sűrűségfüggvények \(\lambda=4;\ 1;\ 0{,}5\) esetén (V4/11). A függőleges vonalak a
+várható értékek: \(1/\lambda=0{,}25;\ 1;\ 2\) -- nagyobb \(\lambda\) \(\to\) gyorsabban lecsengő sűrűség, kisebb
+átlagos élettartam.}
+\label{fig:t2_exp}
+\end{minipage}
+\end{figure}
+
+\noindent\textbf{Értelmezés, alkalmazás} (V4/7, 12--13): \(\lambda\) az egységnyi idő alatti ,,meghibásodási ráta'',
+\(1/\lambda\) az átlagos élettartam / várakozási idő. Pl.\ ha a kiszolgálási idő \(\lambda=1/3\) paraméterű
+(percben), az átlagos kiszolgálás 3 perc, és \(\PP(X\ge5)=e^{-5/3}=0{,}189\). Az eloszlás
+\textbf{örökifjú} (nincs memóriája):
+\[
+\PP(X<x+y\mid X\ge y)=\frac{F(x+y)-F(y)}{1-F(y)}=\frac{e^{-\lambda y}(1-e^{-\lambda x})}{e^{-\lambda y}}=1-e^{-\lambda x}=\PP(X<x).
+\]
+
+\forras{V2/7--12, V2/28 (diszkrét várható érték, szórás, tulajdonságok), V3/21--24 (folytonos eset,
+momentumok), V4/7--13 (exponenciális eloszlás).}

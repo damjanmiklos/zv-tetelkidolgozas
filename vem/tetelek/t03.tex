@@ -1,0 +1,125 @@
+% =====================================================================
+%  3. TÉTEL – Teljes potenciális energia minimumelve, rugó példa
+% =====================================================================
+\clearpage
+\section{A teljes potenciális energia minimumelve}
+\label{sec:t3}
+\markboth{3.\ TPEME}{}
+
+\begin{tetelszoveg}
+\textbf{3.} Ismertesse a teljes potenciális energia minimumelvét és egy elemi rugó példáján mutassa be az alkalmazását!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció: a Lamé--Navier-egyenlet helyett \(\mx K\vc U=\vc F\); ehhez mechanikai elv kell: TPEME. (1 perc)
+  \item Az elv kimondása (kinematikailag lehetséges elmozdulásmezők, szemléltető ábra). (3 perc)
+  \item Teljes potenciális energia: \(\Pi=\Pi_b+\Pi_k=U-W\); funkcionál; \(\delta\Pi=0\), \(\delta^2\Pi\ge0\). (3 perc)
+  \item Közelítés véges számú paraméterrel: \(\vc u=a f_a+b f_b+\dots\Rightarrow \partial\Pi/\partial a=0,\dots\)
+        (algebrai egyenletrendszer). (3 perc)
+  \item Példa: lineáris rugó \(\Pi=\tfrac12ku^2-Fu\Rightarrow u=F/k\) (ábra); általánosítás: \(\Pi=\tfrac12\vc U\T\mx K\vc U-\vc U\T\vc F\Rightarrow\mx K\vc U=\vc F\). (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Az elv}
+% ---------------------------------------------------------------------
+Rugalmasságtani feladatoknál a cél a Lamé--Navier-egyenlet
+\((\lambda+\mu)\grad\divg\vc u+\mu\Delta\vc u+\vc b=\vc0\) helyett a \(\mx K\vc U=\vc F\) merevségi egyenlet
+felírása; az ehhez használt mechanikai elv a \textbf{teljes potenciális energia minimumelve} (TPEME, EA04/30):
+
+\begin{fontos}[TPEME]
+A geometriai peremfeltételeket (előírt elmozdulásmezőt) kielégítő, ún.\ \textbf{lehetséges (kinematikailag
+lehetséges) elmozdulásmezők} közül az egyetlen, amely kielégíti az egyensúlyi egyenleteket az, amely esetében a
+mechanikai rendszer \textbf{teljes potenciális energiájának minimuma} van:
+\[ \delta\Pi=0,\qquad \delta^2\Pi\ge 0 . \]
+\end{fontos}
+
+\begin{figure}[H]
+\centering
+\dia[0.6\textwidth]{img/ea04_tpeme.png}
+\caption{Szemléltetés: befogott konzol (\(u(0)=0\), \(u'(0)=0\)). Az \(u_1(x),u_2(x),u_3(x)\) mind kinematikailag
+lehetséges, de a teljes potenciális energia a valódi \(u_{\mathrm{mo}}(x)\) esetén minimális (EA04/31).}
+\label{fig:t3_tpeme}
+\end{figure}
+
+\paragraph{A teljes potenciális energia} (EA04/32--33): \(\Pi=\Pi_b+\Pi_k\), ahol
+\begin{itemize}[itemsep=1pt]
+  \item \(\Pi_b=U\) a \textbf{belső potenciális energia} = alakváltozási energia;
+  \item \(\Pi_k=-W\) a \textbf{külső erők potenciális energiája}: konzervatív rendszerekben a külső erők
+        potenciálos energiája a külső erő által végzett munkával csökken.
+\end{itemize}
+\[
+\Pi=U-W,\qquad \Pi=\Pi\bigl(\vc u(x,y,z)\bigr)=U\bigl(\vc u(x,y,z)\bigr)-W\bigl(\vc u(x,y,z)\bigr).
+\]
+\(\Pi\) egy skalár érték, ami az ismeretlen \(\vc u(x,y,z)\) elmozdulásmezőtől függ -- függvényekhez rendelt skalár,
+ún.\ \textbf{funkcionál} (a funkcionálokkal a funkcionálanalízis foglalkozik). \textbf{Cél}: megkeresni, milyen
+\(\vc u(x,y,z)\) esetén lesz \(\Pi\)-nek minimuma -- \emph{variációszámítási feladat}: a teljes potenciális energia
+első variációja legyen zérus (\(\delta\Pi=0\)), a második nemnegatív (\(\delta^2\Pi\ge0\)) (EA04/34).
+
+\paragraph{Egyszerűsítés -- véges számú ismeretlen} (EA04/35). A pontos \(\vc u(x,y,z)\) meghatározása
+variációszámítással bonyolult, ezért ismert függvények (\(f_a,f_b,f_c,\dots\)) és véges számú változó
+(\(a,b,c,\dots\)) alakjában keressük (közelítjük):
+\[
+\vc u(x,y,z)=a\,f_a(x,y,z)+b\,f_b(x,y,z)+c\,f_c(x,y,z)+\dots
+\]
+Ekkor \(\Pi=\Pi(a,b,c,\dots)\) közönséges többváltozós függvény, és a TPEME teljes deriválttal írható:
+\[
+\delta\Pi=0\ \to\ \mathrm d\Pi=\frac{\partial\Pi}{\partial a}\mathrm da+\frac{\partial\Pi}{\partial b}\mathrm db
++\frac{\partial\Pi}{\partial c}\mathrm dc+\dots=0
+\quad\Longrightarrow\quad
+\frac{\partial\Pi}{\partial a}=0,\ \ \frac{\partial\Pi}{\partial b}=0,\ \ \frac{\partial\Pi}{\partial c}=0,\dots
+\]
+(mivel \(\mathrm da,\mathrm db,\dots\) tetszőlegesek) -- ez \textbf{algebrai egyenletrendszer} az ismeretlen
+\((a,b,c,\dots)\)-re. A végeselem-módszerben ezek a változók a \textbf{csomóponti elmozdulások}, a függvények a
+formafüggvények.
+
+% ---------------------------------------------------------------------
+\subsection{Példa: lineáris rugó}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.55\textwidth}
+A befogott, \(F\) erővel húzott rúd egy \(k\) merevségű rugóval modellezhető (EA04/36). Az ismeretlen a rugó
+végének \(u\) elmozdulása (egyetlen ,,változó'', \(u\) konstans).
+\begin{itemize}[itemsep=1pt]
+  \item Alakváltozási energia: \(U=\frac12 k u^2\)
+  \item Külső erőrendszer munkája: \(W=F u\) (\(F\) állandó)
+  \item Teljes potenciális energia: \(\Pi=U-W=\tfrac12 k u^2-F u\)
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\textwidth}\centering
+\includegraphics[width=0.8\linewidth]{img/ea04_rugo.png}\\
+{\footnotesize Rúd és rugómodellje (EA04/37)}
+\end{minipage}
+
+\medskip
+\noindent\textbf{Minimumkeresés}: \(\delta\Pi=0\to\mathrm d\Pi=0\):
+\[
+\frac{\mathrm d\Pi}{\mathrm du}=k u-F=0\quad\Longrightarrow\quad \boxed{u=\frac{F}{k}}
+\]
+-- ez éppen a rugó (rúd) egyensúlyi egyenlete \(F=ku\) (rúdnál \(u=FL/(AE)\)).
+\(\frac{\mathrm d^2\Pi}{\mathrm du^2}=k>0\), tehát valóban \textbf{minimum}\sajatjel{}.
+
+\noindent\begin{minipage}[c]{0.5\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea04_rugo_e.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\small Az energiák az \(u\) elmozdulás függvényében (EA04/37): \(U(u)\) parabola, \(-W(u)\) egyenes, összegük
+\(\Pi(u)\) parabola, amelynek minimuma \(u=F/k\)-nál van:
+\(\Pi_{\min}=\frac12k\frac{F^2}{k^2}-F\frac Fk=-\frac{F^2}{2k}\)\sajatjel{}.
+Az egyensúlyi helyzetben tehát \(U=\frac12 W\): a külső erő munkájának fele tárolódik alakváltozási energiaként.\sajatjel{}
+\end{minipage}
+
+\paragraph{Általánosítás: a merevségi egyenlet TPEME-ből.} Több rugó/rúd esetén ugyanígy: pl.\ az 1.\ tétel kétrudas
+szerkezeténél (EA04/38--41) \(u_1=0\) mellett
+\(\Pi=\tfrac12k_1u_2^2+\tfrac12k_2(u_3-u_2)^2-Fu_3\), és
+\(\partial\Pi/\partial u_2=k_1u_2+k_2(u_2-u_3)=0\), \(\partial\Pi/\partial u_3=k_2(u_3-u_2)-F=0\), azaz
+\[
+\begin{bmatrix}k_1+k_2&-k_2\\-k_2&k_2\end{bmatrix}\begin{bmatrix}u_2\\u_3\end{bmatrix}=\begin{bmatrix}0\\F\end{bmatrix}
+\quad(\tilde{\mx K}\tilde{\vc U}=\tilde{\vc F}),
+\]
+ugyanaz, mint a mátrixos merevségi módszerrel (\(\Pi\) egy paraboloid, minimuma \(u_2=0{,}5\) mm, \(u_3=2\) mm).
+Általánosan (EA05/19): \(\Pi=\tfrac12\vc U\T\mx K\vc U-\vc U\T\vc F\), és
+\(\mathrm d\Pi=\frac{\partial\Pi}{\partial\vc U}\mathrm d\vc U=0\to\frac{\partial\Pi}{\partial\vc U}=\vc 0\to
+\boxed{\mx K\vc U=\vc F}\).
+
+\forras{EA04/30--41 (TPEME, 1.\ és 2.\ példa), EA05/5, 19.}

@@ -1,0 +1,194 @@
+% =====================================================================
+%  7. TÉTEL – Bináris szenzorok, közelítéskapcsolók, időzítők és számlálók
+% =====================================================================
+\clearpage
+\section{Bináris szenzorok, közelítéskapcsolók, időzítők és számlálók}
+\label{sec:t7}
+\markboth{7.\ Szenzorok, időzítők, számlálók}{}
+
+\begin{tetelszoveg}
+\textbf{7.} Bináris szenzorok csoportosítása. Közelítéskapcsolók főbb típusai, jellemzőik. Időzítők és
+számlálók típusai viselkedése az automatizálás területén.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Szenzor, szenzorelem; analóg vs bináris szenzor; a bináris szenzorok csoportosítása (érzékelés, jelzés
+        módja, kimeneti logika: PNP/NPN). (3 perc)
+  \item Közelítéskapcsolók: mechanikus, mágneses (reed, magneto-induktív), induktív, kapacitív, optikai
+        (3 fajta), ultrahangos, pneumatikus -- elv, mit érzékel, beépítés, előny/hátrány. (6 perc)
+  \item Időzítők: TON, TOF, TP idődiagrammal; pneumatikus időzítő. (3 perc)
+  \item Számlálók: CTU, CTD, CTUD; jelvesztés, felejtő/nem felejtő; CTU idődiagram. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Szenzorok, a bináris szenzorok csoportosítása}
+% ---------------------------------------------------------------------
+\textbf{Szenzor}: olyan eszköz, amely egy fizikai mennyiséget (hőmérséklet, távolság, nyomás\dots) a
+vezérlés- és szabályozástechnikában felhasználható (pneumatikus, elektromos) \textbf{jellé alakít}. A
+\textbf{szenzorelem} (átalakító) ennek az az elemi része, amely ténylegesen érzékel; önmagában nem használható,
+jelátalakítással, erősítéssel, csatlakozókkal, házzal kell kiegészíteni (dia 68). Csoportosítható a
+mérendő mennyiség szerint (hossz/elmozdulás, sebesség, erő/nyomás, hőmérséklet, fény, hang, áramlás,
+sugárzás -- dia 69), és a \textbf{kimenő jel típusa} szerint:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Analóg szenzor} (távadó): a mért értékkel arányos villamos jel; szokásos tartományok
+        0--10\,V, 1--5\,V, \(\pm\)5\,V, 0--20\,mA, \textbf{4--20\,mA}, \(\pm\)10\,mA (dia 70).
+  \item \textbf{Bináris (logikai, kétállapotú) szenzor}: a jellemző \emph{meglétekor}, ill.\ egy
+        (beállítható) \emph{határérték túllépésekor} jelet ad. Tipikusan: nyomógomb, nyomáskapcsoló,
+        szintjelző, túlmelegedés-védő kapcsoló, helyzetérzékelő, közelítéskapcsoló (dia 72).
+\end{itemize}
+
+\begin{fontos}[Bináris szenzorok csoportosítása (dia 71)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Érzékelés módja}: \emph{érintéses} elvű (pl.\ végálláskapcsoló) -- \emph{érintés nélküli}
+        (pl.\ optikai, induktív szenzor).
+  \item \textbf{Jelzés módja}: \emph{érintkezős} (bontó, záró vagy váltó érintkező) -- \emph{érintkező
+        nélküli} (elektronikus, tranzisztoros kimenet).
+  \item \textbf{Kimeneti jel / logika}: \textbf{PNP} -- az igaz jel \textbf{+24\,V}-ot kapcsol a kimenetre;
+        \textbf{NPN} -- az igaz jel \textbf{0\,V}-ot kapcsol.
+\end{itemize}
+\end{fontos}
+\begin{sajat}
+A dia a PNP-t ,,NO'', az NPN-t ,,NC'' jelöléssel párosítja; valójában a PNP/NPN a kimenet
+\emph{polaritása} (forrásoló / nyelő kimenet), a záró (NO) / bontó (NC) működés ettől független -- mindkét
+típus kapható mindkét változatban. Európában a PNP, záró kimenet a szokásos. Bekötés háromvezetékes:
+BN (barna) +24\,V, BU (kék) 0\,V, BK (fekete) kimenet (dia 80, 106; a jelkép négyzetében a rombusz jelzi az érintés nélküli szenzort).
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Közelítéskapcsolók főbb típusai, jellemzőik}
+% ---------------------------------------------------------------------
+Típusok (dia 73): mechanikus helyzetkapcsoló, mágneses elvű helyzetkapcsoló, induktív, kapacitív, optikai,
+ultrahangos és pneumatikus közelítéskapcsoló.
+
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Mechanikus helyzetkapcsoló (végálláskapcsoló, mikrokapcsoló)} (dia 74--77): külső erő
+        működteti mechanikus szerkezeten át; viszonylag \emph{nagy feszültség és áram} kapcsolására alkalmas;
+        nemesfém érintkezők (Au--Ni, Ag--CdO, Ag--Pd, Ag--Ni). Induktív terhelés kikapcsolásakor
+        feszültségcsúcs \(\to\) védőkapcsolás (R--C tag, dióda). Hátrány: kopás, prellezés\sajatjel{}.
+  \item \textbf{Reed-relé} (dia 79--80): ferromágneses (Fe--Ni, aranyozott) érintkezőnyelvek \textbf{védőgázzal}
+        (97\,\% N\(_2\), 3\,\% H\(_2\)) töltött üvegcsőben (szennyeződés, nedvesség, korrózió ellen); mágnes
+        hatására zár. Tipikus helye a \textbf{pneumatikus henger} palástja: a dugattyúba épített mágnes
+        működteti (henger végállás-érzékelés). Gyakran LED-del. Közelében ne legyen zavaró mágneses tér,
+        két henger között kb.\ 60\,mm távolság.
+  \item \textbf{Mágneses (magneto-induktív) közelítéskapcsoló} (dia 81): LC-oszcillátor, a közelített mágnes
+        telíti a tekercs vasmagját, ez megváltoztatja az oszcillátoráramot; elektronikus, \emph{nincs mozgó
+        érintkező}. Csak mágnesre reagál, fémre nem.
+  \item \textbf{Induktív} (dia 84--87): oszcillátor + tekercs \textbf{nagyfrekvenciás (100--1000 kHz)}
+        váltakozó mágneses teret hoz létre az aktív felület előtt; a térbe kerülő \textbf{fém} tárgyban
+        indukált \textbf{örvényáramok} energiát vonnak el (csillapítják az oszcillátort); ezt a
+        \emph{demodulátor -- trigger -- kimeneti erősítő} lánc értékeli ki. \textbf{Csak fémet érzékel.}
+        Beépítés: \emph{szintbe építhető} (árnyékolt, az erővonalak oldalt nem lépnek ki, fémbe
+        süllyeszthető) ill.\ \emph{szintbe nem építhető} (fémbe nem süllyeszthető, körülötte szabad zóna
+        kell -- cserénél fontos!).
+  \item \textbf{Kapacitív} (dia 89--91): aktív eleme egy (tárcsa + kehely elektródájú) kondenzátor egy RC
+        oszcillátorban; \textbf{fém és szigetelő anyag} is megváltoztatja a kapacitást. A kapcsolási
+        távolságot a tárgy helyzete, mérete és \emph{dielektromos állandója} befolyásolja (legnagyobb víznél,
+        földelt fémnél); érzékenység potenciométerrel állítható. Szintbe építhető kivitel max.\ 4\,mm nem fém
+        falon át is érzékel (\emph{folyadékszint} műanyag tartályban); a nem szintbe építhető
+        granulátumhoz, ömlesztett anyaghoz. Érzékeny szennyeződésre, vízre, párára, olajra, porra.
+  \item \textbf{Optikai} (dia 93--101): fényforrás vörös (látható, könnyű beállítás) / infravörös (nagyobb
+        távolság) LED vagy lézer, vevő fotodióda/-tranzisztor; a fényt \textbf{modulálják} a környezeti
+        fény zavarása ellen. Három fajta (\ref{fig:t7_szenz}c ábra):
+        \emph{egyutas fénysorompó} -- adó és vevő külön házban, a tárgy megszakítja a sugarat; nagy távolság,
+        kis tárgy, pontos pozíció, felülettől független, de átlátszó tárgyat nem lát és két eszköz kell;
+        \emph{reflexiós (tükörreflexiós)} -- adó-vevő egy tokban, a sugár tükörről verődik vissza; biztos,
+        egyszerű beállítás, de tükör kell (tisztán tartani);
+        \emph{tárgyreflexiós} (,,optikai közelítéskapcsoló'') -- a fény magáról a tárgyról verődik vissza;
+        nem kell tükör, szemből érkező tárgyra is jó, de fényelnyelő tárgyat nem érzékel. Optikai kábellel
+        nehezen hozzáférhető helyre, kis tárgyakhoz is.
+  \item \textbf{Ultrahangos} (dia 102): rövid hangimpulzus-csomagokat bocsát ki, a tárgyról visszaverődő
+        visszhangot érzékeli; anyagtól, alaktól, \textbf{színtől független} (szilárd, szemcsés, por,
+        folyadék), poros, füstös, párás levegőben is működik; a hangelnyelő anyagok (szivacs, szövet,
+        kőgyapot) gondot okoznak.
+  \item \textbf{Pneumatikus} (dia 103): pl.\ villás légsorompó (0,1--8 bar), a beérkező tárgy megszakítja a
+        légsugarat, így a 2-es csatlakozón megszűnik a jel. Ide tartozik a \textbf{nyomáskapcsoló} is
+        (dia 104--105: nyomás-, vákuum- és differenciál-nyomáskapcsoló).
+\end{itemize}
+
+\begin{figure}[!htb]
+\centering
+\begin{minipage}[c]{0.44\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d085_ind.png}\\[-1mm]
+{\footnotesize (a) induktív szenzor jelképe és tere}\\[2mm]
+\includegraphics[width=0.75\linewidth]{img/d084_blokk.png}\\[-1mm]
+{\footnotesize (b) 1 oszcillátor, 2 demodulátor, 3 trigger, 4 erősítő}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d094_opt.png}\\[-1mm]
+{\footnotesize (c) egyutas, tükörreflexiós és tárgyreflexiós fénykapu (A adó, V vevő)}
+\end{minipage}
+\caption{Induktív közelítéskapcsoló (dia 84--85) és az optikai közelítéskapcsolók fajtái (dia 94).}
+\label{fig:t7_szenz}
+\end{figure}
+
+\begin{sajat}
+\small
+\begin{tabularx}{\linewidth}{@{}llX@{}}
+\toprule
+\textbf{Típus} & \textbf{Mit érzékel} & \textbf{Tipikus kapcsolási távolság}\\ \midrule
+reed / magneto-induktív & mágnest & henger palástján, néhány mm\\
+induktív & csak fémet & \(\approx\)1--40 mm (az acélra adott \(S_n\); más fémnél kisebb)\\
+kapacitív & bármilyen anyagot & \(\approx\)1--30 mm (állítható)\\
+optikai & fényt megszakító / visszaverő tárgyat & cm-től (tárgyreflexiós) több m-ig (egyutas)\\
+ultrahangos & hangot visszaverő tárgyat & cm-től néhány m-ig\\ \bottomrule
+\end{tabularx}
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Időzítők}
+% ---------------------------------------------------------------------
+A vezérlések belső funkcionális egységei (dia 61): \textbf{tároló} (F, flag: 1 bit vagy bájt/szó,
+gyakorlatilag korlátlan számú, felejtő vagy nem felejtő), \textbf{időzítő} (T, timer: a beállított idő
+leteltével jelet ad; lépésköz; többféle működés) és \textbf{számláló} (C, counter).
+Jelölések: IN -- bemenet, Q -- kimenet, PT -- beállított idő, ET -- eltelt idő.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{TON -- késleltetett meghúzású} (bekapcsolás-késleltetés): Q csak akkor lesz 1, ha IN
+        \emph{megszakítás nélkül} PT ideig 1; IN lefutásakor Q azonnal 0. A PT-nél rövidebb bemenő impulzust
+        elnyeli (ET nullázódik) -- pl.\ prellezés, zavarjelek szűrése.
+  \item \textbf{TOF -- késleltetett elengedésű} (kikapcsolás-késleltetés): IN felfutásakor Q azonnal 1, IN
+        lefutása után még PT ideig 1 marad (pl.\ ventilátor utánfutása). Ha közben IN újra 1, az idő újraindul.
+  \item \textbf{TP -- impulzusképző}: IN felfutására Q pontosan PT hosszú impulzust ad, függetlenül IN
+        hosszától; az impulzus alatt érkező újabb felfutás nem hat. Rövid bemenő jelek kezelésére, pontos
+        impulzushossz előállítására.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.32\textwidth}\centering\includegraphics[width=\linewidth]{img/d062_ton.png}
+\caption{TON}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}\centering\includegraphics[width=\linewidth]{img/d063_tof.png}
+\caption{TOF}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}\centering\includegraphics[width=\linewidth]{img/d064_tp.png}
+\caption{TP}\end{subfigure}
+\caption{Az IEC időzítők idődiagramjai (dia 62--64): bemenet (IN), kimenet (Q), eltelt idő (ET).}
+\label{fig:t7_timer}
+\end{figure}
+\textbf{Pneumatikus időzítő} (dia 65): \emph{fojtó-visszacsapó szelep + légtartály + pneumatikus
+vezérlésű 3/2 szelep}. A tartály a fojtáson át lassan töltődik; amikor nyomása eléri a szelep átváltási
+nyomását, a szelep átvált. A késleltetés a fojtással állítható; visszafelé a visszacsapón gyorsan ürül.
+Alaphelyzetben zárt szeleppel késleltetett bekapcsolás, nyitottal késleltetett kikapcsolás valósul
+meg.\sajatjel{} A labor 1/e feladatában a pozitív véghelyzetben várakozó henger ilyen, alaphelyzetben zárt
+időzítővel tér vissza.
+
+% ---------------------------------------------------------------------
+\subsection{Számlálók}
+% ---------------------------------------------------------------------
+A beérkező impulzusokat számolja, és az előre beállított érték elérésekor jelet ad (dia 66):
+\textbf{CTU} -- felfelé, \textbf{CTD} -- lefelé, \textbf{CTUD} -- fel- és lefelé számláló. Gondot okozhat a
+\textbf{jelvesztés} (tápfeszültség-kimaradás, túlszámlálás), ezért vannak \textbf{felejtő} és \textbf{nem
+felejtő} (remanens) számlálók: utóbbi tápkimaradás után is megőrzi az értékét.
+\begin{sajat}
+IEC 61131-3 szerint: \textbf{CTU} -- a CU bemenet minden \emph{felfutó élére} CV := CV+1, \(Q=1\), ha
+\(CV\ge PV\); R (reset) nullázza. \textbf{CTD} -- CD felfutó élére CV := CV\(-\)1, \(Q=1\), ha \(CV\le 0\);
+LD (load) betölti PV-t. \textbf{CTUD} -- mindkét bemenet, QU és QD kimenet. Az élérzékelés miatt egy
+tartósan 1 bemenet csak egyszer számít; a bemenő impulzus nem lehet rövidebb a scan-ciklusnál
+(\ref{sec:t8}.\ tétel), különben elveszhet -- gyors jelekhez hardveres (nagysebességű) számláló kell.
+\begin{center}
+\input{figs/t7_ctu.tex}
+\end{center}
+\end{sajat}
+
+\forras{dia 61--66 (tároló, TON, TOF, TP, pneumatikus időzítő, számlálók), 68--106 (szenzorok,
+közelítéskapcsolók); saját labor jegyzőkönyv 1/e.}

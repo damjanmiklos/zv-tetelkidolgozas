@@ -1,0 +1,171 @@
+% =====================================================================
+%  9. TÉTEL – PLC funkcionális egységei, program-hierarchia, programnyelvek
+% =====================================================================
+\clearpage
+\section{A PLC funkcionális egységei, program-hierarchia, programnyelvek}
+\label{sec:t9}
+\markboth{9.\ PLC felépítés, nyelvek}{}
+
+\begin{tetelszoveg}
+\textbf{9.} PLC-k funkcionális egységei. PLC program-hierarchia, felhasználói programnyelvek típusai.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item A PLC mint ,,programozható sorkapocsléc''; PLC vs PC. (2 perc)
+  \item Funkcionális egységek: CPU, program- és adatmemória, be-/kimeneti egységek (digitális, analóg, HSC,
+        impulzuskimenet), kommunikáció, programozó egység, tápegység; galvanikus leválasztás; belső egységek
+        (F, T, C). (5 perc)
+  \item Program-hierarchia: PLC gyártó -- célgépgyártó -- üzemeltető -- kezelő; alapszoftver vs felhasználói
+        program; programszervezés. (4 perc)
+  \item IEC 61131-3 nyelvek: IL, ST (szöveges), LD, FBD (grafikus), SFC -- jellemzők, ugyanaz a feladat
+        mindegyikben. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A PLC és funkcionális egységei}
+% ---------------------------------------------------------------------
+A PLC (\emph{Programmable Logic Controller}) a vezérlési rendszerben a szenzorok (input) és aktuátorok
+(output) közötti vezérlő egység; egy lehetséges értelmezése: \textbf{intelligens (programozható)
+sorkapocsléc} (dia 118--119). A PC-től eltérően (dia 120): nincs mozgó alkatrésze (merevlemez, ventilátor);
+24 V DC-ről működik; kisebb a számítási teljesítménye (\(\sim\)100 MHz); \textbf{sok digitális és analóg
+I/O} csatornája van, ezek \textbf{galvanikusan leválasztottak}; nincsenek hagyományos perifériái;
+nagy megbízhatóságú elemekből épül; saját, a felhasználó által hozzá nem férhető operációs rendszere van.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.5\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d124_plc.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\begin{fontos}[Funkcionális egységek (dia 121)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item központi logikai feldolgozó egység (\textbf{CPU}, LU)
+  \item \textbf{programmemória} (ROM, EPROM, EEPROM)
+  \item \textbf{adatmemória} (RAM)
+  \item \textbf{bemeneti egységek} (logikai, analóg)
+  \item \textbf{kimeneti egységek} (logikai, analóg)
+  \item \textbf{kommunikációs egységek} (COM, TCP/IP, terepi buszok)
+  \item \textbf{programozó egység}
+  \item \textbf{tápegység}
+\end{itemize}
+\end{fontos}
+\end{minipage}
+\caption{Mikroprocesszor alapú PLC általános sémája (dia 124): a CPU, a rendszer-ROM, a felhasználói RAM és
+a be-/kimeneti eszközök közös \emph{cím-, adat- és vezérlősínen} kommunikálnak; a kimeneti kártyán
+latch -- meghajtó fokozat -- relék, a bemeneti kártyán optocsatoló -- szűrő -- puffer; bővítőegységek,
+programozó panel.}
+\label{fig:t9_plc}
+\end{figure}
+
+A funkcionális egységek által ellátott \textbf{funkciók} (dia 122): jel-/adatfeldolgozás; technológiai
+interfész az érzékelőkhöz és beavatkozókhoz; kommunikáció (PLC--PLC, PLC--PC, hálózat); ember--gép kapcsolat;
+programozás, tesztelés, beállítás, karbantartás; dokumentálás; tápellátás.
+
+\textbf{Be- és kimeneti egységek} (dia 125--132):
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Logikai bemenet (I)}: kétállapotú érzékelők jeleinek fogadása (\ref{sec:t7}.\ tétel); fontos a
+        \emph{jelhossz} (\ref{sec:t8}.\ tétel); a csatornák sorkapocsra kivezetve, számuk költségtényező.
+        A bemeneti fokozat \textbf{optocsatolóval} galvanikusan leválaszt, és RC-taggal késleltet
+        (szűr, \(T\approx5\) ms) -- \ref{fig:t9_pnp}.\ ábra.
+  \item \textbf{Logikai kimenet (O)}: mágneskapcsolók, szelepek, motorok működtetése; \emph{relés}
+        (AC/DC, nagyobb áram, de lassú, kopik) vagy \emph{félvezetős/tranzisztoros} (gyors, nagy kapcsolási
+        frekvencia).
+  \item \textbf{Galvanikus leválasztás} oka: különböző feszültségek keveredésének megakadályozása,
+        zavarvédelem, érintésvédelem (dia 127).
+  \item \textbf{Gyorsszámláló bemenet (HSC)}: inkrementális jeladó közvetlen feldolgozása;
+        \textbf{impulzuskimenet}: frekvenciabemenetű eszközök (léptetőmotor) vezérlése (tranzisztoros).
+  \item \textbf{Analóg modulok}: 2--8 csatorna; 0--10 V, 1--5 V, 4--20 mA; felbontás pl.\ 12 bit = 1/4096;
+        pontosság a végérték 0,5--1\,\%-a; bemeneti impedancia feszültségnél \(\sim\)1 M\(\Omega\), áramnál
+        \(\sim\)200 \(\Omega\); optikai leválasztás.
+  \item \textbf{Belső (logikai) egységek} (dia 61): tárolók (F, flag), időzítők (T), számlálók (C) --
+        \ref{sec:t7}.\ tétel.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{img/d130_pnp.png}
+\caption{PNP kimenetű induktív közelítéskapcsoló bekötése a PLC diszkrét bemeneti fokozatára (dia 130):
+a technológiai oldal (24 V) és a rendszeroldal (+5 V) között \textbf{optocsatoló} teremt galvanikus
+leválasztást, utána RC-szűrő és Schmitt-trigger.}
+\label{fig:t9_pnp}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{PLC program-hierarchia}
+% ---------------------------------------------------------------------
+\begin{fontos}[Hierarchia -- ki melyik programszinthez fér hozzá (dia 134)]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{PLC gyártó} -- a PLC \emph{alapszoftvere} (operációs rendszere).
+  \item \textbf{Célgép gyártó} -- a \emph{felhasználói program}; az operációs rendszerhez nem fér hozzá.
+  \item \textbf{Célgép üzemeltető (karbantartó)} -- bizonyos teszt- és beállítási funkciók; a felhasználói
+        programhoz és az operációs rendszerhez nem fér hozzá.
+  \item \textbf{Gépkezelő (operátor)} -- kezelőgombokat nyom, technológiai paramétereket állít; programokhoz
+        nem fér hozzá.
+\end{enumerate}
+\end{fontos}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Alapszoftver} (dia 135): gyártónként/típusonként egyedi; bekapcsoláskor betöltődik és állandóan
+        fut; kezeli a perifériákat és az erőforrásokat; \emph{értelmezi és végrehajtja a felhasználói
+        programot} (SCAN-ciklus, \ref{sec:t8}.\ tétel); státuszszót generál (hibakeresés, beüzemelés);
+        önteszt; kommunikáció; ember--gép kapcsolat.
+  \item \textbf{Felhasználói program} (dia 136): célgépenként különböző, vezérléstechnikai nyelven íródik;
+        a technológia szerint működteti a rendszert, a kezelő indíthatja/leállíthatja, üzemállapotot jelez,
+        lépésüzemmódban tesztelhető, üzemzavarnál jelez (\textbf{watchdog}).
+  \item \textbf{Programszervezés} (dia 137--138): \emph{párhuzamos} -- minden feltétel egyszerre
+        feldolgozva, elsősorban kombinációs hálózatokra, független eseményekre; \emph{sorrendi
+        (szekvenciális)} -- a lépések feltételrendszerei egymás után, technológiai folyamatokra
+        (\ref{sec:t5}.\ tétel).
+\end{itemize}
+\begin{sajat}
+Az IEC 61131-3 a felhasználói programon belül is hierarchiát ír elő: \textbf{konfiguráció \(\to\)
+erőforrás (CPU) \(\to\) taszk} (ciklikus, időzített vagy eseményvezérelt indítás) \(\to\) programszervezési
+egységek (POU): \textbf{program} (PRG) \(\to\) \textbf{funkcióblokk} (FB, saját memóriával, pl.\ TON, CTU) \(\to\)
+\textbf{függvény} (FC, memória nélkül, pl.\ ADD). A Siemens-PLC-k ennek megfelelően OB (szervezőblokk) --
+FB -- FC -- DB (adatblokk) szerkezetűek.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Felhasználói programnyelvek (IEC 61131-3)}
+% ---------------------------------------------------------------------
+Régen ahány gyártó, annyi nyelv volt. Az \textbf{IEC 61131-3} szabvány nem új nyelv, hanem a meglévők
+közös elemeiből rendszerezett egységes nyelvcsalád; a legtöbb gyártó a saját nyelve mellett a CodeSys-t
+is lehetővé teszi (dia 148--149).
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\multicolumn{2}{@{}l}{\textit{Szöveges nyelvek}}\\
+IL -- utasításlista & gépközeli, akkumulátorra épülő, assembly-szerű; a német AWL-en (Anweisungsliste)
+alapul; soronként egy parancs (dia 150).\\
+ST -- strukturált szöveg & magas szintű, blokkszervezésű (Pascal-szerű); összetett utasítások, ciklus
+(REPEAT--UNTIL, WHILE--DO), feltétel (IF--THEN--ELSE, CASE), függvények (SQRT, SIN); programozói
+háttérrel rendelkezők kedvelik (dia 151).\\ \midrule
+\multicolumn{2}{@{}l}{\textit{Grafikus nyelvek}}\\
+LD -- létradiagram & észak-amerikai stílus (USA-ban szabványos); villamos rajzjelek, szabványos
+reléérintkező- és tekercs-szimbólumok; a relés vezérlésekhez szokott tervezők kedvelik (dia 152).\\
+FBD -- funkcióblokk-diagram & Európában elterjedt; a programelemek blokkként, a logikai áramköri rajzokhoz
+hasonlóan köthetők össze; adat- és információáramlást tartalmazó feladatokhoz (dia 153).\\ \midrule
+SFC -- sorrendi folyamatábra & lefutó nyelv (\textbf{léptetőlánc}): a feladat sorosan és párhuzamosan
+végrehajtandó \emph{lépések} és köztük \emph{átmenetfeltételek} sorozata; szemléletesen mutatja, mikor,
+milyen feltétel mellett milyen beavatkozás engedélyezett -- ez az állapotgép (\ref{sec:t5}.\ tétel, dia 154).\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\input{figs/t9_nyelvek.tex}
+\caption{Ugyanaz a feladat, \(C=A\cdot\nem{B}\), az egyes nyelveken (dia 150--153 példái), illetve az SFC
+lépés--átmenet szerkezete (dia 154).}
+\label{fig:t9_nyelv}
+\end{figure}
+\begin{sajat}
+Az IEC 61131-3 2013-as (3.) kiadása az IL-t \emph{elavultnak} minősítette; a gyakorlatban ma az LD, az FBD
+és az ST (összetett számításokhoz), valamint lefutó vezérlésekhez az SFC a jellemző.
+\end{sajat}
+
+\forras{dia 61 (belső egységek), 117--132 (PLC felépítése, funkciói, I/O egységek), 133--138 (programok,
+hierarchia, programszervezés), 147--154 (IEC 61131-3 nyelvek).}

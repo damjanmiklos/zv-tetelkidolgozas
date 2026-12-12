@@ -1,0 +1,175 @@
+% =====================================================================
+%  6. TÉTEL – Bizonytalan tudás, Bayes-hálók
+% =====================================================================
+\clearpage
+\section{Következtetés bizonytalan ismeretekkel, Bayes-hálók}
+\label{sec:t6}
+\markboth{6.\ Bizonytalan tudás, Bayes-hálók}{}
+
+\begin{tetelszoveg}
+\textbf{6.} Mutassa be a bizonytalan ismeretekkel való következtetés lényegét és módszereit! Ismertesse a
+Bayes hálók működését!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Miért kell bizonytalan tudás (környezet, lustaság, elméleti/gyakorlati tudatlanság); döntéselmélet =
+        valószínűség + hasznosság, maximális várható haszon. (2 perc)
+  \item Valószínűségi alapok: valószínűségi változó, Kolmogorov-axiómák, a priori és feltételes valószínűség,
+        szorzatszabály; $P(a|b)\neq P(b\Rightarrow a)$. (3 perc)
+  \item Teljes együttes eloszlás és következtetés belőle (fogfájás-példa); a méret problémája. (2 perc)
+  \item Bayes-tétel, levezetés, diagnosztikai használat (agyhártyagyulladás). (2 perc)
+  \item Függetlenség, feltételes függetlenség; a Bayes-háló felépítése, működése, riasztó-példa; tulajdonságok
+        (méret, sorrend), alkalmazások. (6 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A bizonytalan tudás kezelésének lényege}
+% ---------------------------------------------------------------------
+A valós problémákban a környezet gyakran \textbf{részlegesen megfigyelhető}, \textbf{nem determinisztikus} és
+\textbf{ellentmondásos} (vö.\ \ref{sec:t1}.\ tétel). A bizonytalanság további forrásai (E8/54):
+\begin{itemize}[nosep]
+  \item \textbf{,,lustaság''}: túl sok munka lenne felsorolni egy kivétel nélküli szabály összes előzményét és
+        következményét (vagy túl nehéz lenne használni);
+  \item \textbf{elméleti tudatlanság}: a tudománynak nincs mindent leíró elmélete a területről;
+  \item \textbf{gyakorlati tudatlanság}: a szabályok ismeretében is bizonytalanok lehetünk egy konkrét esetben.
+\end{itemize}
+\begin{fontos}[Racionális döntés bizonytalan környezetben (E8/55)]
+A helyes cselekvés a célok viszonylagos \emph{hasznosságától} és megvalósulásuk \emph{valószínűségétől} függ:
+\[ \text{döntéselmélet} = \text{valószínűségelmélet} + \text{hasznosságelmélet}. \]
+\textbf{Maximális várható haszon} (MEU) elve: az ágens akkor és csak akkor racionális, ha azt a cselekvést választja,
+amely az összes lehetséges kimenetelre átlagolva a legnagyobb várható hasznot hozza. A bizonytalan tudás leírásának
+formális nyelve a \textbf{valószínűségelmélet}.
+\end{fontos}
+
+\textbf{Módszerek} (az előadás szerint): valószínűségi változók és a teljes együttes eloszlás, a \textbf{Bayes-tétel}
+(diagnosztikai következtetés), a függetlenség kihasználásával tömör \textbf{Bayes-hálók}.
+\begin{sajat}[egyéb módszerek, röviden]
+\small A logikai/szabályalapú világban a bizonytalanságot régebben \emph{bizonyossági tényezőkkel} (MYCIN, certainty
+factor), \emph{nem monoton / default} következtetéssel (\ref{sec:t5}.\ tétel, öröklődési konfliktus), a szavak
+pontatlanságát \emph{fuzzy logikával} (\ref{sec:t3}.\ tétel, logikák típusai), az időbeli folyamatokat \emph{rejtett
+Markov-modellekkel} / Kálmán-szűrővel kezelték. Ma a valószínűségi (bayesi) megközelítés a meghatározó.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Valószínűségi alapfogalmak}
+% ---------------------------------------------------------------------
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Valószínűségi változó} (E8/56): egy bizonytalan jelenség kimeneteleit számmal reprezentálja; lehet
+        \emph{logikai} (igaz/hamis), \emph{diszkrét} (egymást kizáró és együtt teljes értékek, pl.\
+        csapadék $\in\{$nincs, eső, hó$\}$ 0,70 / 0,25 / 0,05 valószínűséggel) vagy \emph{folytonos}.
+  \item \textbf{Kolmogorov-axiómák} (E8/57): (1) $0\le P(A)\le1$; (2) $P(\text{igaz})=1$, $P(\text{hamis})=0$;
+        (3) diszjunkt események uniójának valószínűsége az összegük. Következmények (E8/58--59):
+        $P(\neg A)=1-P(A)$; $P(A\vee B)=P(A)+P(B)-P(A\wedge B)$.
+  \item \textbf{A priori} (feltétel nélküli) valószínűség $P(a)$: meggyőződési mérték bármely más információ hiányában;
+        \textbf{feltételes} (a posteriori) valószínűség $P(a|b)$: $a$ valószínűsége, ha $b$ igaz és csak $b$-t tudjuk
+        (E8/60):
+        \[ P(a|b)=\frac{P(a\wedge b)}{P(b)}\quad(P(b)>0),\qquad\text{szorzatszabály: } P(a\wedge b)=P(a|b)\,P(b)=P(b|a)\,P(a). \]
+  \item \textbf{Vigyázat}: $P(a|b)\ne P(b\Rightarrow a)$ (E8/61). Ha az állatok 30\,\%-a madár és a madarak 90\,\%-a
+        repül: $P(\textit{repül}|\textit{madár})=0{,}9$, de $P(\textit{madár}\Rightarrow\textit{repül})=
+        0{,}7+0{,}3\cdot0{,}9=0{,}97$ (vagy nem madár, vagy repül).
+\end{itemize}
+
+\paragraph{Teljes együttes valószínűségi eloszlás} (E8/62--68): a változók összes értékkombinációjának valószínűsége;
+belőle \emph{bármely} valószínűségi kérdés megválaszolható ($n$ változónál $n$ dimenziós táblázat).
+\begin{center}
+\small
+\begin{tabular}{@{}l|cc@{}}
+ & \textit{fogfájás} & $\neg$\textit{fogfájás}\\\hline
+\textit{lyuk} & 0,04 & 0,06\\
+$\neg$\textit{lyuk} & 0,01 & 0,89
+\end{tabular}
+\qquad
+\begin{minipage}{0.55\textwidth}\small
+$P(\mathit{lyuk})=0{,}04+0{,}06=0{,}1$ (sorösszeg, marginalizálás);\\
+$P(\mathit{lyuk}\vee\textit{fogfájás})=0{,}04+0{,}06+0{,}01=0{,}11$;\\
+$P(\mathit{lyuk}|\textit{fogfájás})=\dfrac{0{,}04}{0{,}04+0{,}01}=0{,}8$.
+\end{minipage}
+\end{center}
+Feltöltése statisztikai adatokból (Big Data) vagy szakértői szubjektív valószínűségekből történhet. \textbf{Probléma}:
+óriási méret ($2^n$), közvetlenül szinte használhatatlan. \textbf{Kiút}: nem függ össze minden esemény $\to$ a
+\emph{függetlenség} kihasználásával tömörebb reprezentáció.
+
+% ---------------------------------------------------------------------
+\subsection{A Bayes-tétel}
+% ---------------------------------------------------------------------
+\begin{fontos}[Bayes-tétel (E8/69--71)]
+\[ P(H|E)=\frac{P(E|H)\,P(H)}{P(E)}\qquad H:\ \text{hipotézis},\quad E:\ \text{tényállás (evidencia)} \]
+\emph{Levezetés}: a szorzatszabály és a konjunkció kommutativitása miatt $P(H|E)P(E)=P(H\wedge E)=P(E|H)P(H)$, majd
+osztás $P(E)$-vel. \emph{Jelentősége}: a gyakorlatban a jobb oldal három tagjára gyakran van jó becslés, és a
+\textbf{kauzális} (ok $\to$ okozat) ismeret \textbf{fordított, diagnosztikai} irányban használható.
+\end{fontos}
+\textbf{Példa} (E8/72--73): az agyhártyagyulladás ($A$) az esetek 50\,\%-ában merev nyakkal ($M$) jár, gyakorisága
+$1/50\,000$, és minden 20.\ beteg panaszkodik merev nyakra:
+\(P(A|M)=\frac{0{,}5\cdot 1/50\,000}{1/20}=\frac{1}{5000}=0{,}0002\). (A dia 0,002-t ír, de $1/5000=0{,}0002$.)
+Kicsi, mert a merev nyak gyakori panasz. Járvány idején $P(A)$ megugrik -- a kauzális $P(M|A)$ viszont stabil marad,
+és a Bayes-tétellel az új ismeretek szerint frissíthető a diagnózis (\textbf{modellalapú diagnosztika}).
+
+% ---------------------------------------------------------------------
+\subsection{Függetlenség és Bayes-hálók}
+% ---------------------------------------------------------------------
+\textbf{Függetlenség} (E8/75): $a$ és $b$ független, ha $P(a|b)=P(a)$. \textbf{Feltételes függetlenség}: két változó
+($X$, $Y$) függőnek tűnik, de valójában egy harmadiktól ($Z$) függenek; $X$ és $Y$ feltételesen független $Z$
+mellett, ha $Z$ ismeretében egyik sem ad további információt a másikról. A függetlenség ritkán ismert előre, de ez teszi
+lehetővé a probléma felbontását.
+
+\begin{fontos}[A Bayes-háló (E8/76)]
+Irányított, \textbf{körmentes} gráf: \textbf{kvalitatív} része az ok-okozati struktúra, \textbf{kvantitatív} része a
+valószínűségek.
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{csomópontok}: valószínűségi változók;
+  \item \textbf{irányított élek}: közvetlen feltételes függőségek (lehetőleg kauzális irányban); hiányzó él $=$ nincs
+        közvetlen összefüggés (feltételes függetlenség); ha két csomópont között semmilyen (irányítatlanul értelmezett)
+        út sincs: teljes függetlenség; ciklus nem megengedett;
+  \item minden csomópontban \textbf{feltételes valószínűségi tábla} (CPT): $P(X_i\,|\,\text{Szülők}(X_i))$ -- a szülők
+        hatása a csomópontra.
+\end{itemize}
+A háló a \textbf{teljes együttes eloszlást} adja meg tömören:\sajatjel{}
+\(\displaystyle P(x_1,\dots,x_n)=\prod_{i=1}^{n}P\big(x_i\,|\,\text{Szülők}(X_i)\big).\)
+\end{fontos}
+
+\paragraph{Kidolgozott példa: betörésjelző} (E8/77--84). A riasztó ($A$) betörésre ($B$) jelez, de néha földrengésre
+($E$) is; John ($J$) és Mary ($M$) telefonál, ha hallja (John néha összetéveszti a mentőautóval, Mary néha nem hallja
+a zene miatt).
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e8_d78_bayes.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{A betörés--földrengés--riasztó Bayes-háló a feltételes valószínűségi táblákkal (E8/78, AIMA). $J$ és $M$
+csak $A$-n keresztül függ $B$-től és $E$-től: $A$ ismeretében feltételesen függetlenek tőlük és egymástól.}
+\label{fig:t6_bayes}
+\end{minipage}
+\end{figure}
+\emph{Mi a valószínűsége, hogy a riasztó megszólalt, John és Mary is telefonált, de se betörés, se földrengés nem
+volt?} A lánc-szabály a háló szerkezetével:
+\begin{align*}
+P(A\wedge J\wedge M\wedge\neg B\wedge\neg E)&=P(A|\neg B\wedge\neg E)\,P(J|A)\,P(M|A)\,P(\neg B)\,P(\neg E)\\
+&=0{,}001\cdot0{,}9\cdot0{,}7\cdot0{,}999\cdot0{,}998\approx0{,}000628.
+\end{align*}
+\textbf{Diagnosztikai kérdés}\sajatjel{} (,,mi a betörés valószínűsége, ha mindketten hívtak?'' -- E8/77):
+összegzés a nem megfigyelt $E$ és $A$ felett, majd normálás:
+\[P(B|J,M)=\alpha\,P(B)\sum_e P(e)\sum_a P(a|B,e)\,P(J|a)\,P(M|a)\approx\frac{0{,}000592}{0{,}000592+0{,}001492}\approx
+\mathbf{0{,}284}.\]
+Tehát két hívás után is csak kb.\ 28\,\% a betörés esélye, mert a betörés a priori nagyon ritka.
+
+\paragraph{Tulajdonságok} (E8/85--86).
+\begin{itemize}[itemsep=1pt]
+  \item A háló \textbf{teljes modell}: minden valószínűségi következtetés kiolvasható belőle.
+  \item \textbf{Felépítés}: (1) a jellemző változók megválasztása; (2) a változók sorrendjének meghatározása; (3) a
+        változók egyenkénti hozzáadása (szülők a korábbiak közül) és a CPT-k kitöltése. Így a gráf körmentes és nem
+        redundáns.
+  \item A \textbf{struktúra erősen függ a sorrendtől}: kauzális sorrendben a legtömörebb; ettől eltérve több él lesz,
+        és ,,megfoghatatlan'' valószínűségeket kell megadni (pl.\ földrengés valószínűsége, ha szól a riasztó és éppen
+        betörnek). Pl.\ $M,J,A,B,E$ sorrendben 13, $M,J,E,B,A$ sorrendben 31 paraméter kell a kauzális háló 10-e
+        helyett (E8/86).
+  \item \textbf{Méret}: $n$ bináris változó, átlagosan $k$ szülő esetén $n\cdot2^k$ szám a teljes együttes eloszlás
+        $2^n$ értéke helyett (pl.\ $n=20$, $k=5$: 640 vs.\ $2^{20}\approx10^6$). Intenzív osztályos felügyeleti háló:
+        37 változó, 509 paraméter $2^{37}$ helyett (E8/87).
+\end{itemize}
+\textbf{Alkalmazások} (E8/88): hibadiagnosztika és prediktív karbantartás (FMEA), minőség- és folyamatellenőrzés,
+döntéstámogatás és kockázatelemzés, robotika (zajos szenzorjelekből állapotbecslés), osztályozás (naiv Bayes
+spamszűrő), orvosi diagnosztika, Bayes-optimalizálás (hiperparaméter-hangolás).
+
+\forras{E8 (Bizonytalan tudás kezelése) 54--88.\ dia.}

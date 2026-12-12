@@ -1,0 +1,204 @@
+% =====================================================================
+%  1. TÉTEL – Síkbeli egyenes rúdelem merevségi mátrixa (elemi szilárdságtan)
+% =====================================================================
+\clearpage
+\section{A síkbeli egyenes rúdelem merevségi mátrixa}
+\label{sec:t1}
+\markboth{1.\ Rúdelem merevségi mátrixa}{}
+
+\begin{tetelszoveg}
+\textbf{1.} Vezesse le elemi szilárdságtani számítással a síkbeli egyenes rúdelem merevségi mátrixát!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Kiindulás: húzott-nyomott rúd (szilárdságtan): \(\varepsilon\), \(\sigma\), Hooke \(\Rightarrow F=k\,\Delta L\),
+        \(k=AE/L\); analógia a lineáris rugóval. (2 perc)
+  \item A rúdelem: feltételezések, csomópontok, csomóponti elmozdulások (szabadsági fokok), csomóponti erők (ábra). (2 perc)
+  \item Levezetés: egyensúly, \(N=-F_1=F_2\), \(\Delta L=u_2-u_1\), Hooke \(\Rightarrow\) két egyenlet
+        \(\Rightarrow \mx K\vc U=\vc F\), \(\mx K=\frac{AE}{L}\left[\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right]\). (4 perc)
+  \item Tulajdonságok: szimmetrikus, \(\det\mx K=0\); alakváltozási energia \(U=\tfrac12\vc U\T\mx K\vc U\);
+        belső pontok: lineáris interpoláció, formafüggvények. (3 perc)
+  \item Példa: kétrudas szerkezet -- összeállítás, peremfeltétel, kondenzálás, megoldás, reakció, feszültségek. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Kiindulás: a húzott-nyomott rúd (ismétlés)}
+% ---------------------------------------------------------------------
+Egyenes, \(L_0=L\) hosszú, \(A\) keresztmetszetű, \(E\) rugalmassági modulusú rudat a végein \(F\) erő húz
+(EA02/7--9):
+\begin{itemize}[itemsep=1pt]
+  \item mérnöki alakváltozás: \(\varepsilon=\dfrac{\Delta L}{L_0}\) (dimenziótlan; \(>0\), ha megnyúlik);
+  \item normálfeszültség: \(\sigma=\dfrac{F}{A}\) [Pa] (\(>0\) húzás, \(<0\) nyomás);
+  \item 1D Hooke-törvény (lineárisan rugalmas, homogén, izotróp anyag): \(\sigma=E\,\varepsilon\).
+\end{itemize}
+Ezeket összevonva \(\dfrac{F}{A}=E\dfrac{\Delta L}{L}\), azaz
+\begin{equation}
+  F=k\,\Delta L,\qquad k=\frac{EA}{L}\quad\text{(a húzott rúd merevsége)}.
+  \label{eq:t1_k}
+\end{equation}
+Ez pontosan a \textbf{lineáris rugó} \(F_r=k\,x\) egyenlete: a húzott-nyomott rúd egy \(k=EA/L\) merevségű rugó.
+A tárolt alakváltozási energia rúdra \(U=\int_0^L\frac{N^2(x)}{2EA}\dd x\); állandó \(N\), \(E\), \(A\) esetén
+\(U=\frac12\frac{N^2}{EA}L=\frac12 k\,\Delta L^2\) (rugóra \(U=\frac12 k x^2\)).
+
+% ---------------------------------------------------------------------
+\subsection{A síkbeli egyenes rúdelem és a merevségi egyenlet levezetése}
+% ---------------------------------------------------------------------
+\textbf{Feltételezések} (EA02/10--12): húzott/nyomott rúd; a rúd az \(xy\) síkban fekszik, az \(x\) tengellyel
+párhuzamosan; \(E,A,L\) az elemen belül állandó. Az elemet két \textbf{csomópont} (node, 1 és 2) határolja. Minden
+csomópontnak egy \textbf{szabadsági foka} (DoF) van: az \(x\) irányú \textbf{csomóponti elmozdulás} \(u_1\), \(u_2\)
+(nodal displacement); a csomópontokban \textbf{csomóponti erők} \(F_1\), \(F_2\) (nodal force) hatnak. Mindkettő
+\emph{pozitív, ha \(+x\) irányú}.
+
+\begin{figure}[H]
+\centering
+\dia[0.5\textwidth]{img/ea02_rud.png}
+\caption{A síkbeli egyenes rúdelem: csomóponti elmozdulások (fent) és csomóponti erők (lent) (EA02/14).}
+\label{fig:t1_rud}
+\end{figure}
+
+\noindent\textbf{Összefüggések} (elemi szilárdságtan, EA02/13):
+\begin{align*}
+  &\text{egyensúly:} && \textstyle\sum F_x=F_1+F_2=0,\\
+  &\text{normáligénybevétel:} && N=-F_1=F_2,\\
+  &\text{a rúd megnyúlása:} && \Delta L=u_2-u_1,\\
+  &\text{Hooke-törvény:} && N=k\,\Delta L .
+\end{align*}
+Ezeket összevonva \(N=-F_1=F_2=k\,\Delta L=k\,(u_2-u_1)\), amiből a két csomóponti erő (EA02/14):
+\begin{align*}
+  F_1&=-k\,(u_2-u_1)= \phantom{-}k\,u_1-k\,u_2,\\
+  F_2&=\phantom{-}k\,(u_2-u_1)=-k\,u_1+k\,u_2 .
+\end{align*}
+Mátrixos alakban ez a rúdelem \textbf{merevségi egyenlete} (EA02/15--16):
+
+\begin{fontos}[A síkbeli egyenes rúdelem merevségi egyenlete és merevségi mátrixa]
+\[
+\underset{\substack{\mx K\\ \text{merevségi mátrix}}}{\begin{bmatrix} k & -k\\ -k & k\end{bmatrix}}\ 
+\underset{\substack{\vc U\\ \text{csomóponti}\\ \text{elmozdulások}}}{\begin{bmatrix} u_1\\ u_2\end{bmatrix}}
+\ =\ \underset{\substack{\vc F\\ \text{csomóponti}\\ \text{terhelések}}}{\begin{bmatrix} F_1\\ F_2\end{bmatrix}}
+\]
+\[
+\mx K=k\begin{bmatrix} 1 & -1\\ -1 & 1\end{bmatrix}=\frac{AE}{L}\begin{bmatrix} 1 & -1\\ -1 & 1\end{bmatrix}.
+\]
+\(\mx K\) \textbf{szimmetrikus} (\(\mx K=\mx K\T\)) és \textbf{szinguláris} (\(\det\mx K=0\)).
+\end{fontos}
+
+\begin{sajat}
+\(\det\mx K=0\) fizikai jelentése: az elem (és kényszerek nélkül az egész szerkezet) merevtestszerűen
+elmozdulhat (\(u_1=u_2\)) anélkül, hogy erő ébredne, ezért \(\mx K\vc U=\vc F\) csak a kényszerek
+(peremfeltételek) beépítése után oldható meg egyértelműen. \(\mx K\) \(i\)-edik oszlopa: az az erőrendszer, ami
+\(u_i=1\), a többi elmozdulás \(=0\) állapothoz kell.
+\end{sajat}
+
+\paragraph{Alakváltozási energia} (EA02/17): \(U=\frac12 k\,(u_2-u_1)^2\), és belátható, hogy
+\[
+U=\tfrac12\,\vc U\T\mx K\,\vc U,\qquad\text{hiszen}\quad
+\tfrac12[u_1\ u_2]\,k\begin{bmatrix}1&-1\\-1&1\end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix}
+=\tfrac12k(u_1^2-2u_1u_2+u_2^2).
+\]
+
+\noindent\begin{minipage}[c]{0.66\textwidth}
+\paragraph{Belső pontok elmozdulása, formafüggvények} (EA02/18--19). A rúd tetszőleges belső pontjának
+elmozdulását \textbf{lineáris interpolációval} közelítjük: \(u(x)=a\,x+b\). A peremfeltételekből
+\(u(0)=b=u_1\), \(u(L)=aL+b=u_2\Rightarrow a=(u_2-u_1)/L\), így
+\[
+u(x)=\Bigl(1-\frac xL\Bigr)u_1+\frac xL\,u_2=N_1(x)\,u_1+N_2(x)\,u_2,
+\]
+\[
+N_1(x)=1-\frac xL,\qquad N_2(x)=\frac xL ,
+\]
+ahol \(N_1,N_2\) a \textbf{formafüggvények} (shape function): \(N_i\) a saját csomópontjában 1, a másikban 0.
+(Mivel \(u(x)\) lineáris, \(\varepsilon=\mathrm du/\mathrm dx=(u_2-u_1)/L\) az elemen belül állandó -- összhangban
+az állandó \(N\)-nel.)
+\end{minipage}\hfill
+\begin{minipage}[c]{0.3\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea02_forma.png}\\{\footnotesize Lineáris elmozdulásmező és formafüggvények (EA02/19)}
+\end{minipage}
+
+
+\paragraph{Általános helyzetű síkbeli rúdelem} (EA03/7--17). Ha a rúd \(\alpha\) szöget zár be az \(x\) tengellyel,
+csomópontonként 2 globális elmozdulás van (\(U_i,V_i\)), \(\vc U=[U_1\ V_1\ U_2\ V_2]\T\); a rúdirányú (lokális)
+elmozdulás \(u_i=U_i\cos\alpha+V_i\sin\alpha\), azaz \(\tilde{\vc U}=\mx T\vc U\), és ugyanígy \(\vc F=\mx T\T\tilde{\vc F}\).
+A lokális \(\tilde{\mx K}\tilde{\vc U}=\tilde{\vc F}\)-be helyettesítve, balról \(\mx T\T\)-vel szorozva:\par
+\noindent\begin{minipage}[c]{0.6\textwidth}
+\[
+\mx T=\begin{bmatrix}\cos\alpha&\sin\alpha&0&0\\0&0&\cos\alpha&\sin\alpha\end{bmatrix},\qquad
+\mx K=\mx T\T\tilde{\mx K}\mx T,
+\]
+\[
+\mx K=\frac{AE}{L}\begin{bmatrix}c^2&cs&-c^2&-cs\\cs&s^2&-cs&-s^2\\-c^2&-cs&c^2&cs\\-cs&-s^2&cs&s^2\end{bmatrix}
+\]
+(\(c=\cos\alpha\), \(s=\sin\alpha\); \(\cos\alpha=\frac{x_2-x_1}L\), \(\sin\alpha=\frac{y_2-y_1}L\); \(\alpha\) az
+\((1)\to(2)\) irány szöge). Alakváltozás: \(\varepsilon=\frac1L[-c\ \ -s\ \ c\ \ s]\vc U=\mx B\vc U\), \(\sigma=E\mx B\vc U\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea03_altal.png}\\{\footnotesize EA03/11}
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{Példa: összetett (kétrudas) rúdszerkezet}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.45\textwidth}\centering
+\dia[\linewidth]{img/ea02_pelda2.png}\\[1mm]
+\dia[\linewidth]{img/ea02_pelda2_vem.png}\\
+{\footnotesize Feladat és végeselemes modell (EA02/26)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\textbf{Adatok} (EA02/26): \(F=3\) kN; \(E_1=100\) GPa, \(A_1=60\) mm\(^2\), \(L_1=1\) m; \(E_2=200\) GPa,
+\(A_2=20\) mm\(^2\), \(L_2=2\) m. \textbf{Diszkretizáció}: 2 elem, 3 csomópont, 3 DoF (\(u_1,u_2,u_3\)); egy elemen
+belül \(A,E,F,U\) nem változik.\\[1mm]
+\textbf{1) Elemi mennyiségek}: \(\vc U^{(1)}=[u_1\ u_2]\T\), \(\vc U^{(2)}=[u_2\ u_3]\T\);\\
+\(k^{(1)}=\frac{A_1E_1}{L_1}=6000\) N/mm, \(k^{(2)}=\frac{A_2E_2}{L_2}=2000\) N/mm.
+Elem--csomópont összerendelés: 1.\ elem: (1,\,2), 2.\ elem: (2,\,3).
+\end{minipage}
+
+\medskip
+\noindent\textbf{2) Globális merevségi mátrix összeállítása} (EA02/31--32): az elemi mátrixokat a globális
+csomópont-sorszámoknak megfelelő sorokba/oszlopokba ,,rakjuk'', az átfedő helyeken összeadjuk:
+\begin{figure}[H]
+\centering
+\dia[0.72\textwidth]{img/ea02_osszeall.png}
+\caption{A globális merevségi mátrix összeállítása ,,grafikusan'' (EA02/32). Az eredmény is szimmetrikus és szinguláris.}
+\end{figure}
+
+\noindent\textbf{3) Peremfeltételek és aktív terhelések} (EA02/33): (1) befogás \(\to u_1=0\), \(F_1=?\) (ismeretlen
+reakció); (2): nincs terhelés \(\to F_2=0\); (3): \(F_3=F=3000\) N. Egy csomópontban \(u\) és \(F\) közül
+\textbf{mindig csak az egyik ismert}.
+
+\noindent\textbf{4) Megoldás} (EA02/34--38).
+\emph{1.\ lépés -- kondenzáció}: töröljük azokat a sorokat/oszlopokat, ahol zérus az elmozdulás (kényszerek):
+\[
+\underbrace{\begin{bmatrix} k^{(1)}+k^{(2)} & -k^{(2)}\\ -k^{(2)} & k^{(2)}\end{bmatrix}}_{\tilde{\mx K}}
+\underbrace{\begin{bmatrix} u_2\\ u_3\end{bmatrix}}_{\tilde{\vc U}}
+=\underbrace{\begin{bmatrix} 0\\ F\end{bmatrix}}_{\tilde{\vc F}} .
+\]
+\emph{2.\ lépés}: \(\tilde{\mx K}\) szimmetrikus és \(\det\tilde{\mx K}\neq0\) \(\to\) invertálható:
+\(\tilde{\vc U}=\tilde{\mx K}^{-1}\tilde{\vc F}\Rightarrow u_2=F/k^{(1)}=0{,}5\) mm,
+\(u_3=F\bigl(\frac1{k^{(1)}}+\frac1{k^{(2)}}\bigr)=2\) mm.
+(Nagy méretű \(\tilde{\mx K}\)-nál az inverz nem optimális: Gauss--Jordan, Gauss--Seidel, LU-faktorizáció.)\\
+\emph{3.\ lépés}: \(\vc U\) visszaírása, \(\mx K\vc U=\vc F\) kiszámítása \(\to\) reakció: \(F_1=-6000\cdot0{,}5=-3000\) N.
+
+\noindent\textbf{5) Leszűkítés az elemekre, másodlagos mennyiségek} (EA02/39--41):
+\begin{center}
+\begin{tabular}{lccccc}
+\toprule
+elem & \(N^{(e)}=k^{(e)}\Delta L^{(e)}\) & \(\Delta L^{(e)}\) & \(\sigma^{(e)}=N^{(e)}/A_e\) & \(\varepsilon^{(e)}=\sigma^{(e)}/E_e\)\\
+\midrule
+1 & 3000 N & 0,5 mm & 50 MPa & \(5\cdot10^{-4}\)\\
+2 & 3000 N & 1,5 mm & 150 MPa & \(7{,}5\cdot10^{-4}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{fontos}[A megoldás lépései (EA02/42)]
+(1) végeselemes diszkretizáció, globális \(\vc U\); (2) elemi \(\vc U^{(i)}\), \(\vc F^{(i)}\), \(\mx K^{(i)}\);
+(3) globális \(\mx K\) összeállítása (\(\mx K^{(i)}\to\mx K\)); (4) peremfeltételek; (5) megoldás:
+kondenzáció \(\tilde{\mx K}\tilde{\vc U}=\tilde{\vc F}\), \(\tilde{\vc U}=\tilde{\mx K}^{-1}\tilde{\vc F}\), majd a teljes
+\(\mx K\vc U=\vc F\) (reakciók); (6) leszűkítés az elemekre (\(\vc U\to\vc U^{(i)}\), \(\mx K^{(i)}\vc U^{(i)}=\vc F^{(i)}\)),
+másodlagos mennyiségek (\(\sigma^{(i)},\varepsilon^{(i)}\)).
+\end{fontos}
+Megjegyzés: az 1.\ példában (befogott egyetlen rúd, EA02/20--25) a dia 23 \(k^{(1)}=15000\)-et ír, de a
+dia 21 szerinti helyes érték \(k^{(1)}=10000\) N/mm (csak ezzel jön ki a diák \(u_2=0{,}3\) mm eredménye).
+
+\forras{EA02/7--19 (levezetés, energia, formafüggvények), EA02/26--42 (2.\ példa, összefoglalás), EA03/7--20 (általános helyzetű rúdelem).}

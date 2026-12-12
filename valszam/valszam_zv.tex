@@ -1,0 +1,117 @@
+% =====================================================================
+%  Valószínűségszámítás és statisztika (BMEGEMIBMVS) – Záróvizsga felkészítő
+%  ZV tantárgycsoport: Mesterséges intelligencia alapú modellezés (ZVEGEMIBMMI)
+%  Fordítás: pdflatex valszam_zv.tex (kétszer, a tartalomjegyzék miatt)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=1.9cm,headheight=14pt]{geometry}
+\input{valszam_styles.tex}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{subcaption}
+\usepackage{booktabs,array,multirow,tabularx,colortbl}
+\usepackage[inline]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=bmeblue,urlcolor=bmeblue,
+  pdftitle={Valószínűségszámítás és statisztika – ZV felkészítő},pdfauthor={}}
+
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Fejléc ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bmeblue}{Valószínűségszámítás és statisztika -- ZV}}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Dobozok ----------
+% 1) A tétel eredeti (szó szerinti) szövege
+\newtcolorbox{tetelszoveg}{enhanced,breakable,colback=bmeblue!5,colframe=bmeblue,
+  fonttitle=\bfseries,title={A tétel eredeti szövege (ZVEGEMIBMMI, szó szerint)},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 2) 15 perces felelet-vázlat
+\newtcolorbox{vazlat}{enhanced,breakable,colback=tealc!5,colframe=tealc,
+  fonttitle=\bfseries,title={Felelet-vázlat ($\approx$15 perc) -- ezt a sorrendet érdemes követni},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 3) NEM az órai anyagból származó rész (saját kiegészítés)
+\newtcolorbox{sajat}[1][]{enhanced,breakable,colback=sajatc!6,colframe=sajatc,
+  fonttitle=\bfseries\small,
+  title={Kiegészítés -- NEM az órai anyagból (saját tudás)\ifx&#1&\else: #1\fi},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 4) Kulcsképlet / "ezt tudni kell"
+\newtcolorbox{fontos}[1][Kulcsösszefüggés]{enhanced,breakable,colback=fontosc!5,
+  colframe=fontosc,fonttitle=\bfseries\small,title={#1},
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+% 5) Kidolgozott példa
+\newtcolorbox{pelda}[1][Példa]{enhanced,breakable,colback=plotA!4,colframe=plotA!70,
+  fonttitle=\bfseries\small,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+% 6) Forrás-hivatkozás (melyik anyagból)
+\newcommand{\forras}[1]{\par\noindent{\footnotesize\textcolor{megjc}{\textit{Forrás: #1}}}\par}
+% Inline jelölő a saját kiegészítéshez (rövid, egysoros esetekre)
+\newcommand{\sajatjel}{\textsuperscript{\textcolor{sajatc}{\textbf{[S]}}}}
+
+\begin{document}
+
+% ===================== Címlap =====================
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large Budapesti Műszaki és Gazdaságtudományi Egyetem\\Gépészmérnöki Kar\par}
+\vspace{1.5cm}
+{\Huge\bfseries\textcolor{bmeblue}{Valószínűségszámítás\\[2mm] és statisztika}\par}
+\vspace{0.4cm}
+{\Large (BMEGEMIBMVS)\par}
+\vspace{1cm}
+{\LARGE Záróvizsga felkészítő -- a 9 szóbeli tétel kidolgozása\par}
+\vspace{0.5cm}
+{\large ZV tantárgycsoport: Mesterséges intelligencia alapú modellezés (ZVEGEMIBMMI)\par}
+\vfill
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{Hogyan használd ezt a jegyzetet?}
+\begin{itemize}
+  \item Minden tétel elején \textcolor{bmeblue}{\textbf{kék dobozban}} a tétel \emph{szó szerinti} eredeti szövege áll,
+        utána egy \textcolor{tealc}{\textbf{felelet-vázlat}} ($\approx$15 perc), majd a tömör kidolgozás.
+  \item A kidolgozás az órai anyagokra épül: Orlovits Zsanett előadásai (valószínűségszámítás 1--6.\ és
+        statisztika 1--7.\ előadás, MOGI). A diákból kivágott ábrák alatt a forrás áll (pl.\ \emph{V3/16} =
+        a valószínűségszámítás 3.\ előadásának 16.\ diája, \emph{S2/20} = a statisztika 2.\ előadásának 20.\ diája).
+  \item \textcolor{sajatc}{\textbf{Narancs dobozban}} (és a \sajatjel{} jelöléssel) áll minden olyan rész, ami
+        \textbf{nem az órai anyagból} származik, hanem saját kiegészítés.
+  \item \textcolor{fontosc}{\textbf{Zöld dobozban}} a legfontosabb, fejből tudandó összefüggések,
+        \textcolor{plotA}{\textbf{kék keretben}} a tételenkénti kidolgozott példa.
+\end{itemize}
+\end{minipage}
+\vspace{1.5cm}
+\end{titlepage}
+
+\tableofcontents
+\vspace{1cm}
+
+\IfFileExists{tetelek/t00_bevezeto.tex}{\input{tetelek/t00_bevezeto.tex}}{}
+\IfFileExists{tetelek/t01.tex}{\input{tetelek/t01.tex}}{}
+\IfFileExists{tetelek/t02.tex}{\input{tetelek/t02.tex}}{}
+\IfFileExists{tetelek/t03.tex}{\input{tetelek/t03.tex}}{}
+\IfFileExists{tetelek/t04.tex}{\input{tetelek/t04.tex}}{}
+\IfFileExists{tetelek/t05.tex}{\input{tetelek/t05.tex}}{}
+\IfFileExists{tetelek/t06.tex}{\input{tetelek/t06.tex}}{}
+\IfFileExists{tetelek/t07.tex}{\input{tetelek/t07.tex}}{}
+\IfFileExists{tetelek/t08.tex}{\input{tetelek/t08.tex}}{}
+\IfFileExists{tetelek/t09.tex}{\input{tetelek/t09.tex}}{}
+
+\end{document}

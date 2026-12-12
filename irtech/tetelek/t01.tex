@@ -1,0 +1,264 @@
+% =====================================================================
+%  1. TÉTEL – Kanonikus szabályozási kör; a P és az I tag szerepe
+% =====================================================================
+\clearpage
+\section{Kanonikus szabályozási kör; a P tag hatása, az I tag szerepe}
+\label{sec:t1}
+
+\begin{tetelszoveg}
+\textbf{1.} Ismertesse a kanonikus szabályozási kör elvi felépítését, egy példán keresztül mutassa be,
+hogy miként befolyásolja az arányos tag (P) a rendszer gyorsaságát, illetve statikus pontosságát.
+Ismertesse az integráló tag (I) szerepét a szabályozási körben!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Vezérlés vs.\ szabályozás} (nyílt / zárt hurok); a kör elemei és jelei (\(r,e,u,y,d,n\)). (2 perc)
+  \item \textbf{Kanonikus kör} rajza; \(\Wo=\Wc\Wp\Wv\), \(\Wcl=\Wc\Wp/(1+\Wo)\), \(Y\) kifejezése. (3 perc)
+  \item \textbf{Példa: P szabályozó PT1 szakaszon}: \(\tilde A=\frac{PA}{1+PA}\), \(\tilde T=\frac{T}{1+PA}\).
+        \(P\uparrow\): gyorsabb, kisebb, de sosem nulla maradó hiba; ára \(u(0)=Pr_0\). Ábra. (5 perc)
+  \item \textbf{I tag}: integrátor a hurokban \(\Rightarrow\) ugrásra \(e(\infty)=0\); I szabályozó PT1 szakaszon
+        \(\Rightarrow\) PT2 kör, \(I\uparrow\Rightarrow\) lengés; PI példa. (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Vezérlés és szabályozás; a kör elemei}
+% ---------------------------------------------------------------------
+\begin{itemize}
+  \item \textbf{Vezérlés} (nyílt hurok, \emph{open-loop}): a kimenetről \emph{nincs} visszajelzés (pl.\ mosógép programja).
+  \item \textbf{Szabályozás} (zárt hurok, \emph{closed-loop}): a beavatkozást a cél \emph{és} a mért kimenet
+        (\textbf{visszacsatolás}) alapján határozzuk meg; így az előre nem ismert zavarás hatása is csökkenthető.
+  \item \textbf{Értéktartó} szabályozás: állandó alapjel tartása zavarások ellenére;
+        \textbf{követő} szabályozás: változó alapjel követése.
+\end{itemize}
+A kör elemei: \textbf{szabályozó} (C), \textbf{szakasz} (P, benne a teljesítményfokozattal és a beavatkozó szervvel),
+\textbf{visszacsatoló tag} (M: érzékelő + jelformáló). Jelek: \(r\) alapjel, \(e\) hibajel (rendelkező jel),
+\(u\) beavatkozó jel, \(y\) szabályozott jellemző, \(d\) zavarás, \(n\) mérési zaj.
+Követelmények: stabilitás, alapjelkövetés (statikus pontosság), zavarkompenzáció, zajelnyomás, gyorsaság,
+előírt tranziens, robusztusság, telítődés, megvalósíthatóság. A tétel ezek közül a \textbf{gyorsaságot} és a
+\textbf{statikus pontosságot} (maradó hiba \(e(\infty)\)) emeli ki.
+
+% ---------------------------------------------------------------------
+\subsection{A kanonikus (általános) szabályozási kör}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[sumn] (s1) at (0,0) {};
+  \node[blkc] (C) at (1.7,0) {$\Wc$};
+  \node[sumn] (s2) at (3.4,0) {};
+  \node[blkc] (P) at (5.1,0) {$\Wp$};
+  \node[sumn] (s3) at (6.8,0) {};
+  \coordinate (yp) at (7.7,0);
+  \coordinate (ye) at (8.7,0);
+  \node[blkc] (V) at (5.1,-1.7) {$\Wv$};
+  \node[sumn] (s4) at (1.7,-1.7) {};
+  \draw[sig] (-1.1,0) node[left]{$R$} -- (s1);
+  \draw[sig] (s1) -- node[above]{$E$} (C);
+  \draw[sig] (C) -- node[above]{$U$} (s2);
+  \draw[sig] (s2) -- (P);
+  \draw[sig] (P) -- (s3);
+  \draw[sig] (s3) -- (ye) node[right]{$Y$};
+  \fill (yp) circle (1.3pt);
+  \draw[sig] (3.4,1.1) node[above]{$D_i$} -- (s2);
+  \draw[sig] (6.8,1.1) node[above]{$D_o$} -- (s3);
+  \draw[sig] (yp) |- (V);
+  \draw[sig] (V) -- (s4);
+  \draw[sig] (1.7,-2.8) node[below]{$N$} -- (s4);
+  \draw[sig] (s4) -| node[pos=0.9,left]{$-$} (s1);
+  \node[lbl, below=1mm of C] {\scriptsize szabályozó};
+  \node[lbl, below=1mm of P] {\scriptsize szakasz};
+  \node[lbl, below=1mm of V] {\scriptsize érzékelő};
+\end{tikzpicture}
+\caption{A kanonikus szabályozási kör (\(D_i\) bemeneti, \(D_o\) kimeneti zavarás, \(N\) mérési zaj).}
+\label{fig:t1_kanon}
+\end{figure}
+
+A hatásvázlatról: \(Y=D_o+\Wp(D_i+\Wc E)\), \(E=R-\Wv Y-N\). Behelyettesítve és \(Y\)-ra rendezve:
+\begin{fontos}[A kanonikus kör alapképletei]
+\[
+Y=\frac{\Wc\Wp}{1+\Wo}R+\frac{\Wp}{1+\Wo}D_i+\frac{1}{1+\Wo}D_o-\frac{\Wc\Wp}{1+\Wo}N,
+\]
+\[
+\Wo=\Wc\Wp\Wv,\qquad \Wcl=\frac{Y}{R}=\frac{\Wc\Wp}{1+\Wo}.
+\]
+\(\Wo\) a \textbf{hurok átviteli függvény} (felnyitott kör). A bemenetek hatása a szuperpozíció miatt
+külön számolható és összegezhető. Hasonlóan \(E=\frac{1}{1+\Wo}R-\dots\), \(U=\frac{\Wc}{1+\Wo}R-\dots\)
+(részletesen a \ref{sec:t3}.\ tételben). Szokásos egyszerűsítés: \(\Wv=1\).
+\end{fontos}
+Ugrásszerű alapjelre (\(R=r_0/s\)): \(e(\infty)=\lim_{s\to0}sE(s)\) (\textbf{végértéktétel}, csak stabil körre),
+\(u(0^+)=\lim_{s\to\infty}sU(s)\) (\textbf{kezdetiérték-tétel}).
+
+% ---------------------------------------------------------------------
+\subsection{Példa: fordulatszám-szabályozás P szabályozóval}
+\label{sec:t1_peldaP}
+% ---------------------------------------------------------------------
+\paragraph{A szakasz.} \(J\) tehetetlenségű tengely, \(M_0\) hajtónyomaték, \(B\) viszkózus csillapítás:
+\(J\dot\omega=M_0-B\omega\Rightarrow \Omega(s)=\frac{A}{1+sT}M_0(s)\), \(A=1/B\), \(T=J/B\) (\textbf{PT1 tag}).
+
+\paragraph{Zárt kör P szabályozóval} (\(\Wc=P\), \(\Wv=1\)):
+\[
+\Wo=\frac{PA}{1+sT},\qquad
+\Wcl=\frac{\Wo}{1+\Wo}=\frac{PA}{1+PA+sT}=\frac{\frac{PA}{1+PA}}{1+\frac{T}{1+PA}s}=\frac{\tilde A}{1+s\tilde T}
+\ \Rightarrow\ y(t)=\tilde A\bigl(1-e^{-t/\tilde T}\bigr)r_0 .
+\]
+\begin{fontos}[P szabályozás PT1 szakaszon -- a zárt kör is PT1]
+\[
+\tilde A=\frac{PA}{1+PA}<1,\quad \tilde T=\frac{T}{1+PA}<T,
+\quad e(\infty)=\frac{r_0}{1+PA},\qquad u(0)=Pr_0,\quad \dot y(0)=\frac{PA}{T}r_0 .
+\]
+\end{fontos}
+\noindent\textbf{Honnan jönnek?} A két határérték-tétellel (\(R=r_0/s\)):
+\[
+e(\infty)=\lim_{s\to0}s\,\frac{1}{1+\frac{PA}{1+sT}}\,\frac{r_0}{s}=\frac{r_0}{1+PA},\qquad
+u(0)=\lim_{s\to\infty}s\,\frac{P(1+sT)}{1+sT+PA}\,\frac{r_0}{s}=Pr_0 .
+\]
+Szemléletesen: a P tag csak akkor ad ki jelet, ha van hiba (\(u=Pe\)). A kimenet tartásához viszont állandó \(u\) kell,
+ezért a hibának meg kell maradnia. A kezdeti pillanatban \(y=0\), így \(e(0)=r_0\) és \(u(0)=Pr_0\).
+\begin{itemize}
+  \item \textbf{Gyorsaság:} \(P\uparrow\Rightarrow\tilde T\downarrow\), a kezdeti meredekség \(P\)-vel arányosan nő;
+        beállási idő \(t_{5\%}\approx3\tilde T\), \(t_{2\%}\approx4\tilde T\).
+  \item \textbf{Statikus pontosság:} \(e(\infty)=\frac{r_0}{1+PA}\): \(P\uparrow\) csökkenti, de véges \(P\)-nél
+        \textbf{sosem nulla} (integráló hatás nélküli szakaszon).
+  \item \textbf{Az ár:} \(u(0)=Pr_0\) -- nagy \(P\) nagy kezdeti beavatkozó jelet kér (telítődés,
+        megvalósíthatóság); ez korlátozza \(P\)-t.
+  \item Másodrendű szakaszon \(P\uparrow\) a csillapítást is rontja (\(\zeta\downarrow\), nő a túllövés) (GY5).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth, height=5.4cm, xmin=0, xmax=2.5, ymin=0, ymax=1.1,
+  xlabel={$t/T$}, ylabel={$y(t)/r_0$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.97,0.03)}, anchor=south east},
+  title={\small kimenet}]
+  \addplot[plotA, thick, domain=0:2.5, samples=150] {0.5*(1-exp(-2*x))};
+  \addplot[plotB, thick, domain=0:2.5, samples=150] {0.75*(1-exp(-4*x))};
+  \addplot[plotC, thick, domain=0:2.5, samples=150] {0.9*(1-exp(-10*x))};
+  \addplot[black, dashed, domain=0:2.5] {1};
+  \legend{$PA=1$, $PA=3$, $PA=9$, $r_0$}
+  \node[font=\scriptsize, plotA, anchor=north west] at (axis cs:1.05,0.47) {$e(\infty)=0{,}5$};
+  \node[font=\scriptsize, plotC, anchor=west] at (axis cs:1.6,0.95) {$e(\infty)=0{,}1$};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth, height=5.4cm, xmin=0, xmax=2.5, ymin=0, ymax=9.8,
+  xlabel={$t/T$}, ylabel={$u(t)\,A/r_0$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.97,0.97)}, anchor=north east},
+  title={\small beavatkozó jel}]
+  \addplot[plotA, thick, domain=0:2.5, samples=150] {1*(1-0.5*(1-exp(-2*x)))};
+  \addplot[plotB, thick, domain=0:2.5, samples=150] {3*(1-0.75*(1-exp(-4*x)))};
+  \addplot[plotC, thick, domain=0:2.5, samples=150] {9*(1-0.9*(1-exp(-10*x)))};
+  \legend{$PA=1$, $PA=3$, $PA=9$}
+\end{axis}
+\end{tikzpicture}
+\caption{P szabályozás PT1 szakaszon, \(PA=1;3;9\): nagyobb \(P\) gyorsabb (\(\tilde T=0{,}5T;\,0{,}25T;\,0{,}1T\))
+és kisebb maradó hibát ad, de nagyobb a kezdeti beavatkozó jel.}
+\label{fig:t1_P_valasz}
+\end{figure}
+
+\paragraph{Statikus alapjelkompenzáció.} Egy \(W_F=1/\tilde A\) előszűrő az alapjel elé téve \(y(\infty)=r_0\)-t ad,
+de \(u(0)\) nő, \emph{pontos modellt} igényel, és a zavarás hatásán nem segít.\sajatjel{} A modelltől független
+megoldás az \textbf{integráló hatás}.
+
+\paragraph{Integrátor a szakaszban.} Pozíciószabályozásnál \(\Wp=\frac{A}{s(1+sT)}\): már a P szabályozó is
+\(e(\infty)=0\)-t ad ugrásra, mert \(\Wcl(0)=1\).
+
+% ---------------------------------------------------------------------
+\subsection{Az integráló tag (I) szerepe}
+% ---------------------------------------------------------------------
+\(u(t)=I\int_0^te(\tau)\dd\tau\), \(\Wc=I/s\). A P a jelen, az \textbf{I a múlt} (a hiba összegzett területe),
+a D a jövő. Ha állandósult állapotban \(e\neq0\) lenne, az I tag kimenete tovább változna, tehát
+\textbf{nyugalom csak \(e(\infty)=0\) mellett} lehet. Végértéktétellel: ha \(\Wo\)-ban van \(1/s\), akkor
+\(\Wo(0)=\infty\) és \(e(\infty)=\lim_{s\to0}\frac{r_0}{1+\Wo(s)}=0\).
+\begin{fontos}[Az I tag szerepe]
+\begin{itemize}[leftmargin=*]
+  \item Integrátor a hurokban (szakaszban vagy szabályozóban) \(\Rightarrow\) ugrásszerű \textbf{alapjel} esetén \(e(\infty)=0\).
+  \item Ugrásszerű \textbf{bemeneti zavarás} hatása csak akkor tűnik el, ha az integrátor a \emph{szabályozóban}
+        (a zavarás belépése előtt) van.\sajatjel{}
+  \item Nem kell hozzá pontos modell (,,dinamikus kompenzáció'').
+  \item Ára: lassú, és \(I\uparrow\) a kört \textbf{lengésre hajlamossá} teszi (\(-90^\circ\) fáziskésés).
+\end{itemize}
+\end{fontos}
+
+\paragraph{I szabályozó PT1 szakaszon.}
+\[
+\Wcl=\frac{AI}{Ts^2+s+AI}=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},\qquad
+\omega_n=\sqrt{\frac{AI}{T}},\quad \zeta=\frac{1}{2\sqrt{AIT}} .
+\]
+A zárt kör \textbf{PT2}, \(e(\infty)=0\). \(I\uparrow\Rightarrow\omega_n\uparrow\), \(\zeta\downarrow\);
+lengő, ha \(I>\frac{1}{4AT}\). A burkoló \(\zeta\omega_n=\frac1{2T}\) nem függ \(I\)-től, tehát nagyobb \(I\) nem gyorsít,
+csak a lengést növeli.\sajatjel{}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.78\textwidth, height=5.2cm, xmin=0, xmax=16, ymin=0, ymax=1.5,
+  xlabel={$t/T$}, ylabel={$y(t)/r_0$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east}, legend columns=2]
+  \addplot[plotD, thick, domain=0:16, samples=200] {1+(-0.8873*exp(-0.1127*x)+0.1127*exp(-0.8873*x))/0.7746};
+  \addplot[plotC, thick, domain=0:16, samples=200] {1-exp(-0.5*x)*(1+0.5*x)};
+  \addplot[plotA, thick, domain=0:16, samples=300] {1-exp(-0.5*x)*(cos(deg(0.8660*x))+0.5/0.8660*sin(deg(0.8660*x)))};
+  \addplot[plotB, thick, domain=0:16, samples=400] {1-exp(-0.5*x)*(cos(deg(1.9365*x))+0.5/1.9365*sin(deg(1.9365*x)))};
+  \addplot[black, dashed, domain=0:16] {1};
+  \legend{{$\zeta=1{,}58$}, {$\zeta=1$}, {$\zeta=0{,}5$}, {$\zeta=0{,}25$}}
+\end{axis}
+\end{tikzpicture}
+\caption{I szabályozás PT1 szakaszon (\(AIT=0{,}1;\,0{,}25;\,1;\,4\)): a maradó hiba mindig nulla, de \(I\)
+növelésével a válasz egyre lengőbb.}
+\label{fig:t1_I_valasz}
+\end{figure}
+
+\paragraph{PI szabályozó: a P gyorsasága + az I pontossága.} \(\Wc=P+\frac Is=P\frac{1+T_Is}{T_Is}\), \(T_I=P/I\).
+Példa (GY2): \(\Wp=\frac1{2s+1}\).
+\begin{itemize}
+  \item P (\(\Wc=5\)): \(y(t)=\frac56(1-e^{-3t})\), \(e(\infty)=\frac16\); bemeneti zavarás hatása is megmarad.
+  \item PI (\(\Wc=5+\frac4s\)): \(\Wcl=\frac{2{,}5s+2}{(s+1)(s+2)}\), \(y(t)=1+\frac12e^{-t}-\frac32e^{-2t}\),
+        \(e(\infty)=0\); a bemeneti zavarás hatása \(y_D=\frac12(e^{-t}-e^{-2t})\to0\).
+  \item Rámpa alapjelre a PI kör már csak véges hibával követ (\(e(\infty)=\frac14\)): egy integrátor ugrást,
+        kettő rámpát követ hiba nélkül.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth, height=5cm, xmin=0, xmax=6, ymin=0, ymax=1.15,
+  xlabel={$t$ [s]}, ylabel={$y(t)$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.97,0.03)}, anchor=south east},
+  title={\small egységugrás alapjel}]
+  \addplot[plotB, thick, domain=0:6, samples=150] {5/6*(1-exp(-3*x))};
+  \addplot[plotA, thick, domain=0:6, samples=150] {1+0.5*exp(-x)-1.5*exp(-2*x)};
+  \addplot[black, dashed, domain=0:6] {1};
+  \legend{P, PI}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\textwidth, height=5cm, xmin=0, xmax=6, ymin=0, ymax=0.3,
+  xlabel={$t$ [s]}, ylabel={$y_D(t)$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.97,0.97)}, anchor=north east},
+  yticklabel style={/pgf/number format/fixed},
+  title={\small egységugrás bemeneti zavarás}]
+  \addplot[plotB, thick, domain=0:6, samples=150] {1/6*(1-exp(-3*x))};
+  \addplot[plotA, thick, domain=0:6, samples=150] {0.5*(exp(-x)-exp(-2*x))};
+  \legend{P, PI}
+\end{axis}
+\end{tikzpicture}
+\caption{P (\(\Wc=5\)) és PI (\(\Wc=5+4/s\)) szabályozás, \(\Wp=1/(2s+1)\) (GY2): az I tag nullára viszi az alapjel
+és a bemeneti zavarás okozta maradó hibát is.}
+\label{fig:t1_P_vs_PI}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{@{}lXXX@{}}
+\toprule
+ & \textbf{P} & \textbf{I} & \textbf{PI}\\ \midrule
+zárt kör PT1 szakaszon & PT1, \(\tilde T=\frac{T}{1+PA}\) & PT2 & PT2 (egy zérussal)\\
+gyorsaság & \(P\uparrow\Rightarrow\) gyorsabb & lassú, \(I\uparrow\Rightarrow\) lengőbb & a P rész gyorsít\\
+maradó hiba (ugrás) & \(\frac{r_0}{1+PA}\neq0\) & \(0\) & \(0\)\\
+\(u(0)\) & \(Pr_0\) & \(0\) & \(Pr_0\)\\ \bottomrule
+\end{tabularx}
+\end{center}
+\forras{EA1, EA3, EA4; zh1 diák 4--9., 25--31.; GY2, GY4, GY5.}

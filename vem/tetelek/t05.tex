@@ -1,0 +1,228 @@
+% =====================================================================
+%  5. TÉTEL – Síkbeli négycsomópontos végeselem
+% =====================================================================
+\clearpage
+\section{A síkbeli négycsomópontos végeselem}
+\label{sec:t5}
+\markboth{5.\ Négycsomópontos síkbeli elem}{}
+
+\begin{tetelszoveg}
+\textbf{5.} Ismertesse a síkbeli négycsomópontos végeselem leírását és a merevségi mátrix számításának főbb lépéseit.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Síkbeli feladatok: feltételezések; sík feszültség / sík alakváltozás, Voigt-jelölés, \(\vc\sigma=\mx D\vc\varepsilon\). (3 perc)
+  \item Az elem: 4 csomópont, \(u,v\) \(\to\) 8 DoF; \(\vc U\), \(\vc F\). (1 perc)
+  \item Geometria: lokális \((\xi,\eta)\) koordináták, leképezés \(x=\sum N_ix_i\), \(y=\sum N_iy_i\), bilineáris formafüggvények; konvexitás. (3 perc)
+  \item Izoparametrikus elem: \(\vc u=\mx N\vc U\); alakváltozás \(\vc\varepsilon=\mx B\vc U\), láncszabály, Jacobi-mátrix; feszültség \(\vc\sigma=\mx D\mx B\vc U\). (4 perc)
+  \item Merevségi mátrix: \(U=\frac12\vc U\T\mx K\vc U\), \(\mx K=\int\!\!\int\mx B\T\mx D\mx B\,t\det\mx J\dd\xi\dd\eta\) (\(8\times8\)), Gauss-kvadratúra;
+        példa: téglalap elem \(\mx J\), \(\mx B\). (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Síkbeli rugalmasságtani feladatok}
+% ---------------------------------------------------------------------
+\textbf{Feltételezések} (EA08/5): a végeselemes modell a test síkmetszetét írja le egy síkidommal; az elem síkjában
+síkbeli elmozdulást feltételezünk, \(\vc u(x,y)=[u(x,y)\ v(x,y)]\T\); az elem síkidom marad a deformációt követően is;
+a síkbeli leírásnál csak az elem síkjába eső mennyiségekkel foglalkozunk (\(\sigma_x,\sigma_y,\tau_{xy}\);
+\(\varepsilon_x,\varepsilon_y,\gamma_{xy}\)).
+
+\textbf{Vektoros (Voigt-) jelölés} (EA08/8): \(\vc\sigma=[\sigma_x\ \sigma_y\ \tau_{xy}]\T\),
+\(\vc\varepsilon=[\varepsilon_x\ \varepsilon_y\ \gamma_{xy}]\T\) (nem \(\gamma_{xy}/2\), hanem \(\gamma_{xy}\) szerepel);
+a Hooke-törvény mátrixosan \(\vc\sigma=\mx D\vc\varepsilon\).
+
+\smallskip
+\noindent\begin{minipage}[t]{0.465\textwidth}
+\textbf{I. Sík feszültség} (plane stress, EA08/9--10): \(\sigma_z=\tau_{xz}=\tau_{yz}=0\) (ebből
+\(\gamma_{xz}=\gamma_{yz}=0\), \(\varepsilon_z=-\frac{\nu}{1-\nu}(\varepsilon_x+\varepsilon_y)\)).
+Alkalmazás: lapos, vékony, lemezszerű alkatrészek, a síkra merőleges terhelés nélkül.
+\[
+\mx D^{SF}=\frac{E}{1-\nu^2}\begin{bmatrix}1&\nu&0\\ \nu&1&0\\0&0&\frac{1-\nu}{2}\end{bmatrix}
+\]
+\centering\includegraphics[width=0.58\linewidth]{img/ea08_sikfesz.png}
+\end{minipage}\hfill{\color{megjc!40}\vrule width 0.6pt}\hfill
+\begin{minipage}[t]{0.465\textwidth}
+\textbf{II. Sík alakváltozás} (plane strain, EA08/11--12): \(\varepsilon_z=\gamma_{xz}=\gamma_{yz}=0\) (ebből
+\(\tau_{xz}=\tau_{yz}=0\), \(\sigma_z=\nu(\sigma_x+\sigma_y)\)). Alkalmazás: hosszú, vékony, két végén
+befogott alkatrészek.
+\[
+\mx D^{SA}=\frac{E}{(1+\nu)(1-2\nu)}\begin{bmatrix}1-\nu&\nu&0\\ \nu&1-\nu&0\\0&0&\frac{1-2\nu}{2}\end{bmatrix}
+\]
+\centering\includegraphics[width=0.38\linewidth]{img/ea08_sikalak.png}
+\end{minipage}
+\smallskip
+
+\smallskip
+(III.\ tengelyszimmetrikus eset: hengerkoordináta-rendszer, \(\vc\sigma=\mx D^{AXY}\vc\varepsilon\), EA08/13.)
+Az alakváltozási energiasűrűség \(u=\frac12\mx\sigma:\mx\varepsilon=\frac12(\sigma_x\varepsilon_x+\sigma_y\varepsilon_y+\tau_{xy}\gamma_{xy})
+=\frac12\vc\sigma\T\vc\varepsilon\) mindkét esetben csak a síkbeli komponensektől függ \(\to\) ebből származik a
+merevségi mátrix (EA08/14).
+
+% ---------------------------------------------------------------------
+\subsection{A négycsomópontos négyszögelem}
+% ---------------------------------------------------------------------
+A geometriát négyszög elemekkel közelítjük (diszkretizáció, EA08/20). Minden csomópontban \(u,v\) elmozdulás,
+összesen \(4\times2=8\) DoF (EA08/21; a háromcsomópontos háromszögelemnél \(3\times2=6\)):
+\[
+\vc U=[u_1\ v_1\ u_2\ v_2\ u_3\ v_3\ u_4\ v_4]\T,\qquad
+\vc F=[F_{1x}\ F_{1y}\ F_{2x}\ F_{2y}\ F_{3x}\ F_{3y}\ F_{4x}\ F_{4y}]\T .
+\]
+\begin{figure}[H]
+\centering
+\dia[0.6\textwidth]{img/ea08_quad.png}
+\caption{A négycsomópontos négyszögelem csomóponti elmozdulásai és erői (EA08/21).}
+\end{figure}
+
+\paragraph{1. Geometria leírása} (EA08/23--30). A csomópontok koordinátái a szerkezet \((x,y)\)
+koordináta-rendszerében adottak; az elemhez lokális \((\xi,\eta)\) koordináta-rendszert rendelünk, amelyben az elem a
+\([-1,1]\times[-1,1]\) négyzet. A csomópontok számozása mindig az óramutató járásával ellentétes.
+\begin{figure}[H]
+\centering
+\dia[0.55\textwidth]{img/ea08_lekep.png}
+\caption{Az elem leképezése a lokális (természetes) koordináta-rendszerbe (EA08/23).}
+\end{figure}
+\noindent A két konfiguráció közötti függvénykapcsolat (geometria leképezése):
+\begin{fontos}[Geometriai leképezés és bilineáris formafüggvények (EA08/24)]
+\[
+x=\sum_{i=1}^4N_i(\xi,\eta)\,x_i,\qquad y=\sum_{i=1}^4N_i(\xi,\eta)\,y_i,
+\]
+\[
+N_1=\tfrac14(1-\xi)(1-\eta),\quad N_2=\tfrac14(1+\xi)(1-\eta),\quad N_3=\tfrac14(1+\xi)(1+\eta),\quad N_4=\tfrac14(1-\xi)(1+\eta).
+\]
+\end{fontos}
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\(N_i\) az \(i\)-edik csomópontban 1, minden más csomópontban 0 (pl.\ \(N_1=\frac14(1-\xi-\eta+\xi\eta)\)); az élek
+mentén lineáris (,,bilineáris'' függvény, EA08/25). Ahhoz, hogy a leképezés egyértelmű legyen, a négyszögelem
+szögei \(180^\circ\)-nál kisebbek kell legyenek: \textbf{konvex} négyszögelem (EA08/30; a jobb oldali ábrán egy
+nem konvex elem leképezése ,,átfordul'').
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea08_n1.png}\\[-1mm]{\footnotesize \(N_1\) (EA08/25)}\\[1mm]
+\includegraphics[width=0.62\linewidth]{img/ea08_konkav.png}\\[-1mm]{\footnotesize nem egyértelmű leképezés (EA08/30)}
+\end{minipage}
+
+\paragraph{2. Elmozdulásmező -- izoparametrikus elem} (EA08/32--34). Az elmozdulásmezőt (a mezőváltozót)
+\emph{ugyanazzal} az interpolációval (megegyező formafüggvényekkel) közelítjük, mint a geometriát:
+\[
+u(\xi,\eta)=\sum_{i=1}^4N_iu_i,\quad v(\xi,\eta)=\sum_{i=1}^4N_iv_i;
+\]
+\[
+\vc u(\xi,\eta)=\mx N(\xi,\eta)\vc U,\quad
+\mx N=\begin{bmatrix}N_1&0&N_2&0&N_3&0&N_4&0\\0&N_1&0&N_2&0&N_3&0&N_4\end{bmatrix}
+\]
+(\(\mx N\) a formafüggvény-mátrix).
+
+\paragraph{3. Alakváltozási mező} (EA08/36--46). A geometriai egyenlet síkkomponensei:
+\(\varepsilon_x=\frac{\partial u}{\partial x}\), \(\varepsilon_y=\frac{\partial v}{\partial y}\),
+\(\gamma_{xy}=\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\). Visszaírva az interpolációt (csak
+\(N_i\) függvénye \(x,y\)-nak):
+\[
+\vc\varepsilon(x,y)=\mx B(\xi,\eta)\vc U,\qquad
+\mx B=\begin{bmatrix}
+\frac{\partial N_1}{\partial x}&0&\frac{\partial N_2}{\partial x}&0&\frac{\partial N_3}{\partial x}&0&\frac{\partial N_4}{\partial x}&0\\
+0&\frac{\partial N_1}{\partial y}&0&\frac{\partial N_2}{\partial y}&0&\frac{\partial N_3}{\partial y}&0&\frac{\partial N_4}{\partial y}\\
+\frac{\partial N_1}{\partial y}&\frac{\partial N_1}{\partial x}&\frac{\partial N_2}{\partial y}&\frac{\partial N_2}{\partial x}&
+\frac{\partial N_3}{\partial y}&\frac{\partial N_3}{\partial x}&\frac{\partial N_4}{\partial y}&\frac{\partial N_4}{\partial x}
+\end{bmatrix}
+\]
+(alakváltozás--elmozdulás mátrix, \(3\times8\)). Gond: \(N_i\) a \((\xi,\eta)\)-nak ismert függvénye, nem
+\((x,y)\)-nak. \textbf{Láncszabály}:
+\[
+\begin{bmatrix}\frac{\partial N_i}{\partial\xi}\\[1mm]\frac{\partial N_i}{\partial\eta}\end{bmatrix}
+=\underbrace{\begin{bmatrix}\frac{\partial x}{\partial\xi}&\frac{\partial y}{\partial\xi}\\[1mm]
+\frac{\partial x}{\partial\eta}&\frac{\partial y}{\partial\eta}\end{bmatrix}}_{\mx J}
+\begin{bmatrix}\frac{\partial N_i}{\partial x}\\[1mm]\frac{\partial N_i}{\partial y}\end{bmatrix}
+\quad\Longrightarrow\quad
+\begin{bmatrix}\frac{\partial N_i}{\partial x}\\[1mm]\frac{\partial N_i}{\partial y}\end{bmatrix}
+=\mx J^{-1}\begin{bmatrix}\frac{\partial N_i}{\partial\xi}\\[1mm]\frac{\partial N_i}{\partial\eta}\end{bmatrix}.
+\]
+\(\mx J\) a geometriai leképezés \textbf{Jacobi-mátrixa}. \(\mx J^{-1}\) közvetlen felírásához a
+\(\xi(x,y)\), \(\eta(x,y)\) inverz leképezés kellene -- ez minden elemre körülményes és hosszú; \(\mx J\) elemei viszont
+könnyen számolhatók (EA08/42--44):
+\[
+\frac{\partial x}{\partial\xi}=\sum_{i=1}^4\frac{\partial N_i}{\partial\xi}x_i,\quad
+\frac{\partial x}{\partial\eta}=\sum_{i=1}^4\frac{\partial N_i}{\partial\eta}x_i,\quad
+\frac{\partial y}{\partial\xi}=\sum_{i=1}^4\frac{\partial N_i}{\partial\xi}y_i,\quad
+\frac{\partial y}{\partial\eta}=\sum_{i=1}^4\frac{\partial N_i}{\partial\eta}y_i,
+\]
+ahol \(\frac{\partial N_1}{\partial\xi}=\frac{\eta-1}4\), \(\frac{\partial N_1}{\partial\eta}=\frac{\xi-1}4\),
+\(\frac{\partial N_2}{\partial\xi}=\frac{1-\eta}4\), \(\frac{\partial N_2}{\partial\eta}=\frac{-\xi-1}4\),
+\(\frac{\partial N_3}{\partial\xi}=\frac{\eta+1}4\), \(\frac{\partial N_3}{\partial\eta}=\frac{\xi+1}4\),
+\(\frac{\partial N_4}{\partial\xi}=\frac{-\eta-1}4\), \(\frac{\partial N_4}{\partial\eta}=\frac{1-\xi}4\) (EA08/45).
+
+\begin{fontos}[A \(\mx B(\xi,\eta)\) felírásának lépései (EA08/46)]
+Bemenet: csomóponti koordináták \((x_i,y_i)\), formafüggvények \(N_i(\xi,\eta)\).
+(1) \(\mx J\) felírása a formafüggvények deriváltjaiból; (2) \(\mx J^{-1}\) (invertálás);
+(3) \(\partial N_i/\partial x\), \(\partial N_i/\partial y\) a láncszabállyal; (4) \(\mx B(\xi,\eta)\) összeállítása.
+\end{fontos}
+
+\paragraph{4. Feszültségmező} (EA09/11): Hooke-törvény: \(\vc\sigma=\mx D\vc\varepsilon=\mx D\mx B\vc U\)
+(\(\mx D=\mx D^{SF}\) sík feszültségnél, \(\mx D^{SA}\) sík alakváltozásnál).
+
+% ---------------------------------------------------------------------
+\subsection{A merevségi mátrix számítása}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.6\textwidth}
+Térfogategységre jutó alakváltozási energiasűrűség (EA09/13):
+\(u=\frac12\vc\sigma\T\vc\varepsilon=\frac12(\mx D\mx B\vc U)\T\mx B\vc U=\frac12\vc U\T\mx B\T\mx D\mx B\vc U\)
+(\(\mx D\) szimmetrikus). A teljes térfogatra, \(t\) lemezvastagsággal (plane stress/strain thickness,
+felhasználói adat, EA09/14): \(U=\int_{(V)}u\dd V=\int_{(x)}\int_{(y)}u\,t\dd y\dd x\). Áttérés a lokális
+koordináta-rendszerre (EA09/15): \(\mathrm dx\,\mathrm dy=\det\mx J\,\mathrm d\xi\,\mathrm d\eta\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea09_vastag.png}\\{\footnotesize EA09/14}
+\end{minipage}
+\[
+U=\frac12\int_{-1}^{+1}\!\!\int_{-1}^{+1}\vc U\T\mx B\T\mx D\mx B\vc U\,t\det\mx J\dd\xi\dd\eta
+=\frac12\vc U\T\Bigl(\int_{-1}^{+1}\!\!\int_{-1}^{+1}\mx B\T\mx D\mx B\,t\det\mx J\dd\xi\dd\eta\Bigr)\vc U
+=\frac12\vc U\T\mx K\vc U .
+\]
+\begin{fontos}[A négycsomópontos elem merevségi mátrixa (EA09/16--17)]
+\[
+\underset{(8\times8)}{\mx K}=\int_{-1}^{+1}\!\!\int_{-1}^{+1}\mx B\T(\xi,\eta)\,\mx D\,\mx B(\xi,\eta)\;t\,\det\mx J\dd\xi\dd\eta
+\]
+8 szabadsági fok \(\to\) \(8\times8\)-as mátrix. Az elemen belül \(\mx J\) (és \(\mx B\)) változik (\(\mx J^{-1}\) miatt
+\(\mx B\) racionális törtfüggvény), így az integrálás \textbf{nem végezhető el közvetlenül} \(\to\) numerikus integrálás:
+\textbf{Gauss-kvadratúra} (\ref{sec:t6}.\ tétel; \(2\times2\) Gauss-pont).
+\end{fontos}
+A megoszló terhelést az adott élhez csatlakozó csomóponti terhelésekké kell konvertálni (\(\vc F_p\), EA09/19); majd
+a globális \(\mx K\) összeállítása, peremfeltételek, \(\tilde{\mx K}\tilde{\vc U}=\tilde{\vc F}\) megoldása, leszűkítés
+az elemekre és \(\vc\sigma=\mx D\mx B\vc U\) -- ugyanúgy, mint rúdszerkezeteknél (EA09/37--49: kételemes L-alakú
+tárcsa, kézi számítás vs ANSYS).
+
+% ---------------------------------------------------------------------
+\subsection{Példa: téglalap alakú elem \(\mx J\) és \(\mx B\) mátrixa}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.62\textwidth}
+Csomópontok (EA08/47--51): \((x_1,y_1)=(0,0)\), \((x_2,y_2)=(a,0)\), \((x_3,y_3)=(a,b)\), \((x_4,y_4)=(0,b)\).\\[1mm]
+\textbf{1) \(\mx J\)}: \(\frac{\partial x}{\partial\xi}=\frac{1-\eta}4a+\frac{1+\eta}4a=\frac a2\),
+\(\frac{\partial y}{\partial\xi}=0\), \(\frac{\partial x}{\partial\eta}=0\),
+\(\frac{\partial y}{\partial\eta}=\frac{1+\xi}4b+\frac{1-\xi}4b=\frac b2\):
+\[
+\mx J=\begin{bmatrix}a/2&0\\0&b/2\end{bmatrix},\quad \det\mx J=\frac{ab}4,\quad
+\mx J^{-1}=\begin{bmatrix}2/a&0\\0&2/b\end{bmatrix}
+\]
+(\(\det\mx J\) = a valódi és a lokális terület aránya: \(ab/4\)\sajatjel).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.34\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea08_teglalap.png}\\{\footnotesize EA08/47}
+\end{minipage}
+
+\noindent\textbf{2--3)} \(\frac{\partial N_i}{\partial x}=\frac2a\frac{\partial N_i}{\partial\xi}\),
+\(\frac{\partial N_i}{\partial y}=\frac2b\frac{\partial N_i}{\partial\eta}\), pl.\
+\(\frac{\partial N_1}{\partial x}=\frac{-1+\eta}{2a}\), \(\frac{\partial N_1}{\partial y}=\frac{-1+\xi}{2b}\).
+\textbf{4)} \(\mx B(\xi,\eta)\):
+\[
+\mx B=\begin{bmatrix}
+\frac{-1+\eta}{2a}&0&\frac{1-\eta}{2a}&0&\frac{1+\eta}{2a}&0&\frac{-1-\eta}{2a}&0\\[1mm]
+0&\frac{-1+\xi}{2b}&0&\frac{-1-\xi}{2b}&0&\frac{1+\xi}{2b}&0&\frac{1-\xi}{2b}\\[1mm]
+\frac{-1+\xi}{2b}&\frac{-1+\eta}{2a}&\frac{-1-\xi}{2b}&\frac{1-\eta}{2a}&\frac{1+\xi}{2b}&\frac{1+\eta}{2a}&\frac{1-\xi}{2b}&\frac{-1-\eta}{2a}
+\end{bmatrix}.
+\]
+A \(\mx B\) mátrix függ a csomópontok koordinátájától és a lokális koordinátáktól -- nincs ,,automatikus'' képlet.
+Ezzel \(\mx K=\int\!\!\int\mx B\T\mx D\mx B\,t\,\frac{ab}4\dd\xi\dd\eta\).
+
+\forras{EA08/5--14 (síkbeli feladatok), EA08/18--51 (geometria, elmozdulás- és alakváltozási mező, példa),
+EA09/11--19 (feszültség, merevségi mátrix, terhelések).}

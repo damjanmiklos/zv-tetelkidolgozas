@@ -1,0 +1,277 @@
+% =====================================================================
+%  4. TÉTEL – PID szabályozó; tervezés pólus-zérus kiejtéssel
+% =====================================================================
+\clearpage
+\section{A PID szabályozó és a pólus-zérus kiejtésen alapuló tervezés}
+\label{sec:t4}
+\markboth{4.\ PID szabályozó, pólus-zérus kiejtés}{}
+
+\begin{tetelszoveg}
+\textbf{4.} Ismertesse arányos-integráló-deriváló (PID) szabályozó egyenletét idő és frekvencia tartományban!
+Mutassa be a szabályozó tagok szerepét, illetve a pólus-zérus kiejtésen alapuló szabályozótervezés menetét!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Időtartomány: \(u(t)=Pe+I\!\int e+D\dot e\) (jelen -- múlt -- jövő). (1 perc)
+  \item Frekvenciatartomány: párhuzamos és időállandós alak (\(T_I=P/I\), \(T_D=D/P\)), megvalósítható D tag,
+        soros PI--PD. (3 perc)
+  \item A tagok szerepe: P (gyorsít, csökkenti a hibát), I (nullázza a maradó hibát, fáziskésés), D (csillapít,
+        fázissiettet, zajérzékeny). Ugrásválaszok. (4 perc)
+  \item Tervezés előírt fázistartalékra: \(\varphi_t=\pi+\varphi(\omega_c)\to\omega_c\), \(|\Wo(j\omega_c)|=1\to P\). (2 perc)
+  \item \textbf{Pólus-zérus kiejtés} lépései (PI, PD, PID, komplex pólusok), visszaszámolás, példa (GY6). Korlát:
+        instabil pólust tilos kiejteni. (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A PID szabályozó egyenlete idő- és frekvenciatartományban}
+% ---------------------------------------------------------------------
+\begin{fontos}[A PID szabályozó egyenlete]
+Időtartományban:\quad \(u(t)=P\,e(t)+I\displaystyle\int_0^t e(\tau)\,\dd\tau+D\,\frac{\dd e(t)}{\dd t}\)
+
+\smallskip
+Párhuzamos alak:\quad \(\Wc(s)=\dfrac{U(s)}{E(s)}=P+\dfrac Is+Ds\);\qquad
+időállandós alak (\(T_I=P/I\), \(T_D=D/P\)):\quad \(\Wc(s)=P\Bigl(1+\dfrac{1}{T_Is}+T_Ds\Bigr)\).
+
+\smallskip
+Megvalósítható PID (\(T_D'\ll T_D\), tipikusan \(T_D'=0{,}1T_D\)):\quad \(\Wc=P\Bigl[1+\dfrac{1}{T_Is}+\dfrac{T_Ds}{1+T_D's}\Bigr]\).
+
+\smallskip
+Soros PI--PD:\quad \(\Wc=k_p\,\dfrac{1+s\tau_i}{s\tau_i}\cdot\dfrac{1+s\tau_d}{1+s\tau_d'}\).
+
+\smallskip
+Frekvenciatartományban (\(s\to j\omega\)):\quad \(\Wc(j\omega)=P+j\Bigl(D\omega-\dfrac{I}{\omega}\Bigr)\)
+(Bode-diagram: \ref{fig:t4_bode_pid}.\ ábra).
+\end{fontos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \draw[->] (0,0) -- (8.2,0) node[right]{$t$};
+  \draw[->] (0,-0.9) -- (0,2.6) node[above]{$e(t)$};
+  % e(t) = 2.0*exp(-0.35x)*cos(1.25x)+... simple decaying oscillation
+  \fill[tealc!25, domain=0:5, samples=120, variable=\x]
+     (0,0) -- plot ({\x},{2.2*exp(-0.45*\x)*cos(1.1*\x r)}) -- (5,0) -- cycle;
+  \draw[thick, plotA, domain=0:7.8, samples=160, variable=\x]
+     plot ({\x},{2.2*exp(-0.45*\x)*cos(1.1*\x r)});
+  % current time t=5
+  \pgfmathsetmacro{\ey}{2.2*exp(-0.45*5)*cos(1.1*5 r)}
+  \pgfmathsetmacro{\de}{2.2*exp(-0.45*5)*(-0.45*cos(1.1*5 r)-1.1*sin(1.1*5 r))}
+  \draw[dashed] (5,-0.9) -- (5,2.3);
+  \fill[megjc] (5,\ey) circle (2pt);
+  \draw[->, very thick, red!75!black] (5,\ey) -- ({5+1.3},{\ey+1.3*\de});
+  \node[tealc!70!black, font=\small\bfseries] at (1.4,0.55) {I};
+  \node[megjc, font=\small\bfseries, above] at (5,\ey+0.12) {P};
+  \node[red!75!black, font=\small\bfseries] at (6.6,{\ey+1.3*\de+0.25}) {D};
+  \draw[<->] (0,-1.25) -- node[below]{múlt} (5,-1.25);
+  \draw[->] (5,-1.25) -- node[below]{jövő} (7.6,-1.25);
+  \node[below] at (5,-1.6) {jelen ($t$)};
+\end{tikzpicture}
+\caption{A PID tagjai: I -- a múltbeli hiba területe, P -- a jelenlegi hiba, D -- a hiba változásának iránya (EA3 1.\ o.).}
+\label{fig:t4_mjj}
+\end{figure}
+
+\paragraph{Az ideális D tag nem valósítható meg:} egységugrás hibára \(u=D\delta(t)\) (a számláló fokszáma nagyobb).
+A \(\frac{Ds}{1+T_D's}\) tag ugrásválasza \(\frac{D}{T_D'}e^{-t/T_D'}\), a görbe alatti terület ugyanúgy \(D\).
+Részalakok: PI \(P\frac{1+T_Is}{T_Is}\); megvalósítható PD \(\approx P\frac{1+sT_D}{1+sT_D'}\).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, >=stealth]
+  \foreach \xs/\name in {0/P, 3.7/I, 7.4/{D (ideális)}, 11.1/{D (megvalósítható)}} {
+    \draw[->] (\xs-0.2,0) -- (\xs+2.9,0) node[below left]{$t$};
+    \draw[->] (\xs,-0.2) -- (\xs,2.3) node[left]{$u$};
+    \node[font=\small\bfseries] at (\xs+1.4,2.55) {\name};
+  }
+  \draw[very thick, red!75!black] (-0.2,0) -- (0,0) -- (0,1.3) -- (2.7,1.3);
+  \node[left] at (0,1.3) {$P$};
+  \draw[very thick, red!75!black] (3.5,0) -- (3.7,0) -- (6.4,2.1);
+  \draw[dashed] (5.0,0) node[below]{$1/I$} -- (5.0,1.01) -- (3.7,1.01) node[left]{$1$};
+  \draw[very thick, red!75!black] (7.2,0) -- (10.2,0);
+  \draw[->, very thick, red!75!black] (7.4,0) -- (7.4,2.1) node[right]{$D\delta(t)$};
+  \fill[red!20] (11.1,0) -- plot[domain=0:2.7, samples=60, variable=\x] ({11.1+\x},{1.9*exp(-\x/0.45)}) -- (13.8,0) -- cycle;
+  \draw[very thick, red!75!black] (10.9,0) -- (11.1,0) -- (11.1,1.9);
+  \draw[very thick, red!75!black, domain=0:2.7, samples=60, variable=\x] plot ({11.1+\x},{1.9*exp(-\x/0.45)});
+  \node[left] at (11.1,1.9) {$\frac{D}{T_D'}$};
+  \node[font=\scriptsize] at (12.5,0.9) {terület $=D$};
+  \draw (13.35,0.08) -- (13.35,-0.08) node[below, font=\scriptsize]{$\approx5T_D'$};
+\end{tikzpicture}
+\caption{A PID alaptagok ugrásválasza (EA3 2--3.\ o.).}
+\label{fig:t4_ugras}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=6mm, xlabels at=edge bottom, xticklabels at=edge bottom},
+  width=0.75\textwidth, height=3.8cm, xmode=log, xmin=0.01, xmax=1000, grid=both, grid style={gray!20},
+  xlabel={$\omega$ [rad/s]}]
+\nextgroupplot[ylabel={$B$ [dB]}, ymin=-5, ymax=45,
+   legend style={font=\scriptsize, at={(0.98,0.05)}, anchor=south east}]
+  \addplot[plotA, thick, domain=-2:3, samples=200]
+     ({10^x},{10*log10( (1-10*10^(2*x))^2 + (10*10^x)^2 ) - 20*log10(10*10^x)});
+  \addplot[plotB, thick, dashed, domain=-2:3, samples=200]
+     ({10^x},{10*log10( (1-11*10^(2*x))^2 + (10.1*10^x)^2 ) - 20*log10(10*10^x) - 10*log10(1+0.01*10^(2*x))});
+  \legend{ideális PID, megvalósítható ($T_D'=0{,}1$)}
+  \draw[dashed, gray] (axis cs:0.1,-5) -- (axis cs:0.1,45);
+  \draw[dashed, gray] (axis cs:1,-5) -- (axis cs:1,45);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:0.012,23) {$-20$ dB/dek (I)};
+  \node[font=\scriptsize] at (axis cs:0.32,3) {$\approx P$};
+  \node[font=\scriptsize, anchor=south east] at (axis cs:60,30) {$+20$ dB/dek (D)};
+\nextgroupplot[ylabel={$\varphi$ [$^\circ$]}, ymin=-95, ymax=95, ytick={-90,-45,0,45,90}]
+  \addplot[plotA, thick, domain=-2:3, samples=200] ({10^x},{atan2(10*10^x, 1-10*10^(2*x)) - 90});
+  \addplot[plotB, thick, dashed, domain=-2:3, samples=200]
+     ({10^x},{atan2(10.1*10^x, 1-11*10^(2*x)) - 90 - atan(0.1*10^x)});
+  \node[font=\scriptsize, anchor=west] at (axis cs:0.012,-75) {fáziskésés (I)};
+  \node[font=\scriptsize, anchor=north] at (axis cs:100,80) {fázissiettetés (D)};
+\end{groupplot}
+\end{tikzpicture}
+\caption{A PID szabályozó Bode-diagramja (\(P=1\), \(T_I=10\) s, \(T_D=1\) s). Kis frekvencián az I tag dominál
+(\(-20\) dB/dek, \(-90^\circ\)), középen \(\approx P\), nagy frekvencián a D tag (\(+20\) dB/dek, \(+90^\circ\)). A megvalósítható
+változat erősítése \(\omega>1/T_D'\) felett nem nő tovább. (Saját ábra.)\sajatjel{}}
+\label{fig:t4_bode_pid}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{A szabályozó tagok szerepe}
+% ---------------------------------------------------------------------
+\begin{itemize}
+  \item \textbf{P (jelen)}: a hibával arányos beavatkozás. \(P\uparrow\): \textbf{gyorsít} és \textbf{csökkenti} a maradó
+        hibát, de nem szünteti meg (\ref{sec:t1}.\ tétel). Ára: nagy \(u(0)\), magasabb rendű szakasznál lengés, instabilitás.
+        A Bode-diagramon az amplitúdót \(20\lg P\)-vel tolja (a fázist nem), így \(\omega_c\)-t mozgatja.
+  \item \textbf{I (múlt)}: amíg van hiba, a beavatkozás nő \(\Rightarrow\) \textbf{megszünteti a maradó hibát} konstans
+        alapjelre és zavarásra. Ára: \(-90^\circ\) fáziskésés, csökkenti \(\varphi_t\)-t, \textbf{lassít, lengést okoz}.
+        Ezért PI-t használunk.
+  \item \textbf{D (jövő)}: a hiba változására reagál, \textbf{csillapít}, \(+90^\circ\) fázissiettetés (növeli \(\varphi_t\)-t;
+        az inverz inga csak PD-vel stabilizálható). Pozíciószabályozásnál (\(\Wp=\frac{A}{s(1+sT)}\), \(\Wc=P+Ds\))
+        \(\zeta=\frac{1+AD}{2\sqrt{APT}}\): \(D\uparrow\Rightarrow\zeta\uparrow\), kisebb túllövés, így \(P\) tovább növelhető.
+        Ára: ideálisan nem valósítható meg, \textbf{felerősíti a mérési zajt}; konstans hibára nem reagál, ezért önmagában nem használjuk.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth, height=4.6cm, xmin=0, xmax=6, ymin=0, ymax=1.55,
+  xlabel={$t$ [s]}, ylabel={$y(t)/r_0$}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.98,0.04)}, anchor=south east}]
+  \addplot[plotA, thick, domain=0:6, samples=300]
+    {1-exp(-0.5*x)*(cos(deg(sqrt(3.75)*x))+2/sqrt(3.75)*(0.25)*sin(deg(sqrt(3.75)*x)))};
+  \addplot[plotB, thick, domain=0:6, samples=300]
+    {1-exp(-1*x)*(cos(deg(sqrt(3)*x))+2/sqrt(3)*(0.5-0.5)*sin(deg(sqrt(3)*x)))};
+  \addplot[plotC, thick, domain=0:6, samples=300]
+    {1-exp(-1.5*x)*(cos(deg(sqrt(1.75)*x))+2/sqrt(1.75)*(0.75-1)*sin(deg(sqrt(1.75)*x)))};
+  \addplot[black, dashed, domain=0:6] {1};
+  \legend{{$D=0$ ($\zeta=0{,}25$, $\Delta y=44\%$)}, {$D=1$ ($\zeta=0{,}5$, $\Delta y=19\%$)}, {$D=2$ ($\zeta=0{,}75$, $\Delta y=8\%$)}}
+\end{axis}
+\end{tikzpicture}
+\caption{A D tag csillapító hatása: pozíciószabályozás PD-vel, \(A=1\), \(T=1\) s, \(P=4\). Azonos \(P\) mellett nagyobb \(D\) kisebb túllövést ad. (Saját számpélda és ábra.)\sajatjel{}}
+\label{fig:t4_PD}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Szabályozótervezés előírt fázistartalékra}
+% ---------------------------------------------------------------------
+\begin{fontos}[Tervezés adott \(\varphi_t\)-re (ajánlott \(45^\circ\)--\(75^\circ\), tipikusan \(60^\circ\))]
+\begin{enumerate}[leftmargin=*]
+  \item \(\omega_c\) a \(\varphi_t=\pi+\varphi(\omega_c)\) egyenletből (integrátor: \(-\frac\pi2\), pólus: \(-\arctg(\omega T)\));
+  \item \(P\) a \(|\Wo(j\omega_c)|=1\) egyenletből; majd \(I=P/T_I\), \(D=PT_D\).
+\end{enumerate}
+\end{fontos}
+\noindent Kapcsolat a túllövéssel (\(\Wo=\frac{K}{s(1+sT)}\), EA5): nagyobb \(\varphi_t\) kisebb túllövést ad, pl.\
+\(\varphi_t\approx71^\circ\to1\%\), \(65^\circ\to5\%\), \(59^\circ\to10\%\), \(48^\circ\to20\%\).
+
+% ---------------------------------------------------------------------
+\subsection{A pólus-zérus kiejtésen alapuló tervezés}
+% ---------------------------------------------------------------------
+\textbf{Ötlet:} a szabályozó zérusait (\(1+sT_I\), \(1+sT_D\)) a szakasz \textbf{domináns} (legnagyobb időállandójú,
+leglassabb) pólusaira tesszük, így kiejtik egymást. \(\Wo\) egyszerű lesz (integrátor + gyors pólusok), a kör gyorsabb,
+és az integrátor nullázza a maradó hibát.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, pole/.style={cross out, draw, very thick, minimum size=7pt, inner sep=0pt},
+  zero/.style={circle, draw, very thick, minimum size=8pt, inner sep=0pt}]
+  \draw[->] (-7.4,0) -- (1.0,0) node[right]{Re};
+  \draw[->] (0,-1.2) -- (0,1.4) node[above]{Im};
+  % plant poles -1/T1=-0.1 (scaled), -1/T2=-1, -1/T3=-10 -> log-like positions
+  \node[pole, plotA] at (-0.7,0) {};  \node[below=3pt, plotA] at (-0.7,0) {$-\frac{1}{T_1}$};
+  \node[pole, plotA] at (-2.8,0) {};  \node[below=3pt, plotA] at (-2.8,0) {$-\frac{1}{T_2}$};
+  \node[pole, plotA] at (-6.6,0) {};  \node[below=3pt, plotA] at (-6.6,0) {$-\frac{1}{T_3}$};
+  \node[zero, plotB] at (-0.7,0) {};  \node[above=4pt, plotB] at (-0.7,0) {$-\frac{1}{\tau_i}$};
+  \node[zero, plotB] at (-2.8,0) {};  \node[above=4pt, plotB] at (-2.8,0) {$-\frac{1}{\tau_d}$};
+  \node[pole, plotB] at (0,0) {};  \node[above right=1pt, plotB] at (0,0) {$0$};
+  \node[pole, plotB] at (-4.9,0) {}; \node[above=4pt, plotB] at (-4.9,0) {$-\frac{1}{\tau_d'}$};
+  \node[font=\scriptsize, anchor=north east, plotA] at (-0.25,-0.95) {lassú (domináns) pólus};
+\end{tikzpicture}
+\caption{Pólus-zérus kiejtés soros PI--PD szabályozóval, \(\Wp=\frac{1}{(1+sT_1)(1+sT_2)(1+sT_3)}\), \(T_1>T_2>T_3\).
+\textcolor{plotA}{Kék}: a szakasz pólusai; \textcolor{plotB}{piros}: a szabályozó zérusai (\(\circ\)) és pólusai (\(\times\)).
+A két lassú pólust kiejtjük. (Saját ábra.)}
+\label{fig:t4_pz}
+\end{figure}
+
+\begin{fontos}[A pólus-zérus kiejtésen alapuló tervezés menete]
+\begin{enumerate}[leftmargin=*]
+  \item \(\Wp\) \textbf{időállandós alakra}: \(\frac{A}{(1+sT_1)(1+sT_2)\cdots}\), \(T_1>T_2>\dots\)
+  \item \textbf{Szabályozó választása}, kiejtés:
+    \begin{itemize}
+      \item \textbf{PI}: \(T_I:=T_1\);\quad \textbf{PD}: \(T_D:=T_1\), \(T_D'=0{,}1T_D\);
+      \item \textbf{PID, valós pólusok}: soros PI--PD, \(\tau_i:=T_1\), \(\tau_d:=T_2\), \(\tau_d'=0{,}1\tau_d\);
+      \item \textbf{PID, komplex póluspár} (\(\frac{A}{T^2s^2+2\zeta Ts+1}\)): a PID számlálóját (\(T_IT_Ds^2+T_Is+1\)) a nevezővel
+            összevetve \(T_I=2\zeta T\), \(T_D=\frac{T}{2\zeta}\).
+    \end{itemize}
+  \item \(\Wo=\Wc\Wp\Wv\) a kiejtésekkel (\(\frac{K}{s(\dots)}\) alak).
+  \item Előírt \(\varphi_t\): \(\omega_c\), majd \(|\Wo(j\omega_c)|=1\Rightarrow P\) (ill.\ \(k_p\)).
+  \item Soros PI--PD \(\to\) PID visszaszámolás (az együtthatók összevetéséből):
+        \(T_D'=\tau_d'\), \(T_I=\tau_i+\tau_d-T_D'\), \(T_D=\frac{\tau_i\tau_d}{T_I}-T_D'\), \(P=\frac{k_p}{\tau_i}T_I\), \(I=\frac{k_p}{\tau_i}\), \(D=PT_D\).
+  \item Korlát: \textbf{instabil pólust tilos kiejteni} (a kiejtés sosem pontos, és a zavarás felől a kör instabil marad).
+        Ha a szakasz is integrál, a kiejtés után két integrátor marad (\(\varphi_t=0\)): ilyenkor más módszer kell.
+\end{enumerate}
+\end{fontos}
+
+\noindent\textbf{Honnan jön az 5.\ lépés?} A két alak számlálóját és nevezőjét összevetjük (EA6 3--5.\ o.):
+\[
+k_p\,\frac{1+s(\tau_i+\tau_d)+s^2\tau_i\tau_d}{s\tau_i(1+s\tau_d')}\ \Longleftrightarrow\
+P\,\frac{1+s(T_I+T_D')+s^2T_I(T_D+T_D')}{sT_I(1+sT_D')} .
+\]
+\textbf{Miért tilos instabil pólust kiejteni?} Ha \(\Wp=\frac{1}{s-a}\) (\(a>0\)) és \(\Wc=P\frac{s-a}{s}\), akkor \(\Wo=\frac Ps\) stabilnak látszik,
+de a bemeneti zavarásra \(\frac{Y}{D}=\frac{\Wp}{1+\Wo}=\frac{s}{(s-a)(s+P)}\): az instabil pólus benne marad, a kimenet elszáll.\sajatjel{}
+
+\paragraph{Kidolgozott példa (GY6): PI szabályozó, \(\varphi_t=45^\circ\).}
+\(\Wp=\frac{1}{(1+10s)(1+s)}\), \(T_I:=T_1=10\) s:
+\[
+\Wo=\frac{1}{(1+10s)(1+s)}\cdot P\,\frac{1+10s}{10s}=\frac{P}{10}\cdot\frac{1}{s(1+s)},\qquad
+\varphi(\omega)=-\frac\pi2-\arctg\omega .
+\]
+\(\frac\pi4=\pi-\frac\pi2-\arctg\omega_c\Rightarrow\omega_c=1\) rad/s;\quad
+\(\frac{P}{10}\frac{1}{\omega_c\sqrt{1+\omega_c^2}}=1\Rightarrow P=10\sqrt2\approx14{,}1\), \(I=P/T_I=\sqrt2\).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=1 by 2, vertical sep=6mm, xlabels at=edge bottom, xticklabels at=edge bottom},
+  width=0.8\textwidth, height=3.9cm, xmode=log, xmin=0.01, xmax=100, grid=both, grid style={gray!20},
+  xlabel={$\omega$ [rad/s]}]
+\nextgroupplot[ylabel={$B$ [dB]}, ymin=-60, ymax=45, legend style={font=\scriptsize, at={(0.02,0.03)}, anchor=south west}]
+  \addplot[gray, thick, dashed, domain=-2:2, samples=150]
+     ({10^x},{20*log10(10*sqrt(2)) - 10*log10(1+100*10^(2*x)) - 10*log10(1+10^(2*x))});
+  \addplot[plotA, thick, domain=-2:2, samples=150]
+     ({10^x},{20*log10(sqrt(2)) - 20*x - 10*log10(1+10^(2*x))});
+  \legend{{$P\,\Wp$ (kiejtés nélkül)}, {$\Wo$ (PI, $T_I=10$)}}
+  \draw[dashed, megjc] (axis cs:1,-60) -- (axis cs:1,45);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:1,2) {$\omega_c=1$};
+\nextgroupplot[ylabel={$\varphi$ [$^\circ$]}, ymin=-200, ymax=5, ytick={-180,-135,-90,-45,0}]
+  \addplot[gray, thick, dashed, domain=-2:2, samples=150] ({10^x},{-atan(10*10^x)-atan(10^x)});
+  \addplot[plotA, thick, domain=-2:2, samples=150] ({10^x},{-90-atan(10^x)});
+  \addplot[black, dashed, domain=-2:2] ({10^x},{-180});
+  \draw[dashed, megjc] (axis cs:1,-200) -- (axis cs:1,5);
+  \draw[<->, thick, plotC] (axis cs:1,-180) -- (axis cs:1,-135) node[midway, left, font=\scriptsize]{$\varphi_t=45^\circ$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{GY6 1.\ példa: a kiejtés után \(\Wo=\frac{\sqrt2}{s(1+s)}\); \(\omega_c=1\) rad/s-nál a fázis \(-135^\circ\), \(\varphi_t=45^\circ\).}
+\label{fig:t4_gy6bode}
+\end{figure}
+
+\paragraph{Második példa (GY7): PID soros PI--PD-vel, \(\varphi_t=60^\circ\).} \(\Wp=\frac{1}{(1+10s)(1+s)(1+0{,}1s)}\),
+\(\tau_i=10\), \(\tau_d=1\) (ideális PD): \(\Wo=\frac{k_p}{10}\frac{1}{s(1+0{,}1s)}\Rightarrow\omega_c=\frac{10}{\sqrt3}\approx5{,}77\),
+\(k_p=\frac{200}{3}\approx66{,}7\); visszaszámolva \(T_I=11\), \(T_D=\frac{10}{11}\), \(P\approx73{,}3\), \(I\approx6{,}67\), \(D\approx66{,}7\).
+
+\paragraph{Ha a kiejtés után tiszta integrátor marad} (pl.\ DC motor PI áramszabályozása, \(\Wo=\frac{P}{L}\frac1s\)):
+\(\varphi_t\equiv90^\circ\), fázistartalékra nem lehet tervezni, \(P\)-t a beállási időből választjuk (\(\tilde T=L/P\)).
+\forras{EA3 1--5.\ o.; EA4 5.\ o.; EA5; EA6 1--5.\ o.; zh1 diák 25--42.; GY6; GY7.}

@@ -1,0 +1,186 @@
+% =====================================================================
+%  1. TÉTEL – Racionális ágens; az MI mérnöki céljai
+% =====================================================================
+\clearpage
+\section{A racionális ágens modellje, az MI mérnöki céljai}
+\label{sec:t1}
+\markboth{1.\ Racionális ágens}{}
+
+\begin{tetelszoveg}
+\textbf{1.} Ismertesse a racionális ágens modelljét! Mutassa be a mesterséges intelligencia alkalmazásának
+mérnöki céljait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item MI fogalma (EU AI HLEG definíció: érzékel -- értelmez -- következtet -- dönt), MI mint műszaki tudomány. (2 perc)
+  \item A mérnöki MI célja: \emph{racionálisan viselkedő ágens} létrehozása; miért így definiáljuk. (3 perc)
+  \item Ágens, racionális ágens, racionalitás; az ágens és környezete (ábra); ágens = architektúra + program. (4 perc)
+  \item A környezet tulajdonságai (6 dimenzió), bizonytalanság forrásai; példa: munkadarab-osztályozó robot. (3 perc)
+  \item A racionális cselekvés korlátai és az MI válaszai; miért jó az ágensmodell; gyártási alkalmazások. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Kiindulás: mi a mesterséges intelligencia?}
+% ---------------------------------------------------------------------
+Az emberi intelligencia összetett, problémamegoldásra irányuló képesség, amit csak relatívan tudunk mérni (IQ).
+Az MI egy elfogadott definíciója (EU AI HLEG 2019, E2/9): \emph{az MI-rendszerek emberek által tervezett szoftver-
+(és esetenként hardver-) rendszerek, amelyek egy összetett cél elérése érdekében a fizikai vagy digitális térben
+működnek; \textbf{érzékelik} környezetüket adatgyűjtés révén, \textbf{értelmezik} a begyűjtött (strukturált vagy
+strukturálatlan) adatokat, \textbf{következtetéseket} vonnak le a tudásból, majd \textbf{meghozzák} a cél
+eléréséhez szükséges legjobb cselekvésekre vonatkozó döntéseket.} Ez a definíció már maga is \emph{ágens}-szemléletű.
+
+Az MI tárgya (E2/10): célok eléréséhez használható információ gyűjtése, tárolása, feldolgozása és átadása
+(a sikeresen felhasznált információ = \textbf{tudás}); a tudás számítógépes megragadása, mozgósítása, gyarapítása.
+\begin{itemize}[nosep]
+  \item \textbf{MI mint természettudomány}: az intelligens mechanizmusok megértése, modellezése
+        (kreativitás, értelem, érzelem, felelősség, bizalom\dots).
+  \item \textbf{MI mint műszaki tudomány}: az ember észlelési, információfeldolgozási, beavatkozási és kommunikációs
+        képességeinek \emph{határait tágítani} (analógia: izomerő $\to$ hidraulikus prés), és számítógépre vinni
+        mindazt, ami automatizálható, mechanizálható. \textbf{A mérnöki MI ez utóbbi.}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{A mérnöki MI célja}
+% ---------------------------------------------------------------------
+\begin{fontos}[A mérnöki MI célja (E2/50)]
+\textbf{Adott területen racionálisan viselkedő ágens létrehozása}; leszűkítve: \textbf{ágensprogramok tervezése,
+készítése és működtetése}.\quad ,,A hiányos tudás hatékony felhasználása.'' (Hatvany József, 1983)
+\end{fontos}
+\textbf{Miért éppen így határozzuk meg a célt?} (E2/50)
+\begin{itemize}[nosep]
+  \item \textbf{nem önmagára utaló} (nem az ,,intelligencia'' fogalmával definiáljuk az intelligens rendszert);
+  \item \textbf{feladatra irányuló}, ezáltal befogadó (bármilyen módszer jó, ami a feladatot megoldja);
+  \item nem elég az elvi megoldás -- \textbf{működnie kell};
+  \item az eredmény \textbf{érzékelhető, mérhető, kiértékelhető};
+  \item az emberi intelligencia \textbf{kiterjesztése}, nem utánzása vagy kiváltása.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Az ágens és a racionális ágens}
+% ---------------------------------------------------------------------
+\begin{itemize}[nosep]
+  \item \textbf{Ágens}: érzékeli a környezetét, és akcióival módosítja azt (E2/51).
+  \item \textbf{Racionális ágens}: célja van, ill.\ bizonyos információi; adott helyzetben, figyelembe véve a célt és
+        az éppen rendelkezésre álló információit, \textbf{a lehető legjobbat teszi}.
+  \item \textbf{Racionalitás}: a kognitív képességek (következtetés, tervezés) a helyes cselekvés megtalálását
+        szolgálják. A tudás önmagában nem elég, \emph{mozgósítani} is kell tudni. Mindentudás nem várható el, de az
+        igen, hogy az ágens \textbf{információ megszerzésére törekedjen} (információszerző akció, tanulás).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{img/e2_d52_agens.png}
+\caption{Az ágens és környezete (E2/52). Az érzékelő az érzékelésekből az állapottörténetet frissíti; a kiértékelés
+(a célok/értékek alapján) \emph{hasznosságot} rendel az állapotokhoz; a döntéshozó -- előzetes ismeretek és
+tapasztalatok birtokában -- kiválasztja az akciót, amit a beavatkozó végrehajt. A teljesítményt a környezetből
+származó \emph{külső kritériumok} alapján értékeljük.}
+\label{fig:t1_agens}
+\end{figure}
+
+\paragraph{Az ágens struktúrája} (E2/54): \textbf{ágens = architektúra + program}.
+\begin{itemize}[nosep]
+  \item \textbf{architektúra}: hardver (érzékelők, beavatkozók); megköti az érzékelés és a cselekvés módozatait,
+        számítási korlátokat jelent;
+  \item \textbf{program}: az érzékeléshez (érzékelés-sorozathoz) akciót rendel; a tudást mozgósítania kell a cél
+        érdekében;
+  \item \textbf{környezet}: ebből adódnak a kiértékelés szempontjai; más ágensek is alkothatják.
+\end{itemize}
+
+\begin{sajat}[az ágensprogramok szokásos típusai (Russell--Norvig)]
+\small Egyre ,,okosabb'' programok: (1) \textbf{egyszerű reflexszerű} ágens (feltétel--akció szabályok, csak az
+aktuális érzékelés alapján); (2) \textbf{modellalapú} reflexszerű ágens (belső állapot = állapottörténet,
+részlegesen megfigyelhető környezethez); (3) \textbf{célorientált} ágens (keresés/tervezés a cél eléréséhez);
+(4) \textbf{hasznosságorientált} ágens (állapotokhoz hasznosságot rendel, a várható hasznosságot maximalizálja --
+ez felel meg az E2/52 ábra ,,kiértékelés/hasznosság'' blokkjának); bármelyik lehet \textbf{tanuló} ágens.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Az ágens környezete}
+% ---------------------------------------------------------------------
+A környezet tulajdonságai határozzák meg, milyen ágenstervezési módszer kell (E2/55):
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Tulajdonság} & \textbf{A kérdés} \\ \midrule
+teljesen / részlegesen megfigyelhető & Érzékeléskor megszerezhető-e minden, a helyes akcióhoz szükséges információ? \\
+determinisztikus / sztochasztikus & A következő állapotot egyértelműen meghatározza-e a pillanatnyi állapot és az akció? \\
+epizodikus / szekvenciális & Lehet-e időben elszigetelt döntéseket hozni? \\
+statikus / dinamikus & Változik-e a környezet, amíg az ágens dönt? \\
+diszkrét / folytonos & Csak korlátozott számú, jól meghatározott érzékelés/akció fordulhat elő? \\
+egy / több ágens & Cselekszik-e más ágens is a környezetben? \\ \bottomrule
+\end{tabularx}
+\end{center}
+\textbf{Bizonytalanság} lép fel, ha a környezet nem vagy csak részlegesen megfigyelhető, sztochasztikus, vagy
+több ágens cselekszik benne (E2/56).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.53\textwidth]{img/e2_d53_peldak.png}\hfill
+\includegraphics[width=0.45\textwidth]{img/e2_d56_korny.png}
+\caption{Ágenspéldák érzékeléseikkel, akcióikkal, céljaikkal és környezetükkel (balra, E2/53), illetve környezetük
+tulajdonságai (jobbra, E2/56).}
+\label{fig:t1_peldak}
+\end{figure}
+
+\paragraph{Példa: munkadarab-osztályozó robot.} \emph{Érzékelés}: változó intenzitású képpontok (kamera);
+\emph{akció}: munkadarabot vesz fel, ill.\ tesz be a megfelelő tárolóba; \emph{cél}: a munkadarabok megfelelő tárolóba
+helyezése; \emph{környezet}: futószalag/rázóasztal a munkadarabokkal. A környezet \emph{részlegesen megfigyelhető}
+(a kép nem mutat meg mindent), \emph{sztochasztikus} (a darabok helyzete véletlenszerű), \emph{epizodikus} (minden
+darab külön döntés), \emph{dinamikus} (a szalag mozog döntés közben), \emph{diszkrét} (véges számú osztály és akció).
+\(\Rightarrow\) Bizonytalan környezet, ezért pl.\ tanuló (képfelismerő) ágensprogram kell.
+
+% ---------------------------------------------------------------------
+\subsection{A racionális cselekvés korlátai és az MI válaszai}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[t]{0.47\textwidth}
+\textbf{Korlátok} (E2/57)
+\begin{itemize}[nosep,leftmargin=*]
+  \item információhiány
+  \item számítási erőforrás-korlát
+  \item szervezeti-fizikai korlátok
+  \item a tudás természetéből eredő korlátok (ellentmondás, inkonzisztencia, hiányos ismeretek)
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\textbf{Válaszok -- az MI eszköztára}
+\begin{itemize}[nosep,leftmargin=*]
+  \item heurisztikus keresés (\ref{sec:t2}.\ tétel)
+  \item ésszerű feltevéseken alapuló következtetés (\ref{sec:t3}., \ref{sec:t5}.)
+  \item valószínűségi modellek (\ref{sec:t6}.)
+  \item biztos és bizonytalan tudás megragadása
+  \item tanulás (\ref{sec:t8}.--\ref{sec:t10}.)
+  \item tervezés, mint a jövő kontrollálása
+\end{itemize}
+\end{minipage}
+\par\smallskip
+,,Rosszul strukturált'' feladatnál a lényeg a probléma, az ismeretek, azok reprezentációja és hatékony
+alkalmazása közötti megfeleltetés -- erre az LLM-ek egyre alkalmasabbnak tűnnek.
+
+\paragraph{Miért foglalkozunk ágensekkel?} (E2/58) Az ágensmodell
+\textbf{feladatorientált} (teljesítménye mérhető külső kritériumokkal), \textbf{egyesítő} (mindegy, hogyan van
+megvalósítva a belső döntési mechanizmus), \textbf{nyitott a tanulásra} (folyamatosan gyűlnek az adatok),
+\textbf{nyitott az elosztott intelligenciára} (más ágensek is lehetnek a környezetben) és \textbf{nyitott a robotika
+felé} (az érzékelő és a beavatkozó fizikai berendezés is lehet).
+
+% ---------------------------------------------------------------------
+\subsection{Mérnöki alkalmazási célok a gyártásban}
+% ---------------------------------------------------------------------
+Az előadás a gyártóipart emeli ki, ahol az MI üzleti potenciálja a legnagyobb (E2/38--49):
+\begin{itemize}[nosep]
+  \item \textbf{Kiber-fizikai gyártórendszerek (CPPS)}, Ipar 4.0: a gyártástudomány és a számítástudomány
+        párhuzamos, konvergáló fejlődésének új fázisa; jellemzői: \emph{okos} (smart), a digitális és a valós
+        rendszer állandó megfeleltetése (\textbf{digitális iker}), elosztott, hálózatba kötött (IoT, felhőalapú
+        gyártás).
+  \item \textbf{Okos vs.\ intelligens megoldás} (E2/44--45): az \emph{okos} rendszer felhasználóközpontú (jó GUI,
+        munkafolyamat-támogatás, a felhasználó adja meg a korlátozásokat); az \emph{intelligens} rendszer maga old
+        meg nehéz feladatot -- pl.\ gyártási ütemterv heurisztikus megoldóval, majd erőforrás-kiegyenlítéssel és
+        tabu kereséssel javítva (\ref{sec:t2}., \ref{sec:t4}.\ tétel).
+  \item Tipikus mérnöki feladatok: útvonal- és pályatervezés, ütemezés, layout-tervezés, folyamattervezés
+        (keresés, korlátozás-programozás), minőségellenőrzés képfelismeréssel, diagnosztika (tanulás, Bayes-hálók),
+        robotirányítás (megerősítéses tanulás).
+\end{itemize}
+
+\forras{E2 (Bevezetés) 7--10, 38--58.\ dia.}

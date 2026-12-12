@@ -1,0 +1,51 @@
+% =====================================================================
+%  Közös stílusok: a fődokumentum ÉS az egyedi ábra-tesztek is ezt használják
+% =====================================================================
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+  decorations.markings,decorations.pathreplacing,fit,backgrounds,babel,patterns,matrix,trees}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{/pgf/number format/use comma}
+
+% ---------- Színek ----------
+\definecolor{bmeblue}{RGB}{0,62,120}
+\definecolor{tealc}{RGB}{0,128,128}
+\definecolor{sajatc}{RGB}{205,95,0}
+\definecolor{fontosc}{RGB}{0,120,60}
+\definecolor{megjc}{RGB}{110,110,110}
+\definecolor{plotA}{RGB}{0,90,181}
+\definecolor{plotB}{RGB}{220,50,32}
+\definecolor{plotC}{RGB}{0,150,70}
+\definecolor{plotD}{RGB}{160,80,200}
+
+% ---------- Jelölések ----------
+\newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\impl}{\Rightarrow}
+\newcommand{\ekv}{\Leftrightarrow}
+\newcommand{\kov}{\models}
+\newcommand{\lev}{\vdash}
+
+% ---------- TikZ stílusok ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  blk/.style={draw, thick, rectangle, minimum height=8mm, minimum width=12mm,
+              align=center, fill=white, rounded corners=1pt},
+  blkc/.style={blk, fill=tealc!8},
+  pnt/.style={circle, fill, inner sep=1.1pt},
+  sig/.style={->, thick},
+  lbl/.style={font=\small},
+  slbl/.style={font=\scriptsize},
+  dashedbox/.style={draw, dashed, rounded corners, inner sep=6pt},
+  % gráfok / fák
+  csucs/.style={draw, thick, circle, minimum size=7mm, inner sep=1pt, fill=white, font=\small},
+  csucsk/.style={csucs, fill=tealc!15},
+  levelk/.style={draw, thick, rounded corners=2pt, inner sep=3pt, fill=fontosc!10, font=\small},
+  attr/.style={draw, thick, ellipse, inner sep=2pt, fill=bmeblue!8, font=\small},
+  el/.style={font=\scriptsize, fill=white, inner sep=1pt},
+}
+% Kivágott dia-kép keretben: \dia[szélesség]{fájl}
+\newcommand{\dia}[2][0.45\textwidth]{\fbox{\includegraphics[width=#1]{#2}}}

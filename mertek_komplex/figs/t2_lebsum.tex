@@ -1,0 +1,30 @@
+% Riemann vs. Lebesgue közelítő összeg, f(x)=x^2/10 a [-10,10]-en (EA3 4. dia példája)
+\begin{tikzpicture}
+\begin{axis}[name=R,width=7.2cm,height=5.6cm,xmin=-10.8,xmax=10.8,ymin=0,ymax=10.8,
+  axis lines=middle,xtick={-10,-5,0,5,10},ytick={2,4,6,8,10},tick label style={font=\scriptsize},
+  title={\small Riemann: az $x$-tengelyt osztjuk fel},title style={yshift=-2pt}]
+  \foreach \a in {-10,-7.5,...,7.5}{
+    \pgfmathsetmacro{\m}{min(abs(\a),abs(\a+2.5))}
+    \pgfmathsetmacro{\b}{\a+2.5}
+    \edef\temp{\noexpand\addplot[fill=plotA!20,draw=plotA!60] coordinates {(\a,0) (\a,\m*\m/10) (\b,\m*\m/10) (\b,0)} --cycle;}
+    \temp
+  }
+  \addplot[very thick,plotB,domain=-10:10,samples=80] {x^2/10};
+\end{axis}
+\begin{axis}[at={(R.east)},anchor=west,xshift=1.2cm,width=7.2cm,height=5.6cm,xmin=-10.8,xmax=10.8,ymin=0,ymax=10.8,
+  axis lines=middle,clip=false,xtick={-10,-8,-6,-4,-2,2,4,6,8,10},ytick=\empty,tick label style={font=\scriptsize},
+  title={\small Lebesgue: az $y$-tengelyt (értékkészlet)},title style={yshift=-2pt}]
+  \foreach \lo/\hi/\y/\c in {2/4/0.4/plotC,4/6/1.6/plotA,6/8/3.6/plotD,8/10/6.4/sajatc}{
+    \edef\temp{\noexpand\addplot[fill=\c!25,draw=\c] coordinates {(\lo,0) (\lo,\y) (\hi,\y) (\hi,0)} --cycle;
+               \noexpand\addplot[fill=\c!25,draw=\c] coordinates {(-\hi,0) (-\hi,\y) (-\lo,\y) (-\lo,0)} --cycle;}
+    \temp
+  }
+  \foreach \y/\n in {0.4/1,1.6/2,3.6/3,6.4/4}{\edef\temp{\noexpand\addplot[dashed,megjc,domain=-10.5:10.5] {\y};
+     \noexpand\node[font=\noexpand\scriptsize,anchor=west] at (axis cs:10.6,\y) {$y_{\n}$};}\temp}
+  \addplot[very thick,plotB,domain=-10:10,samples=80] {x^2/10};
+  \node[font=\scriptsize,plotC] at (axis cs:3,-1.6) {$A_1$};
+  \node[font=\scriptsize,plotC] at (axis cs:-3,-1.6) {$A_1$};
+  \node[font=\scriptsize,sajatc] at (axis cs:9,-1.6) {$A_4$};
+  \node[font=\scriptsize,sajatc] at (axis cs:-9,-1.6) {$A_4$};
+\end{axis}
+\end{tikzpicture}

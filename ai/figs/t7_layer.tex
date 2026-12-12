@@ -1,0 +1,22 @@
+\begin{tikzpicture}[font=\footnotesize,
+  ly/.style={draw=bmeblue!70,fill=bmeblue!8,rounded corners=1.5pt,minimum height=6.2mm,align=center,inner sep=1pt},
+  lyh/.style={ly,fill=tealc!15,draw=tealc!80}]
+  \def\W{7.4}
+  % rétegek alulról
+  \node[ly,minimum width=\W cm,anchor=south west] (uri) at (0,0) {URI / IRI (azonosítás) + Unicode};
+  \node[ly,minimum width=\W cm,anchor=south west] (xml) at (0,0.75) {szintaxis: XML, Turtle, JSON-LD};
+  \node[lyh,minimum width=\W cm,anchor=south west] (rdf) at (0,1.5) {\textbf{RDF} -- adatmodell: hármasok};
+  \node[lyh,minimum width=4.6cm,anchor=south west] (rdfs) at (0,2.25) {\textbf{RDFS} -- osztályok, hierarchia};
+  \node[lyh,minimum width=4.6cm,anchor=south west] (owl) at (0,3.0) {\textbf{OWL} -- ontológiák};
+  \node[lyh,minimum width=4.6cm,anchor=south west] (rif) at (0,3.75) {szabályok: SWRL, RIF};
+  \node[lyh,minimum width=2.65cm,minimum height=20.9mm,anchor=south west] (sparql) at (4.75,2.25) {\textbf{SPARQL}\\lekérdezés};
+  \node[ly,minimum width=\W cm,anchor=south west] (logic) at (0,4.5) {egységes logika, következtetés (reasoner)};
+  \node[ly,minimum width=\W cm,anchor=south west] (proof) at (0,5.25) {bizonyítás (proof) \quad / \quad bizalom (trust)};
+  \node[ly,minimum width=\W cm,anchor=south west,fill=gray!10,draw=gray] (app) at (0,6.0) {felhasználói felület és alkalmazások};
+  % kripto oldalt
+  \node[ly,fill=sajatc!12,draw=sajatc,minimum width=8mm,minimum height=48.5mm,anchor=south west] (cr) at (7.55,0.75)
+     {\rotatebox{90}{kriptográfia (aláírás, titkosítás)}};
+  % kapcsos zárójel
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,bmeblue] (-0.15,4.4) -- node[left=5pt,align=right,font=\scriptsize]{szabványos\\(W3C)\\rétegek} (-0.15,0.0);
+  \draw[decorate,decoration={brace,amplitude=4pt,mirror},thick,gray] (-0.15,6.6) -- node[left=5pt,align=right,font=\scriptsize]{kutatási\\rétegek} (-0.15,4.5);
+\end{tikzpicture}

@@ -1,0 +1,209 @@
+% =====================================================================
+%  10. TÉTEL – Neurális hálók, mélytanulás
+% =====================================================================
+\clearpage
+\section{Neurális hálózatok és a mélytanulás alapjai}
+\label{sec:t10}
+\markboth{10.\ Neurális hálók, mélytanulás}{}
+
+\begin{tetelszoveg}
+\textbf{10.} Ismertesse a neurális hálózatokon alapuló reprezentáció lényegi elemeit és a neurális hálók
+működését! Mutassa meg, milyen alapvető eljárások alkalmazhatók neurális hálók előállítására. Ismertesse az ún.
+mélytanulás alapjait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció (biológiai inspiráció), a mesterséges neuron: súlyozott összeg + bias + aktivációs függvény;
+        perceptron és lineáris szeparálhatóság. (3 perc)
+  \item Többrétegű háló: rétegek, előrecsatolt működés, kimeneti réteg regresszióhoz/osztályozáshoz,
+        univerzális approximátor, rétegszám. (3 perc)
+  \item Előállítás: tanulási típusok, veszteségfüggvény, gradiens ereszkedés, backpropagation (példa),
+        képletek, SGD/epoch, túltanulás és ellenszerei, a jó tanulás feltételei (reprezentáció). (5 perc)
+  \item Mélytanulás: automatikus reprezentációtanulás, CNN, RNN; miért most; alkalmazások (gyártás is);
+        fenntartások. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A reprezentáció lényegi elemei és a háló működése}
+% ---------------------------------------------------------------------
+\textbf{Motiváció} (E10/3--5): a biológiai idegrendszer által \emph{inspirált} matematikai modell -- sok
+egyszerű számítási elem sűrűn összekapcsolva; a tudás nem szimbolikus szabályokban, hanem a
+\textbf{kapcsolatok súlyaiban} (elosztottan) van. Csak inspiráció: az agyban $\sim\!10^{11}$ neuron és
+$\sim\!10^{15}$ kapcsolat működik aszinkron, visszacsatolásokkal, míg az ANN rétegekbe rendezett, általában
+előrecsatolt, és tanulási és teszt fázisa elkülönül.
+
+\textbf{A mesterséges neuron} (E10/9): a bemeneti neuronok jeleit a \emph{súlyokkal} szorozzuk, összegezzük,
+hozzáadjuk a \emph{bias}-t (tanulható eltolás), majd az \textbf{aktivációs függvény} szerinti (nemlineáris)
+átalakítás után továbbítjuk:
+\[
+a_j=g\Big(\sum_i w_{i,j}\,a_i + b_j\Big).
+\]
+Az aktivációs függvény határozza meg, mikor és hogyan ,,tüzel'' a neuron (E10/10--11): \emph{egységugrás}
+(perceptron, 0 vagy 1), \emph{szigmoid} $1/(1+e^{-z})$ ($(0,1)$ közötti, folytonos, de 0 és 1 közelében
+telítődik, a gradiens eltűnik), \emph{ReLU} $\max(0,z)$ (nagy kifejezőerő, könnyebben tanítható, olcsó -- a
+legtöbb mély háló ezt használja).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.46\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d12_perceptron.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.09\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d11_aktiv.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d14_mlp.png}
+\end{minipage}
+\caption{Balra: az egyrétegű perceptron, $y=\mathrm{sgn}(\mathbf x^T\mathbf w+b)$ (E10/12). Középen:
+egységugrás, szigmoid és ReLU aktivációs függvény (E10/11). Jobbra: teljesen összekötött, előrecsatolt
+többrétegű háló két rejtett réteggel (E10/14).}
+\label{fig:t10neuron}
+\end{figure}
+
+\textbf{Perceptron} (E10/12--13): egyetlen neuron egységugrás-aktivációval $\to$ \emph{bináris osztályozás
+hipersíkkal szeparálható adatokra} (vö.\ \ref{sec:t8}.\ tétel). Lineárisan nem szeparálható adatnál (pl.\ XOR)
+több réteg kell \sajatjel: pl.\ $h_1=\text{OR}$, $h_2=\text{AND}$ rejtett neuronokkal $y=h_1\wedge\neg h_2$
+már megvalósítja a XOR-t.
+
+\textbf{Többrétegű hálók} (E10/14--19): a bemeneti és kimeneti réteg között \emph{rejtett réteg(ek)}; a
+szomszédos rétegek általában teljesen összekötöttek; jellemzően \emph{előrecsatolt} (feedforward), de
+visszacsatolást is tartalmazhat (RNN). A \emph{bemeneti réteg} módosítás nélkül továbbítja az adatot; a
+\emph{kimeneti réteg} regressziónál az utolsó rejtett réteg kimeneteinek lineáris kombinációja (több kimenet is
+lehet), osztályozásnál osztályonként egy neuron, szigmoid/softmax adja a $[0,1]$-beli valószínűségi mutatót
+(softmax \sajatjel: $p_k=e^{z_k}/\sum_j e^{z_j}$, a kimenetek összege 1).
+\textbf{Működés}: a bemenetből rétegről rétegre számoljuk a neuronok kimenetét, így a háló egy összetett,
+nemlineáris függvény (E10/16: $\hat y=g_5(w_{0,5}+w_{3,5}g_3(\cdot)+w_{4,5}g_4(\cdot))$).
+\textbf{Rétegszám} (E10/17--19): egy rejtett réteggel elég neuron és megfelelő aktiváció esetén bármely folytonos
+függvény tetszőleges pontossággal közelíthető (\emph{univerzális approximátor}); több réteg növeli a
+reprezentációs képességet, de az \emph{egyszerűség előnyben} (Ockham): sok réteg/neuron több számítás és nagyobb
+túltanulási veszély (\ref{fig:t10reteg}.\ ábra).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\linewidth]{img/e10_d17_neuronszam.png}\\[2.5mm]
+\includegraphics[width=0.68\linewidth]{img/e10_d18_retegszam.png}
+\caption{Fent: egy rejtett réteg 3, 6 és 20 neuronnal -- több neuronnal egyre bonyolultabb döntési határ
+(a 20 neuronos már a zajra is illeszt) (E10/17). Lent: egy, két és három réteggel elválasztható tartományok:
+egy hipersík, sáv, illetve tetszőleges (nem összefüggő) tartományok (E10/18).}
+\label{fig:t10reteg}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Neurális hálók előállítása (tanítása)}
+% ---------------------------------------------------------------------
+\textbf{Tanulási típusok} (E10/20--23): felügyelt, felügyelet nélküli/önfelügyelt (autoenkóder) és
+megerősítéses -- részletesen a \ref{sec:t8}.\ tételben (\ref{fig:t8tipus}.\ ábra). A háló
+\textbf{struktúráját} (rétegek, neuronok, aktiváció, típus) a tervező választja, a \textbf{paramétereit}
+(súlyok, biasok) tanítás határozza meg.
+
+\textbf{A veszteségfüggvény minimalizálása} (E10/24--25): keresés a súlyok terében:
+\[\mathbf w^*=\arg\min_{\mathbf w}\textstyle\sum_i E(d_i,y_i)\qquad(d_i \text{ kívánt}, y_i \text{ kapott érték});\]
+regressziónál általában
+négyzetes hiba, osztályozásnál keresztentrópia. A feladat \emph{sokváltozós, nemkonvex}; globális optimum csak
+nagyon egyszerű esetben érhető el, ezért \textbf{iteratív javítás lokális optimumig}: \textbf{gradiens
+ereszkedés} -- mindig a legmeredekebb csökkenés irányába lépünk: $w_{\text{új}}=w_{\text{régi}}-\eta\,\partial
+L/\partial w$, ahol $\eta$ a tanulási ráta.
+
+\begin{fontos}[Hibavisszaterjesztés (backpropagation) (E10/25--27)]
+\textbf{1. Előrehaladás} (forward pass): az adat a bemeneti rétegtől a rejtett rétegeken át a kimenetig halad.
+\textbf{2. A hiba kiszámítása}: az előrejelzést összevetjük a célértékkel. \textbf{3. Visszaterjesztés}
+(backward pass): a hibát a kimeneti rétegtől visszafelé terjesztjük; a láncszabállyal kiszámítjuk, hogy az
+egyes súlyok mennyire befolyásolják a hibát (gradiens), majd \textbf{4.} a súlyokat a gradiens ellenében
+frissítjük. Ezt sok mintán, sok epochon át ismételjük.
+\end{fontos}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.6\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d26_backprop.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}\centering
+\includegraphics[width=0.85\linewidth]{img/e10_d30_early.png}
+\end{minipage}
+\caption{Balra: backpropagation -- előre a jóslat, vissza a hibatagok és a súlyfrissítés (E10/26). Jobbra: a
+tanítási hiba folyamatosan csökken, az általánosítási hiba egy optimum után nő $\to$ \emph{korai megállítás}
+(E10/30).}
+\label{fig:t10bp}
+\end{figure}
+
+\paragraph{Kidolgozott példa: egy gradiens lépés egy szigmoid neuronon \sajatjel.} $\mathbf x=(1;2)$,
+$\mathbf w=(0{,}5;-0{,}3)$, $b=0{,}1$, cél $d=1$, $E=\tfrac12(d-y)^2$, $\eta=0{,}5$.
+\emph{Előre:} $z=0{,}5-0{,}6+0{,}1=0$, $y=\sigma(0)=0{,}5$, $E=0{,}125$.
+\emph{Vissza:} $\delta=\partial E/\partial z=(y-d)\,\sigma'(z)=(y-d)\,y(1-y)=-0{,}5\cdot0{,}25=-0{,}125$;
+$\partial E/\partial w_i=\delta x_i$, tehát $(-0{,}125;\,-0{,}25)$, $\partial E/\partial b=\delta=-0{,}125$.
+\emph{Frissítés:} $\mathbf w=(0{,}5625;\,-0{,}175)$, $b=0{,}1625$. Ellenőrzés: $z=0{,}375$, $y=0{,}593$,
+$E=0{,}083<0{,}125$ -- a hiba csökkent. Többrétegű hálóban a rejtett neuron $\delta$-ja a következő réteg
+$\delta$-inak súlyozott összegéből adódik (ezért ,,visszaterjesztés'').
+
+\begin{sajat}[A tanítás menete részletesebben]
+\textbf{Általános backpropagation-képletek} ($z_j=\sum_i w_{ij}a_i+b_j$, $a_j=g(z_j)$): kimeneti neuronra
+$\delta_k=\partial E/\partial z_k=(y_k-d_k)\,g'(z_k)$ (négyzetes hibánál), rejtett neuronra
+$\delta_j=g'(z_j)\sum_k w_{jk}\delta_k$; a gradiens $\partial E/\partial w_{ij}=\delta_j\,a_i$,
+$\partial E/\partial b_j=\delta_j$. Egy menetben minden gradiens kiszámolható (a láncszabály ismételt alkalmazása).\\
+\textbf{A tanítás menete:} súlyok \emph{véletlen kis értékekkel} indítva (azonos kezdőérték esetén a neuronok
+szimmetrikusak maradnának) $\to$ a tanítóadat \emph{kötegekre} (mini-batch) bontva, kötegenként előre--hiba--vissza
+--frissítés (\emph{sztochasztikus gradiens ereszkedés}, SGD; a teljes adathalmazon egy áthaladás egy
+\emph{epoch}) $\to$ a validációs hiba figyelése (korai megállítás) $\to$ végül tesztelés független
+teszthalmazon. A tanulási ráta $\eta$: túl kicsi $\to$ lassú, túl nagy $\to$ oszcillál/divergál (adaptív
+módszerek: momentum, Adam). A struktúra (rétegek, neuronszám, $\eta$, kötegméret) \emph{hiperparaméter}, ezeket
+a validációs halmazon hangoljuk.
+\end{sajat}
+
+\textbf{Alul- és túltanulás} (E10/28--30): a tanulás alulillesztett modelltől indul, és megfelelő adat és
+struktúra mellett javul; túl hosszú tanulásnál a modell túlilleszt. Ellenszerek (E10/29): \emph{több tanítóadat}
+(data augmentation), redundáns bemenetek kiszűrése (feature selection), \emph{dropout} (véletlen csomópontok
+ideiglenes kiejtése), nagy súlyok büntetése (\emph{regularizáció}), \emph{korai megállítás},
+\emph{keresztvalidáció}, \emph{kötegnormalizálás} (batch normalization).
+
+\noindent\begin{minipage}[c]{0.6\linewidth}
+\textbf{A jó tanulás feltételei} (E10/31--34): kellően nagyméretű tanuló adathalmaz; \emph{megfelelő
+adatreprezentáció} -- ugyanaz az adat egyik reprezentációban lineárisan nem, a másikban egyszerűen szeparálható
+(\ref{fig:t10repr}.\ ábra: a körgyűrű és a belső folt Descartes-koordinátákban csak görbével, polárkoordinátákban
+($r,\theta$) egy egyenessel ($r=$ áll.) választható el); a bemeneti jellemzők megfelelő \emph{normalizálása}
+(a lényeges elemek kiemelése, pl.\ képeknél a színcsatornák/fényesség választása).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\linewidth}\centering
+\includegraphics[width=0.85\linewidth]{img/e10_d31_repr.png}
+\captionof{figure}{Ugyanaz az adat Descartes- és polárkoordinátákban (E10/31).}
+\label{fig:t10repr}
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{A mélytanulás alapjai}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.56\linewidth}
+\textbf{Mélytanulás} (deep learning, E10/40): \emph{sok-sok réteg} hierarchikus kapcsolatban, amely az
+\textbf{adatok reprezentációját és a fontos jellemzők kiválasztását is automatikusan tanulja} (az
+adat-előkészítés ettől még fontos), és \emph{óriási adattömegből} ismer fel mintákat. A klasszikus ML-ben a
+jellemzőket ember tervezi, a mélytanulásban a háló.
+
+\textbf{Fontos típusok} (E10/35--39): \emph{konvolúciós háló} (CNN) -- mozgó kernellel (szűrővel) lokális
+mintázatokat tanul, kiemeli a szomszédsági viszonyokat, tömörít (pooling: átlag- vagy max-pooling); a
+képfeldolgozás alapja. \emph{Rekurrens háló} (RNN) -- visszacsatolásokkal az előző állapotok is számítanak;
+sorrendfüggő adatokra (szöveg, idősor). Ebből fejlődtek a nagy nyelvi modellek (E13/9).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.41\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d40_dl.png}\\[2mm]
+\includegraphics[width=0.85\linewidth]{img/e10_d38_cnn.png}
+\captionof{figure}{Fent: ML (kézi jellemzőkinyerés) vs.\ mélytanulás (E10/40). Lent: konvolúció $3\times3$
+kernellel és $2\times2$ max-pooling (E10/38).}
+\label{fig:t10dl}
+\end{minipage}
+
+\smallskip
+\textbf{Miért most?} (E10/6--8): McCulloch--Pitts neuronmodellje (1943), Hebb tanulási szabálya (1948),
+Rosenblatt perceptronja (1958) és a Widrow--Hoff súlytanulás (1960) után a backpropagation (Werbos 1975, Rumelhart--Hinton--Williams 1986) után a
+mélytanulás áttörése 2006-ban jött, majd DeepFace (2014), AlphaGo/AlphaZero (2016--17), LLM-ek (2022); okai:
+digitalizációval elérhető óriási adathalmazok, GPU-k párhuzamos számítási kapacitása, könnyen hozzáférhető
+eszközök (PyTorch, TensorFlow, E10/44), hatalmas befektetések. \textbf{Alkalmazások} (E10/41--43): ahol emberi
+kognitív képesség kell (kép, hang, szöveg felismerése és generálása) vagy óriási adatban kell mintát találni --
+arc- és objektumfelismerés, beszédfelismerés, fordítás, orvosi diagnosztika, sávtartás, deep RL játékok; a
+gyártásban prediktív karbantartás, minőségbiztosítás/selejtszűrés, folyamat- és ellátásilánc-optimalizálás,
+robotika, ember--gép kollaboráció, anyagvizsgálat. \textbf{Fenntartások} (E10/45): fekete/szürke doboz
+(magyarázhatóság, ellenőrizhetőség, megbízhatóság), zajérzékenység, az előzetes ismeretekkel és modellekkel
+való összeegyeztetés (pl.\ fizikával informált hálók, PINN).
+
+\forras{E10/3--45; E13/9. A XOR-megoldás, a softmax-képlet, a backpropagation-képletek, a tanítás menete és a
+számpélda saját.}

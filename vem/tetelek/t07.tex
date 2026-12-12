@@ -1,0 +1,186 @@
+% =====================================================================
+%  7. TÉTEL – Síkbeli rúdelem végeselemes dinamikai egyenlete
+% =====================================================================
+\clearpage
+\section{A síkbeli rúdelem végeselemes dinamikai egyenlete}
+\label{sec:t7}
+\markboth{7.\ Rúdelem dinamikai egyenlete}{}
+
+\begin{tetelszoveg}
+\textbf{7.} Írja fel a síkbeli rúdelem végeselemes dinamikai egyenletét a konzisztens tömegmátrix alkalmazásával.
+Adja meg az egyes tagok származtatási módját.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Statikus vs dinamikus vizsgálat; modális, harmonikus, tranziens; n-DoF rezgőrendszer \(\mx M\ddot{\vc U}+\mx K\vc U=\vc F(t)\). (2 perc)
+  \item A dinamikai egyenlet levezetése TPEME-ből: \(\Pi=\frac12\vc U\T\mx K\vc U-\vc U\T\vc F+\ddot{\vc U}\T\mx M\vc U\). (3 perc)
+  \item A rúdelem: 2 csomópont, \(u(x,t)=\mx N(x)\vc U(t)\), \(\dot u=\mx N\dot{\vc U}\), \(\ddot u=\mx N\ddot{\vc U}\). (1 perc)
+  \item Tagok származtatása: \(\mx M\) a kinetikus energiából (konzisztens: \(\frac{\rho AL}6\left[\begin{smallmatrix}2&1\\1&2\end{smallmatrix}\right]\)),
+        koncentrált tömegek, lumped mass; \(\mx K\) az alakváltozási energiából; \(\vc F\) a külső erők munkájából. (5 perc)
+  \item Megoldás: modális analízis \(\det(-\alpha^2\mx M+\mx K)=0\); példa: befogott rúd 1 elemmel, összevetés. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Dinamikus vizsgálatok, a mátrix-mozgásegyenlet}
+% ---------------------------------------------------------------------
+\textbf{Statikus} vizsgálatnál (EA10/5--7) az elmozdulások állandósult értékét vizsgáljuk (a terhelés állandó, a
+tranziens rezgéseket nem vizsgáljuk). \textbf{Dinamikus} vizsgálatnál az elmozdulások időbeli változását:
+(1) \emph{modális} vizsgálat: szabadrezgések \(\to\) sajátfrekvenciák, lengésképek (gyakorlatban az első pár
+sajátfrekvencia fontos); (2) \emph{harmonikus} vizsgálat: harmonikus gerjesztésre adott állandósult válasz; (3)
+\emph{tranziens} vizsgálat: a gerjesztés hatására bekövetkező rezgés időbeli lefolyása.
+
+A rugalmas kontinuumnak végtelen sok szabadsági foka van (analitikus megoldás csak speciális esetekre); a VEM-mel
+véges szabadságfokú rendszerként közelítjük, így a rezgéstanban tanult \textbf{n-DoF rezgőrendszer} mátrix-mozgásegyenlete
+érvényes (EA10/11--15), csak az általános koordináták (\(\vc q\)) helyett a csomóponti elmozdulások (\(\vc U\)) szerepelnek:
+\[
+\mx M\ddot{\vc U}(t)+\mx K\vc U(t)=\vc F(t),\qquad \ddot{\vc U}=\frac{\mathrm d^2\vc U}{\mathrm dt^2}\ \text{(csomóponti gyorsulásvektor)}.
+\]
+Különbség a rezgéstanhoz képest: az alakváltozási energiát nem rugókban tárolt energiából, hanem a rugalmas testben
+tárolt alakváltozási energiából számoljuk; a tömegmátrixot a rezgéstanhoz hasonlóan a kinetikus energiából
+származtatjuk (EA10/15).
+
+\paragraph{Levezetés a TPEME-ből} (EA10/16--17). A teljes potenciális energia \(\Pi=U-W\), ahol
+\begin{itemize}[itemsep=1pt]
+  \item \(U=\frac12\vc U\T\mx K\vc U\) az alakváltozási energia;
+  \item \(W_k=\vc U\T\vc F\) a külső erők munkája (potenciálja);
+  \item \(W_m=-\ddot{\vc U}\T\mx M\vc U\) az inerciális (tehetetlenségi) erők munkája -- d'Alembert-elv; a negatív
+        előjel oka, hogy a tehetetlenségi erő a gyorsulással ellentétes irányú (\(\vc U\) és \(\ddot{\vc U}\) iránya ellentétes).
+\end{itemize}
+\[
+\Pi=\frac12\vc U\T\mx K\vc U-\vc U\T\vc F+\ddot{\vc U}\T\mx M\vc U .
+\]
+Az ismeretlen \(\vc U\) csomóponti elmozdulásokat interpolációval közelítjük, és \(\delta\Pi=0\to\mathrm d\Pi=0\):
+\(\mathrm d\Pi=\frac{\partial\Pi}{\partial\vc U}\mathrm d\vc U=0\to\frac{\partial\Pi}{\partial\vc U}=\vc0\), amiből
+\begin{fontos}[Végeselemes dinamikai (mozgás)egyenlet]
+\[
+\mx M\ddot{\vc U}+\mx K\vc U=\vc F(t)
+\]
+\(\mx M\): tömegmátrix (kinetikus energiából), \(\mx K\): merevségi mátrix (alakváltozási energiából),
+\(\vc F(t)\): csomóponti terhelésvektor (külső erők munkájából); modális analízisnél (szabadrezgés) \(\vc F(t)=\vc0\).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A kétcsomópontos lineáris rúdelem és tagjainak származtatása}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.56\textwidth}
+Csak longitudinális (rúdirányú) rezgéseket vizsgálunk, ahol a rúdirányú elmozdulásokat vesszük figyelembe:
+kétcsomópontos lineáris rúdelem, 2 DoF (EA10/28--29; az elem ugyanaz, mint az \ref{sec:t1}.\ tételben):
+\[
+\vc U(t)=\begin{bmatrix}u_1(t)\\u_2(t)\end{bmatrix},\quad
+u(x,t)=N_1(x)u_1+N_2(x)u_2=\mx N\vc U,
+\]
+\(N_1=1-x/L\), \(N_2=x/L\). A sebesség- és gyorsulásmező (a formafüggvények időtől függetlenek):
+\(\dot u(x,t)=\mx N\dot{\vc U}\), \(\ddot u(x,t)=\mx N\ddot{\vc U}\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.4\textwidth}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[bar] (0,0)--(4,0);
+\node[node] (a) at (0,0) {1}; \node[node] (b) at (4,0) {2};
+\draw[->] (4.25,0)--(4.8,0) node[right,font=\small]{\(x\)};
+\draw[dof] (0,0.45)--(0.7,0.45) node[above,font=\small]{\(u_1,\ \ddot u_1\)};
+\draw[dof] (4,0.45)--(4.7,0.45) node[above,font=\small]{\(u_2,\ \ddot u_2\)};
+\draw[thin] (0,0.25)--(0,0.6); \draw[thin] (4,0.25)--(4,0.6);
+\draw[dim] (0,-0.55)--node[below,font=\small]{\(L\);\ \ \(\rho,A,E\)} (4,-0.55);
+\end{tikzpicture}
+\end{minipage}
+
+\paragraph{Tömegmátrix -- kinetikus energiából} (EA10/30--31):
+\[
+T_m=\int_{(m)}\frac12v^2\dd m=\int_0^L\frac12\dot u^2\rho A\dd x
+=\frac12\int_0^L\rho A(\mx N\dot{\vc U})\T(\mx N\dot{\vc U})\dd x
+\]
+\[
+=\frac12\dot{\vc U}\T\Bigl(\int_0^L\rho A\,\mx N\T\mx N\dd x\Bigr)\dot{\vc U}=\frac12\dot{\vc U}\T\mx M_m\dot{\vc U}
+\]
+(a konstans \(\dot{\vc U}\) kiemelhető az integrálból).
+\begin{fontos}[Konzisztens tömegmátrix (kétcsomópontos síkbeli rúdelem)]
+\[
+\mx M_m=\int_0^L\rho A\,\mx N\T\mx N\dd x=\frac{\rho AL}{6}\begin{bmatrix}2&1\\1&2\end{bmatrix}\ \text{[kg]}
+\]
+,,Konzisztens'': ugyanazokkal a formafüggvényekkel számoljuk, mint a merevségi mátrixot.
+\end{fontos}
+\begin{sajat}[az integrálok]
+\(\int_0^LN_1^2\dd x=\int_0^L(1-\frac xL)^2\dd x=\frac L3\), \(\int_0^LN_1N_2\dd x=\int_0^L(1-\frac xL)\frac xL\dd x=\frac L6\),
+\(\int_0^LN_2^2\dd x=\frac L3\) \(\Rightarrow\) \(\rho A\left[\begin{smallmatrix}L/3&L/6\\L/6&L/3\end{smallmatrix}\right]\).
+Az elemek összege \(\rho AL\) = az elem tömege.
+\end{sajat}
+
+\noindent\begin{minipage}[c]{0.6\textwidth}
+\textbf{Koncentrált tömegek} (EA10/31--32): ha a csomópontokban \(m_1,m_2\) tömegeket helyezünk el,
+\(T_k=\frac12(m_1\dot u_1^2+m_2\dot u_2^2)=\frac12\dot{\vc U}\T\mx M_k\dot{\vc U}\),
+\(\mx M_k=\left[\begin{smallmatrix}m_1&0\\0&m_2\end{smallmatrix}\right]\). A teljes kinetikus energiából
+\(T=\frac12\dot{\vc U}\T(\mx M_m+\mx M_k)\dot{\vc U}\), azaz \(\mx M=\mx M_m+\mx M_k\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea10_konc.png}\\{\footnotesize EA10/31}
+\end{minipage}
+
+\smallskip
+\noindent\textbf{,,Lumped mass matrix''} (EA10/33): egyszerűsített számolást kapunk, ha a konzisztens tömegmátrix
+helyett a csomópontokba szétosztott tömegekkel közelítjük: \(\tilde{\mx M}_m=\frac{\rho AL}2\left[\begin{smallmatrix}1&0\\0&1\end{smallmatrix}\right]\)
+(diagonális). Befolyásolja az eredményeket (pontatlanabb), de gyorsabb -- nagy DoF-nál jelentős gyorsulás.
+
+\paragraph{Merevségi mátrix -- alakváltozási energiából} (EA10/34, EA05): ugyanúgy, mint statikában:
+\(\varepsilon=u'=\mx N'\vc U=\mx B\vc U\), \(\mx B=[-\frac1L\ \ \frac1L]\);
+\[
+U=\int_0^L\frac12AE(u')^2\dd x=\frac12\vc U\T\Bigl(\int_0^LAE\,\mx B\T\mx B\dd x\Bigr)\vc U=\frac12\vc U\T\mx K\vc U,
+\qquad \mx K=\frac{AE}L\begin{bmatrix}1&-1\\-1&1\end{bmatrix}.
+\]
+
+\paragraph{Terhelésvektor -- a külső erők munkájából} (EA05): \(W=\vc U\T\vc F\) a csomóponti erőkre; rúd mentén
+megoszló \(p(x)\) [N/m] terhelésre \(W_p=\int_0^Lp\,u\dd x=\vc U\T\int_0^Lp\,\mx N\T\dd x\Rightarrow
+\vc F_p=\int_0^Lp\,\mx N\T\dd x\) (állandó \(p\)-nél \(\frac{pL}2[1\ 1]\T\)). Modális vizsgálatnál nincs terhelés.
+
+\begin{fontos}[A rúdelem dinamikai egyenlete (konzisztens tömegmátrixszal)]
+\[
+\frac{\rho AL}{6}\begin{bmatrix}2&1\\1&2\end{bmatrix}\begin{bmatrix}\ddot u_1\\ \ddot u_2\end{bmatrix}
++\frac{AE}{L}\begin{bmatrix}1&-1\\-1&1\end{bmatrix}\begin{bmatrix}u_1\\u_2\end{bmatrix}
+=\begin{bmatrix}F_1(t)\\F_2(t)\end{bmatrix}
+\]
+\end{fontos}
+A tömeg- és merevségi mátrixokat az egyes elemekhez állítjuk elő, majd ezekből (az elem--csomópont hozzárendelések
+alapján) állítjuk össze a globális mátrixokat (EA10/29, 35).
+
+% ---------------------------------------------------------------------
+\subsection{Megoldás: modális analízis; példa}
+% ---------------------------------------------------------------------
+\textbf{Lépések} (EA10/35): (1) elemi \(\mx K^{(e)}\), \(\mx M^{(e)}\); (2) globális \(\mx K\), \(\mx M\) összeállítása;
+(3) peremfeltételek (csak kinematikai); (4) kondenzáció (zérus sorok/oszlopok törlése):
+\(\tilde{\mx M}\ddot{\tilde{\vc U}}+\tilde{\mx K}\tilde{\vc U}=\vc0\); (5) a kondenzált karakterisztikus egyenlet
+megoldása. A megoldást \(\vc U(t)=\vc A\sin(\alpha t)\) alakban keresve (EA10/14):
+\[
+\det\bigl(-\alpha^2\tilde{\mx M}+\tilde{\mx K}\bigr)=0\ \ \text{(frekvenciaegyenlet}\to\alpha_i\ \text{sajátkörfrekvenciák)},
+\]
+\[
+\bigl(-\alpha_i^2\tilde{\mx M}+\tilde{\mx K}\bigr)\vc A_i=\vc0\ \ (\to\vc A_i\ \text{lengésképek}).
+\]
+\(n\) DoF esetén ez \(\alpha^2\)-re \(n\)-edfokú egyenlet; \(\alpha_1<\alpha_2<\dots<\alpha_n\). Az általános megoldás
+\(\vc U(t)=C_1\vc A_1\sin(\alpha_1t+\delta_1)+\dots+C_n\vc A_n\sin(\alpha_nt+\delta_n)\).
+
+\paragraph{Példa: egyik végén befogott rúd, 1 elemmel} (EA10/36--40). \(\rho=7800\) kg/m\(^3\), \(E=200\) GPa,
+\(L=1{,}2\) m, \(d=50\) mm \(\Rightarrow A=1{,}963\cdot10^{-3}\) m\(^2\); \(\mx M^{(1)}_m=\left[\begin{smallmatrix}6{,}13&3{,}06\\3{,}06&6{,}13\end{smallmatrix}\right]\) kg,
+\(\mx K^{(1)}=\left[\begin{smallmatrix}327{,}2&-327{,}2\\-327{,}2&327{,}2\end{smallmatrix}\right]\cdot10^6\) N/m.
+Befogás: \(u_1=0\), \(\ddot u_1=0\) \(\to\) az 1.\ sor/oszlop törlése:
+\[
+\frac{\rho AL}{3}\ddot u_2+\frac{AE}L u_2=0\ \Rightarrow\ \det\Bigl(-\alpha^2\frac{\rho AL}3+\frac{AE}L\Bigr)=0
+\]
+\[
+\Rightarrow\ \alpha_1=\sqrt{\frac{3E}{\rho L^2}}=\sqrt3\,\frac cL=1{,}732\frac cL=7309\ \tfrac{\text{rad}}{\text s}\ (1163\text{ Hz}),
+\]
+ahol \(c=\sqrt{E/\rho}\) a hullámterjedési sebesség. Lumped mass mátrixszal (\(\frac{\rho AL}2\)):
+\(\alpha_1^{\text{lumped}}=\sqrt2\,c/L=5967\) rad/s.
+\textbf{Analitikus} összevetés (EA10/19--26): a modális rúdra az 1D hullámegyenlet \(E u''=\rho\ddot u\);
+változószétválasztással és a peremfeltételekkel (\(U(0)=0\), \(U'(L)=0\)) a karakterisztikus egyenlet
+\(\cos(\alpha L/c)=0\Rightarrow\alpha_i=(2i-1)\frac\pi2\frac cL\), \(\alpha_1=1{,}5708\,c/L=6628\) rad/s.
+
+\begin{figure}[H]
+\centering
+\dia[0.62\textwidth]{img/ea10_tabl.png}
+\caption{Eredmények összevetése (EA10/48). A konzisztens tömegmátrix felülről, a lumped alulról közelít; elemszám
+növelésével a hiba csökken.}
+\end{figure}
+
+\forras{EA10/5--17 (dinamikai vizsgálatok, n-DoF, TPEME), EA10/19--26 (analitikus), EA10/27--48 (VEM megoldás,
+példa); EA05 (rúdelem \(\mx B\), \(\vc F_p\)).}

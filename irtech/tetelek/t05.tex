@@ -1,0 +1,239 @@
+% =====================================================================
+%  5. TÉTEL – Irányíthatóság, Kálmán-féle rangfeltétel, állapot-visszacsatolás (SISO)
+% =====================================================================
+\clearpage
+\section{Irányíthatóság, Kálmán-féle rangfeltétel, állapot-visszacsatolás tervezése}
+\label{sec:t5}
+\markboth{5.\ Irányíthatóság, állapot-visszacsatolás}{}
+
+\begin{tetelszoveg}
+\textbf{5.} Folytonos idejű, lineáris, időinvariáns (LTI) rendszerek esetén ismertesse az állapot irányíthatóság definícióját,
+illetve a vizsgálathoz alkalmazott Kálmán-féle rangfeltételt! Mutassa be az állapot-visszacsatolás tervezésének lépéseit egy
+bemenetű egy kimenetű (SISO) rendszerekre nézve.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Állapottér modell; állapot-visszacsatolás \(u=\tilde r-\mat K\vec x\Rightarrow\xd=(\mat A-\mat B\mat K)\vec x+\mat B\tilde r\);
+        motiváció: virtuális rugó és csillapítás. (2 perc)
+  \item \textbf{Irányíthatóság} és elérhetőség definíciója (ábra); folytonos LTI-nél ekvivalensek. (2 perc)
+  \item \textbf{Kálmán-féle rangfeltétel}: \(\Mc=[\mat B\ \mat A\mat B\cdots\mat A^{n-1}\mat B]\), \(\rank\Mc=n\); példák. (3 perc)
+  \item \textbf{Tervezés lépései}: 0) irányíthatóság; 1) pólusok a minőségi jellemzőkből; 2) \(\tilde p(s)\); 3) \(\tilde{\mat A}_c\);
+        4) kanonikus alak; 5) \(\tilde{\mat K}\); 6) \(\mat K=\tilde{\mat K}\mat T\), \(\mat T=\tilde{\mat M}_c\Mc^{-1}\). Példa. (8 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Állapottér modell és állapot-visszacsatolás}
+% ---------------------------------------------------------------------
+\begin{fontos}[Állapottér modell]
+\(\xd=\mat A\vec x+\mat B u\), \(y=\mat C\vec x\) (\(+\mat Du\)); \(\vec x\in\mathbb R^n\) állapotvektor. Átviteli függvény:
+\(W(s)=\mat C(s\mat I-\mat A)^{-1}\mat B\), pólusai a \(\det(s\mat I-\mat A)=0\) gyökei.
+\end{fontos}
+Az \textbf{állapot} a múlt összesített hatása; az állapotváltozók a rendszert egyértelműen leíró \emph{minimális} számú változó
+(\(n=\dim\mat A\)). Ugyanaz a rendszer többféle alakban írható fel (diagonális, irányíthatósági és megfigyelhetőségi kanonikus alak).
+
+\paragraph{Irányíthatósági kanonikus alak.} \(W(s)=\frac{b_{n-1}s^{n-1}+\dots+b_0}{s^n+a_{n-1}s^{n-1}+\dots+a_0}\) esetén ránézésre:
+\[
+\mat A_c=\begin{bmatrix}0&1&\cdots&0\\ \vdots&&\ddots&\vdots\\0&0&\cdots&1\\-a_0&-a_1&\cdots&-a_{n-1}\end{bmatrix},\qquad
+\mat B_c=\begin{bmatrix}0\\ \vdots\\0\\1\end{bmatrix},\qquad
+\mat C_c=\begin{bmatrix}b_0&b_1&\cdots&b_{n-1}\end{bmatrix}
+\]
+(az utolsó sorban a nevező együtthatói negatív előjellel; állapotok: \(x,\dot x,\dots,x^{(n-1)}\)).
+
+\paragraph{Motiváció (EA7).} \(m\ddot x=u\) pozíciószabályozása P taggal: \(m\ddot x+Px=Pr\), a P tag \textbf{virtuális rugó},
+csillapítás nincs, a rendszer leng. Ez egy speciális állapot-visszacsatolás (\(u=-[P\ 0]\vec x+\tilde r\)); ha a sebességet is
+visszacsatoljuk (\(\mat K=[k\ \ b]\)), \textbf{rugót és csillapítást} is beépíthetünk: \(m\ddot x+b\dot x+kx=\tilde r\).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[sumn] (s) at (0,0) {};
+  \node[blk, minimum width=26mm] (p) at (2.4,0) {$\xd=\mat A\vec x+\mat B u$};
+  \node[blk] (c) at (5.4,0) {$\mat C$};
+  \node[blk, fill=plotB!8] (k) at (2.4,-1.4) {$\mat K$};
+  \draw[sig] (-1.3,0) node[left]{$\tilde r$} -- (s);
+  \draw[sig] (s) -- node[above]{$u$} (p);
+  \draw[sig] (p) -- node[above]{$\vec x$} (c);
+  \draw[sig] (c) -- (6.6,0) node[right]{$y$};
+  \draw[sig, plotB] (4.3,0) node[pnt, black]{} |- (k);
+  \draw[sig, plotB] (k) -| (s) node[below left, black]{$-$};
+  \node[slbl, align=center] at (-1.25,0.55) {módosított\\alapjel};
+\end{tikzpicture}
+\caption{Állapot-visszacsatolás (zh2 dia 9.). Feltételezzük, hogy minden állapot mérhető (ha nem: megfigyelő, \ref{sec:t8}.\ tétel).}
+\label{fig:t5_allvissz}
+\end{figure}
+\begin{fontos}[Állapot-visszacsatolás]
+\(u=\tilde r-\mat K\vec x\) (SISO: \(\mat K\) \(1\times n\) sorvektor):
+\[
+\xd=\mat A\vec x+\mat B(\tilde r-\mat K\vec x)=\underbrace{(\mat A-\mat B\mat K)}_{\tilde{\mat A}}\vec x+\mat B\tilde r .
+\]
+A zárt kör pólusai \(\tilde{\mat A}\) sajátértékei. \textbf{Cél}: \(\mat K\)-val az előírt helyre tenni őket (\textbf{pólusáthelyezés}),
+így a rendszer stabilizálható és a dinamikája előírható. A \(\tilde r\) megválasztása az alapjelkompenzáció (6--7.\ tétel).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Az irányíthatóság definíciója és a Kálmán-féle rangfeltétel}
+% ---------------------------------------------------------------------
+Kérdés: az \(u\) bemenettel egyáltalán befolyásolható-e minden állapot (és így minden pólus)?
+\begin{fontos}[Irányíthatóság és elérhetőség (zh2 dia 11.)]
+\textbf{Irányíthatóság}: létezik olyan \(u(t)\), amely \textbf{véges} \(T\) idő alatt bármely \(\vec x(0)\ne\vec0\) állapotot az
+\textbf{origóba} juttat: \(\vec x(T)=\vec0\).\\
+\textbf{Elérhetőség}: létezik olyan \(u(t)\), amely véges idő alatt \(\vec x(0)=\vec0\)-ból \textbf{tetszőleges} \(\vec x_d\) állapotba juttat.\\
+Az elérhetőségből következik az irányíthatóság; \textbf{folytonos idejű LTI rendszernél a kettő ekvivalens.}
+\end{fontos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, scale=0.8, x={(1cm,0cm)}, y={(0cm,1cm)}]
+  \begin{scope}
+    \draw[->] (0,0) -- (2.8,0.35) node[right]{$x_2$};
+    \draw[->] (0,0) -- (0,2.3) node[above]{$x_1$};
+    \draw[->] (0,0) -- (1.9,-1.1) node[right]{$x_3$};
+    \fill[plotB] (1.5,1.9) circle (1.8pt) node[right]{$\vec x(0)\ne\vec 0$};
+    \draw[very thick, plotC, ->] (1.5,1.9) .. controls (2.2,0.9) and (0.4,1.4) .. (1.1,0.3) .. controls (1.5,-0.5) and (0.3,-0.4) .. (0.05,-0.02);
+    \fill[plotA] (0,0) circle (1.8pt);
+    \node[plotA, left] at (0,-0.15) {$\vec x(T)=\vec 0$};
+    \node[font=\small\bfseries] at (1.2,-1.75) {irányíthatóság};
+  \end{scope}
+  \begin{scope}[xshift=7cm]
+    \draw[->] (0,0) -- (2.8,0.35) node[right]{$x_2$};
+    \draw[->] (0,0) -- (0,2.3) node[above]{$x_1$};
+    \draw[->] (0,0) -- (1.9,-1.1) node[right]{$x_3$};
+    \fill[plotB] (0,0) circle (1.8pt);
+    \node[plotB, left] at (0,-0.15) {$\vec x(0)=\vec 0$};
+    \draw[very thick, plotC, ->] (0.02,0.02) .. controls (0.6,-0.6) and (1.2,0.9) .. (1.6,0.4) .. controls (2.0,0.0) and (2.1,1.0) .. (2.25,1.25);
+    \fill[plotA] (2.3,1.3) circle (1.8pt) node[right]{$\vec x_d=\vec x(T)\ne\vec0$};
+    \node[font=\small\bfseries] at (1.2,-1.75) {elérhetőség};
+  \end{scope}
+\end{tikzpicture}
+\caption{Irányíthatóság és elérhetőség az állapottérben (EA8 2--3.\ o.).}
+\label{fig:t5_irany}
+\end{figure}
+\begin{fontos}[Kálmán-féle rangfeltétel]
+A rendszer irányítható, ha az \textbf{irányíthatósági mátrix} rangja \(n\):
+\[
+\Mc=\begin{bmatrix}\mat B & \mat A\mat B & \mat A^2\mat B & \cdots & \mat A^{n-1}\mat B\end{bmatrix},\qquad
+\rank\Mc=n\quad(\text{SISO: }\det\Mc\ne0).
+\]
+\end{fontos}
+\noindent\textbf{Honnan jön a feltétel?}\sajatjel{} Az állapotegyenlet megoldása (\ref{sec:t6}.\ tétel):
+\[
+\vec x(T)=e^{\mat AT}\vec x(0)+\int_0^Te^{\mat A(T-\tau)}\mat Bu(\tau)\,\dd\tau .
+\]
+A Cayley--Hamilton-tétel szerint \(\mat A^n\) és minden magasabb hatvány
+kifejezhető \(\mat I,\mat A,\dots,\mat A^{n-1}\)-gyel, ezért \(e^{\mat A(T-\tau)}=\sum_{i=0}^{n-1}\alpha_i(T-\tau)\mat A^i\), és így
+\[
+\vec x(T)-e^{\mat AT}\vec x(0)=\sum_{i=0}^{n-1}\mat A^i\mat B\underbrace{\int_0^T\alpha_i(T-\tau)u(\tau)\,\dd\tau}_{\beta_i}=\Mc\,\vec\beta .
+\]
+A bemenettel tehát csak \(\Mc\) oszlopainak irányaiba tudjuk mozgatni az állapotot. Tetszőleges állapot akkor érhető el, ha ezek az oszlopok
+a teljes \(\mathbb R^n\) teret kifeszítik, azaz \(\rank\Mc=n\).
+
+\noindent\emph{Példák (GY9):}
+\[
+\mat A=\begin{bmatrix}-1&2\\-3&5\end{bmatrix},\ \mat B=\begin{bmatrix}1\\0\end{bmatrix}:\ \Mc=\begin{bmatrix}1&-1\\0&-3\end{bmatrix},\ \det\Mc=-3\ne0\ \text{(irányítható)};
+\]
+\[
+\mat A=\begin{bmatrix}-1&1\\0&2\end{bmatrix},\ \mat B=\begin{bmatrix}1\\0\end{bmatrix}:\ \Mc=\begin{bmatrix}1&-1\\0&0\end{bmatrix},\ \det\Mc=0\ \text{(\textbf{nem} irányítható)}
+\]
+(\(\dot x_2=2x_2\)-re \(u\) semmilyen úton nem hat, és ez a módus ráadásul instabil).
+
+% ---------------------------------------------------------------------
+\subsection{Pólusok megválasztása a minőségi jellemzőkből}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.55\textwidth}
+Domináns póluspár: \(s_{1,2}=-\beta\pm j\omega_d\), \(\beta=\zeta\omega_n\).
+\begin{itemize}[leftmargin=*]
+  \item beállási idő: \(t_{\alpha\%}=\frac{1}{\beta}\ln\frac{100}{\alpha}\Rightarrow\beta\);
+  \item túllövés: \(\Delta y\%=e^{-\frac{\beta}{\omega_d}\pi}\cdot100\Rightarrow\omega_d=-\frac{\beta\pi}{\ln(\Delta y\%/100)}\);
+  \item csúcsidő: \(t_p=\frac{\pi}{\omega_d}\);
+  \item \(\tilde p(s)=s^2+2\beta s+\beta^2+\omega_d^2\); \(n>2\)-nél a többi pólus jóval gyorsabb.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\textwidth}
+\centering
+\centering
+\begin{tikzpicture}[font=\small, scale=0.7]
+  % megengedett tartomány: Re<=-beta, |Im|>=omega_d, a kúpon belül (phi=arccos zeta=50 fok)
+  \fill[plotC!25] (-1.6,1.2) -- (-1.6,1.907) -- (-2.77,3.3) -- (-5,3.3) -- (-5,1.2) -- cycle;
+  \fill[plotC!25] (-1.6,-1.2) -- (-1.6,-1.907) -- (-2.77,-3.3) -- (-5,-3.3) -- (-5,-1.2) -- cycle;
+  \draw[->] (-5,0) -- (1.6,0) node[right]{Re};
+  \draw[->] (0,-3.3) -- (0,3.4) node[above]{Im};
+  \draw[thick, plotB] (0,0) -- (-2.77,3.3) node[above, font=\scriptsize]{$\zeta\ge\zeta_{\min}$ (túllövés)};
+  \draw[thick, plotB] (0,0) -- (-2.77,-3.3);
+  \draw[plotB] (-0.7,0) arc (180:130:0.7);
+  \node[plotB, font=\scriptsize] at (-0.98,0.42) {$\varphi$};
+  \draw[thick, plotA, dashed] (-1.6,-3.3) -- (-1.6,3.3);
+  \node[plotA, font=\scriptsize, anchor=north east, fill=white, inner sep=1pt] at (-1.65,-0.08) {$-\beta$ ($t_s$)};
+  \draw[thick, plotD, dashed] (-5,1.2) -- (0.3,1.2) node[right, font=\scriptsize]{$\omega_d$ ($t_p$)};
+  \draw[thick, plotD, dashed] (-5,-1.2) -- (0.3,-1.2) node[right, font=\scriptsize]{$-\omega_d$};
+  \node[plotC!50!black, font=\scriptsize, align=center] at (-3.9,2.3) {megengedett\\tartomány};
+  \fill[black] (-2.3,1.75) circle (2pt);
+  \fill[black] (-2.3,-1.75) circle (2pt);
+  \node[font=\scriptsize, right] at (-2.3,-1.75) {$s_2$};
+  \node[font=\scriptsize, right] at (-2.3,1.75) {$s_1$};
+\end{tikzpicture}
+\captionof{figure}{Megengedett pólustartomány (EA8 2.\ o.): a túllövés a \(\varphi=\arccos\zeta\) kúpot, a beállási idő a \(-\beta\),
+a csúcsidő a \(\pm\omega_d\) egyeneseket adja.}
+\label{fig:t5_polustart}
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{Az állapot-visszacsatolás tervezésének lépései (SISO)}
+% ---------------------------------------------------------------------
+\paragraph{Miért a kanonikus alak?} Mivel \(\mat B_c=[0\cdots0\ 1]\T\), a \(\mat B_c\tilde{\mat K}\) szorzat csak \(\mat A_c\) \textbf{utolsó sorát}
+módosítja, vagyis minden \(\tilde k_i\) pontosan egy együtthatót állít:
+\[
+\tilde{\mat A}_c=\mat A_c-\mat B_c\tilde{\mat K}=
+\begin{bmatrix}0&1&\cdots&0\\ \vdots&&\ddots&\vdots\\0&0&\cdots&1\\-a_0-\tilde k_1&-a_1-\tilde k_2&\cdots&-a_{n-1}-\tilde k_n\end{bmatrix}
+\stackrel{!}{=}
+\begin{bmatrix}0&1&\cdots&0\\ \vdots&&\ddots&\vdots\\0&0&\cdots&1\\-\tilde a_0&-\tilde a_1&\cdots&-\tilde a_{n-1}\end{bmatrix} .
+\]
+Innen \(\boxed{\tilde k_i=\tilde a_{i-1}-a_{i-1}}\), vagyis az új és a régi karakterisztikus polinom együtthatóinak különbsége. A \(\tilde{\mat K}\) azonban a kanonikus alak állapotaihoz
+tartozik, nem az eredetiekhez, ezért vissza kell transzformálni.
+\begin{fontos}[Hasonlósági transzformáció (zh2 dia 12., EA8 4--5.\ o.)]
+Új állapot: \(\vec z=\mat T\vec x\), azaz \(\vec x=\mat T^{-1}\vec z\). Behelyettesítve az állapotegyenletbe:
+\[
+\dot{\vec z}=\underbrace{\mat T\mat A\mat T^{-1}}_{\mat A_c}\vec z+\underbrace{\mat T\mat B}_{\mat B_c}u,\qquad
+y=\underbrace{\mat C\mat T^{-1}}_{\mat C_c}\vec z .
+\]
+\textbf{Visszatérés}: \(u=-\tilde{\mat K}\vec z=-\tilde{\mat K}\mat T\vec x\ \Rightarrow\ \boxed{\mat K=\tilde{\mat K}\mat T}\).\\[1mm]
+\textbf{\(\mat T\) meghatározása} a két alak irányíthatósági mátrixából:
+\[
+\tilde{\mat M}_c=[\mat B_c\ \ \mat A_c\mat B_c\ \cdots]=[\mat T\mat B\ \ \mat T\mat A\mat T^{-1}\mat T\mat B\ \cdots]=\mat T\,[\mat B\ \ \mat A\mat B\ \cdots]=\mat T\Mc
+\ \Rightarrow\ \boxed{\mat T=\tilde{\mat M}_c\Mc^{-1}} .
+\]
+Ehhez kell \(\Mc^{-1}\), vagyis az irányíthatóság.
+\end{fontos}
+\noindent A transzformáció a pólusokat nem változtatja meg, mert \(\det(s\mat I-\mat T\mat A\mat T^{-1})=\det\mat T\,\det(s\mat I-\mat A)\,\det\mat T^{-1}=\det(s\mat I-\mat A)\):
+ugyanaz a rendszer, csak más alakban. Ezért a \(\tilde{\mat K}\)-val beállított pólusok az eredeti rendszerben is érvényesek.\sajatjel{}
+
+\begin{fontos}[Az állapot-visszacsatolás tervezésének menete (zh2 dia 13., 16.; GY9)]
+\begin{enumerate}[leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \textbf{Irányíthatóság}: \(\det\Mc\ne0\).
+  \item \textbf{Pólusok} az előírt minőségi jellemzőkből (\(\Delta y\), \(t_s\), \(t_p\)): \(\tilde s_1,\dots,\tilde s_n\).
+  \item \textbf{Karakterisztikus polinom}: \(\tilde p(s)=\prod(s-\tilde s_i)=s^n+\tilde a_{n-1}s^{n-1}+\dots+\tilde a_0\).
+  \item \(\tilde{\mat A}_c\): kanonikus alak, utolsó sor \(-\tilde a_0,\dots,-\tilde a_{n-1}\).
+  \item A szakasz \textbf{irányíthatósági kanonikus alakja} (\(\mat A_c,\mat B_c\), pl.\ \(W(s)\)-ből).
+  \item \(\tilde{\mat K}\) az \(\tilde{\mat A}_c=\mat A_c-\mat B_c\tilde{\mat K}\) összevetéséből: \(\tilde k_i=\tilde a_{i-1}-a_{i-1}\).
+  \item \textbf{Visszatérés}: \(\mat K=\tilde{\mat K}\mat T\), \(\mat T=\tilde{\mat M}_c\Mc^{-1}\) (ha az alak már kanonikus: \(\mat T=\mat I\)).
+\end{enumerate}
+A 2--6.\ lépés egyben: \textbf{Ackermann-formula} \(\mat K=[0\cdots0\ 1]\,\Mc^{-1}\,\tilde p(\mat A)\) (zh2 dia 17.).
+\end{fontos}
+
+\paragraph{Kidolgozott példa (GY9).} \(\mat A=\begin{bmatrix}1&0\\0&-5\end{bmatrix}\), \(\mat B=\begin{bmatrix}1\\1\end{bmatrix}\) (diagonális alak,
+\(s=1\) pólus: \textbf{instabil}); előírás: \(t_{5\%}=1\) s, \(\Delta y=9{,}48\%\).
+\begin{enumerate}[align=left, leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \(\Mc=\begin{bmatrix}1&1\\1&-5\end{bmatrix}\), \(\det\Mc=-6\ne0\): irányítható.
+  \item \(\beta\approx3/t_{5\%}=3\), \(\omega_d=-\frac{\beta\pi}{\ln(\Delta y\%/100)}=-\frac{3\pi}{\ln0{,}0948}=4\Rightarrow\tilde s_{1,2}=-3\pm4j\).
+  \item \(\tilde p(s)=(s+3)^2+4^2=s^2+6s+25\).
+  \item[3--5.] A szakasz karakterisztikus polinomja \(\det(s\mat I-\mat A)=(s-1)(s+5)=s^2+4s-5\), tehát
+\(\mat A_c=\begin{bmatrix}0&1\\5&-4\end{bmatrix}\), \(\mat B_c=\begin{bmatrix}0\\1\end{bmatrix}\), az előírt \(\tilde{\mat A}_c=\begin{bmatrix}0&1\\-25&-6\end{bmatrix}\).
+Az együtthatók különbsége: \(\tilde{\mat K}=[25-(-5)\ \ \ 6-4]=[30\ \ 2]\).
+  \setcounter{enumi}{5}
+  \item \(\tilde{\mat M}_c=\begin{bmatrix}0&1\\1&-4\end{bmatrix}\), \(\Mc^{-1}=\frac16\begin{bmatrix}5&1\\1&-1\end{bmatrix}\),
+\(\mat T=\tilde{\mat M}_c\Mc^{-1}=\frac16\begin{bmatrix}1&-1\\1&5\end{bmatrix}\), \(\boxed{\mat K=\tilde{\mat K}\mat T=\tfrac16[32\ \ -20]}\).
+\end{enumerate}
+\textbf{Ellenőrzés}: \(\mat A-\mat B\mat K=\frac16\begin{bmatrix}-26&20\\-32&-10\end{bmatrix}\), nyoma \(-6\), determinánsa \(\frac{260+640}{36}=25\), tehát
+karakterisztikus polinomja \(s^2+6s+25\) \checkmark.
+\forras{EA7; EA8 1--7.\ o.; zh2 diák 4--17.; GY8; GY9; Labor 5.}

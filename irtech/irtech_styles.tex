@@ -1,0 +1,64 @@
+% =====================================================================
+%  Közös stílusok: a fődokumentum ÉS az egyedi ábra-tesztek is ezt használják
+% =====================================================================
+\usepackage{amsmath,amssymb,mathtools,bm,cancel}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+  decorations.markings,decorations.pathreplacing,fit,backgrounds,babel,patterns,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{/pgf/number format/use comma}
+\usepgfplotslibrary{fillbetween,groupplots}
+
+% ---------- Színek ----------
+\definecolor{bmeblue}{RGB}{0,62,120}
+\definecolor{tealc}{RGB}{0,128,128}
+\definecolor{sajatc}{RGB}{205,95,0}
+\definecolor{fontosc}{RGB}{0,120,60}
+\definecolor{megjc}{RGB}{110,110,110}
+\definecolor{plotA}{RGB}{0,90,181}
+\definecolor{plotB}{RGB}{220,50,32}
+\definecolor{plotC}{RGB}{0,150,70}
+\definecolor{plotD}{RGB}{160,80,200}
+
+% ---------- Mátrix / vektor jelölések (a diák félkövér jelölését követve) ----------
+\newcommand{\mat}[1]{\mathbf{#1}}           % mátrix: \mat{A}
+\renewcommand{\vec}[1]{\mathbf{#1}}         % vektor: \vec{x}
+\newcommand{\xd}{\dot{\vec{x}}}
+\newcommand{\xh}{\hat{\vec{x}}}
+\newcommand{\T}{^{\top}}
+\newcommand{\inv}{^{-1}}
+\newcommand{\Lap}{\mathcal{L}}
+\newcommand{\Zt}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\jw}{j\omega}
+\newcommand{\Wo}{W_{\mathrm{o}}}
+\newcommand{\Wc}{W_{\mathrm{c}}}
+\newcommand{\Wp}{W_{\mathrm{p}}}
+\newcommand{\Wv}{W_{\mathrm{v}}}
+\newcommand{\Wcl}{W_{\mathrm{cl}}}
+\newcommand{\Mc}{\mat{M}_{\mathrm{c}}}
+\newcommand{\Mo}{\mat{M}_{\mathrm{o}}}
+\newcommand{\rank}{\operatorname{rank}}
+\providecommand{\arctg}{\operatorname{arctg}}
+\providecommand{\tg}{\operatorname{tg}}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\Imag}{\operatorname{Im}}
+
+% ---------- TikZ stílusok blokkdiagramokhoz ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  blk/.style={draw, thick, rectangle, minimum height=8mm, minimum width=12mm,
+              align=center, fill=white, rounded corners=1pt},
+  blkc/.style={blk, fill=tealc!8},
+  sumn/.style={draw, thick, circle, minimum size=5mm, inner sep=0pt},
+  pnt/.style={circle, fill, inner sep=1.1pt},
+  sig/.style={->, thick},
+  lbl/.style={font=\small},
+  slbl/.style={font=\scriptsize},
+  dashedbox/.style={draw, dashed, rounded corners, inner sep=6pt},
+}
+% kis "−" jel az összegzőcsomópont mellé
+\newcommand{\minus}[1][below left]{node[#1, inner sep=1pt, font=\small]{$-$}}

@@ -1,0 +1,191 @@
+% =====================================================================
+%  2. TÉTEL – Rugalmasságtan alapegyenletei, Lamé–Navier-egyenlet
+% =====================================================================
+\clearpage
+\section{A rugalmasságtan alapegyenletei és a Lamé--Navier-egyenlet}
+\label{sec:t2}
+\markboth{2.\ Rugalmasságtan, Lamé--Navier}{}
+
+\begin{tetelszoveg}
+\textbf{2.} Ismertesse a rugalmasságtan alapegyenleteit és ezek felhasználásával a Lamé-Navier-féle egyenlet felírását.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Feltételezések (kis alakváltozás, lineárisan rugalmas, homogén, izotróp); az alapmennyiségek:
+        \(\vc u\), \(\mx\varepsilon\), \(\mx\sigma\) -- mit jelentenek, szemléltetésük. (3 perc)
+  \item A három alapegyenlet: (1) geometriai \(\vc u\to\mx\varepsilon\); (2) anyagtörvény (Hooke, \(E,\nu\) ill.\ Lamé
+        \(\lambda,\mu\)) \(\mx\varepsilon\to\mx\sigma\); (3) mozgás-/egyensúlyi egyenlet \(\mx\sigma\to\vc u\);
+        a 2D egyensúly ellenőrzése (példa), \(\mx\sigma=\mx\sigma\T\). (6 perc)
+  \item Lamé--Navier levezetése: geometriai \(\to\) Hooke (Lamé-alak) \(\to\) egyensúlyi egyenlet. (4 perc)
+  \item Peremfeltételek; megoldási lehetőségek (analitikus, véges differencia, végeselem \(\to\mx K\vc U=\vc F\)). (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Feltételezések és alapmennyiségek}
+% ---------------------------------------------------------------------
+\textbf{Feltételezések} (EA04/13): \emph{kis deformációk és alakváltozások}; \emph{lineárisan rugalmas, homogén,
+izotróp} anyagi viselkedés. Az anyagi pontokat Descartes-féle derékszögű koordináta-rendszerben, a helyvektorukkal
+(\(\vc r_P\)) azonosítjuk.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea04_elmoz.png}\\{\footnotesize (a) elmozdulásvektor (EA04/14)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.24\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea04_trieder.png}\\{\footnotesize (b) elemi triéder (EA04/15)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.31\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea04_kocka.png}\\{\footnotesize (c) feszültségi kiskocka (EA04/16)}
+\end{minipage}
+\caption{A rugalmasságtan alapmennyiségeinek szemléltetése.}
+\label{fig:t2_menny}
+\end{figure}
+
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Elmozdulásmező} -- vektormező (\(\mathbb R^3\to\mathbb R^3\)):
+        \(\vc u(x,y,z)=[u_x\ u_y\ u_z]\T\). Szemléltetése az elmozdulásvektor (\(P\to P'\)). Kis elmozdulásoknál a
+        deformált és a kiinduló konfiguráció megegyezik (az egyensúlyt a kiinduló alakon írjuk fel).
+  \item \textbf{Alakváltozási tenzor} -- másodrendű, szimmetrikus tenzormező (\(\mathbb R^3\to\mathbb R^3\times\mathbb R^3\)):
+        \[\mx\varepsilon=\begin{bmatrix}\varepsilon_x&\tfrac12\gamma_{xy}&\tfrac12\gamma_{xz}\\
+        \tfrac12\gamma_{xy}&\varepsilon_y&\tfrac12\gamma_{yz}\\ \tfrac12\gamma_{xz}&\tfrac12\gamma_{yz}&\varepsilon_z\end{bmatrix}\]
+        (\(\varepsilon\): fajlagos nyúlások, \(\gamma\): szögtorzulások); szemléltetése az elemi triéder.
+  \item \textbf{Feszültségi tenzor} -- másodrendű tenzormező:
+        \(\mx\sigma=\left[\begin{smallmatrix}\sigma_x&\tau_{xy}&\tau_{xz}\\ \tau_{xy}&\sigma_y&\tau_{yz}\\
+        \tau_{xz}&\tau_{yz}&\sigma_z\end{smallmatrix}\right]\) (\(\sigma\): normál-, \(\tau\): csúsztatófeszültségek);
+        szemléltetése a feszültségi kiskocka.
+\end{itemize}
+Terheletlen állapotban mindhárom zérus: \(\vc u=\vc0\), \(\mx\varepsilon=\mx0\), \(\mx\sigma=\mx0\).
+
+% ---------------------------------------------------------------------
+\subsection{A rugalmasságtan alapegyenletei}
+% ---------------------------------------------------------------------
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  q/.style={draw,thick,rounded corners=2pt,minimum width=1.6cm,minimum height=8mm,font=\large},
+  e/.style={-{Stealth[length=2.6mm]},thick}]
+\node[q,blue!70!black] (u) at (0,0) {\(\vc u\)};
+\node[q,green!50!black] (eps) at (5,0) {\(\mx\varepsilon\)};
+\node[q,red!80!black] (sig) at (10,0) {\(\mx\sigma\)};
+\draw[e] (u) -- node[above,font=\footnotesize,align=center]{(1) geometriai\\egyenlet} (eps);
+\draw[e] (eps) -- node[above,font=\footnotesize,align=center]{(2) anyagtörvény\\(Hooke)} (sig);
+\draw[e] (sig.south) -- ++(0,-0.6) -| node[pos=0.25,below,font=\footnotesize]{(3) mozgás- / egyensúlyi egyenlet} (u.south);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{(1) Geometriai egyenlet} (\(\vc u\to\mx\varepsilon\), EA04/17):
+\[
+\begin{gathered}
+\mx\varepsilon=\tfrac12\bigl(\grad\vc u+\grad\T\vc u\bigr),\qquad
+\varepsilon_x=\frac{\partial u_x}{\partial x},\ \ \varepsilon_y=\frac{\partial u_y}{\partial y},\ \
+\varepsilon_z=\frac{\partial u_z}{\partial z},\\
+\gamma_{xy}=\frac{\partial u_x}{\partial y}+\frac{\partial u_y}{\partial x},\quad
+\gamma_{xz}=\frac{\partial u_x}{\partial z}+\frac{\partial u_z}{\partial x},\quad
+\gamma_{yz}=\frac{\partial u_y}{\partial z}+\frac{\partial u_z}{\partial y}.\end{gathered}
+\]
+(\(\grad\vc u\) a \(3\times3\)-as derivált-mátrix, \([\grad\vc u]_{ij}=\partial u_i/\partial x_j\); \(\mx\varepsilon\) ennek
+szimmetrikus része.)
+
+\paragraph{(2) Anyagtörvény} (\(\mx\varepsilon\to\mx\sigma\), EA04/18--19), az általános Hooke-törvény:
+\[
+\mx\sigma=\frac{E}{1+\nu}\Bigl(\mx\varepsilon+\frac{\nu}{1-2\nu}\,\varepsilon_I\,\mx E\Bigr),\qquad
+\varepsilon_I=\operatorname{tr}\mx\varepsilon=\varepsilon_x+\varepsilon_y+\varepsilon_z ,
+\]
+ahol \(\mx E\) az egységtenzor. Két anyagparaméter: \(E\) rugalmassági modulus [Pa], \(\nu\) Poisson-tényező [1]
+(fizikailag lehetséges tartomány: \(-1<\nu<1/2\)). \textbf{Alternatív (Lamé-féle) felírás}:
+\begin{fontos}[Hooke-törvény Lamé-alakban]
+\[
+\mx\sigma=2\mu\,\mx\varepsilon+\lambda\,(\operatorname{tr}\mx\varepsilon)\,\mx E,\qquad
+\mu=G=\frac{E}{2(1+\nu)},\qquad \lambda=\frac{E\nu}{(1+\nu)(1-2\nu)}\quad\text{(Lamé-féle paraméterek).}
+\]
+\end{fontos}
+
+\paragraph{(3) Mozgásegyenlet} (\(\mx\sigma\to\vc u\), EA04/20--21), a \textbf{Cauchy-féle mozgásegyenlet}:
+\[
+\divg\mx\sigma+\vc b=\rho\,\ddot{\vc u},
+\]
+\(\vc b=[b_x\ b_y\ b_z]\T\) a térfogaton megoszló erőrendszer [N/m\(^3\)], \(\rho\) a sűrűség(mező) [kg/m\(^3\)],
+\(\ddot{\vc u}=\partial^2\vc u/\partial t^2\) a gyorsulásmező. \textbf{Statikus esetben} \(\ddot{\vc u}=\vc 0\), így az
+\textbf{egyensúlyi egyenlet}: \(\divg\mx\sigma+\vc b=\vc 0\).
+
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{Ellenőrzés 2D példán} (EA04/22--25). A \(\mathrm dx\times\mathrm dy\) (egységnyi vastag) elemi lapon a
+szemközti oldalakon a feszültségek növekménnyel szerepelnek: \(\mathrm d\sigma_x=\frac{\partial\sigma_x}{\partial x}\mathrm dx\),
+\(\mathrm d\sigma_y=\frac{\partial\sigma_y}{\partial y}\mathrm dy\), stb. \(\sum F_x=0\)-ból, \(\mathrm dx\,\mathrm dy\)-nal
+osztva, majd \(\sum F_y=0\)-ból:
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}\centering
+\includegraphics[width=0.9\linewidth]{img/ea04_egyens.png}\\
+{\footnotesize Elemi lap egyensúlya (EA04/22)}
+\end{minipage}
+\[
+\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+b_x=0,\qquad
+\frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+b_y=0,
+\]
+\(\sum M_z=0\)-ból (a másodrendűen kicsi tagok elhagyásával) \(\tau_{xy}=\tau_{yx}\): a \textbf{feszültségi tenzor
+szimmetrikus}, \(\mx\sigma=\mx\sigma\T\). 3D-re általánosítva (belátható):
+\[
+\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{xy}}{\partial y}+\frac{\partial\tau_{xz}}{\partial z}+b_x=0,\quad
+\frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+\frac{\partial\tau_{yz}}{\partial z}+b_y=0,\quad
+\frac{\partial\tau_{xz}}{\partial x}+\frac{\partial\tau_{yz}}{\partial y}+\frac{\partial\sigma_z}{\partial z}+b_z=0 .
+\]
+Megjegyzés: a diák (EA04/23, 25) a deriválásokat ,,soronként'' írják
+(\(\partial\tau_{xy}/\partial x\), \(\partial\tau_{xz}/\partial x\), \dots); a helyes alak a fenti: az \(x\) irányú
+egyenletben a \(\tau\)-k az \(y\) ill.\ \(z\) szerint deriválódnak (a \(\mx\sigma\) sorainak divergenciája).
+
+% ---------------------------------------------------------------------
+\subsection{A Lamé--Navier-egyenlet felírása}
+% ---------------------------------------------------------------------
+Helyettesítsünk be (EA04/26):\\
+\textbf{1.\ lépés}: a geometriai egyenletet a Hooke-törvénybe (Lamé-alak):
+\[
+\mx\sigma=\mu\bigl(\grad\vc u+\grad\T\vc u\bigr)+\frac{\lambda}{2}\operatorname{tr}\bigl(\grad\vc u+\grad\T\vc u\bigr)\mx E
+=\mu\bigl(\grad\vc u+\grad\T\vc u\bigr)+\lambda\,(\divg\vc u)\,\mx E
+\]
+(mert \(\operatorname{tr}\grad\vc u=\partial u_x/\partial x+\partial u_y/\partial y+\partial u_z/\partial z=\divg\vc u\)).\\
+\textbf{2.\ lépés}: ezt visszaírjuk az egyensúlyi egyenletbe:
+\[
+\mu\,\divg\bigl(\grad\vc u+\grad\T\vc u\bigr)+\lambda\,\divg\bigl((\divg\vc u)\,\mx E\bigr)+\vc b=\vc 0 .
+\]
+\begin{sajat}[a 2.\ lépés azonosságai]
+\[
+\divg(\grad\vc u)=\Delta\vc u,\qquad
+\divg(\grad\T\vc u)=\grad(\divg\vc u),\qquad
+\divg\bigl((\divg\vc u)\mx E\bigr)=\grad(\divg\vc u),
+\]
+így \(\mu\Delta\vc u+\mu\grad\divg\vc u+\lambda\grad\divg\vc u+\vc b=\vc0\).
+\end{sajat}
+\begin{fontos}[Lamé--Navier-egyenlet (statikus eset)]
+\[
+(\lambda+\mu)\,\grad(\divg\vc u)+\mu\,\Delta\vc u+\vc b=\vc 0
+\qquad\Longleftrightarrow\qquad
+\Delta\vc u+\frac{1}{1-2\nu}\grad(\divg\vc u)+\frac1G\vc b=\vc 0 .
+\]
+\end{fontos}
+Megjegyzés: a diák (EA04/26--30) az első alakban \(\lambda\Delta\vc u\)-t írnak; a helyes együttható \(\mu\) -- ezt
+a dia 28 második (helyes) alakja is mutatja, ami \(\mu=G\)-vel osztva adódik \(\bigl(\frac{\lambda+\mu}{\mu}=\frac1{1-2\nu}\bigr)\).
+
+\noindent\begin{minipage}[c]{0.7\textwidth}
+\textbf{Jellemzői} (EA04/27): másodrendű parciális differenciálegyenlet-rendszer (3 egyenlet) az \(\vc u(x,y,z)\)
+elmozdulásmezőre felírva; a rugalmas test minden pontjában teljesülnie kell; a cél: a megadott
+\textbf{peremfeltételek} mellett megoldani \(\vc u(x,y,z)\)-re:
+\begin{itemize}[itemsep=1pt]
+  \item \emph{kényszerek}: adott elmozdulások kötöttek (pl.\ befogás: \(\vc u=\vc 0\));
+  \item \emph{terhelések}: adott \(\vc n\) normálisú peremen ismert a terhelés: \(\mx\sigma\,\vc n=\vc p\).
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.26\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea04_perem.png}\\{\footnotesize Peremfeltételek (EA04/27)}
+\end{minipage}
+
+\medskip
+\textbf{Megoldás} (EA04/29): \emph{analitikusan} csak nagyon korlátozottan érhető el (pl.\ rúdmodellnél a
+rugalmas szál differenciálegyenlete; statikailag határozatlan esetekben közvetlenül nem működik).
+\emph{Numerikusan}: (a) az eredeti differenciálegyenletet oldjuk meg közelítőleg (pl.\ véges differencia módszer);
+(b) az eredeti differenciálegyenletet átalakítjuk-átkonvertáljuk megfelelő közelítést feltételezve -- ez a
+\textbf{végeselem-módszer}: a Lamé--Navier-egyenlet helyett a \(\mx K\vc U=\vc F\) merevségi egyenletet oldjuk meg;
+az átvezetés mechanikai elve a teljes potenciális energia minimumelve (\ref{sec:t3}.\ tétel).
+
+\forras{EA04/13--29 (rugalmasságtan összefoglaló, alapegyenletek, Lamé--Navier).}

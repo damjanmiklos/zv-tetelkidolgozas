@@ -1,0 +1,275 @@
+% =====================================================================
+%  2. TÉTEL – Stabilitási definíciók és kritériumok zárt körre
+% =====================================================================
+\clearpage
+\section{Stabilitás: definíciók és kritériumok zárt szabályozási körre}
+\label{sec:t2}
+
+\begin{tetelszoveg}
+\textbf{2.} Mutassa be lineáris időinvariáns rendszerekre vonatkozóan az alapvető stabilitási definíciókat
+és azok kritériumait zárt szabályozási körre alkalmazva!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item A stabilitás az első követelmény; zárt kör: \(\Wcl=\frac{\Wc\Wp}{1+\Wo}\). (1 perc)
+  \item \textbf{BIBO stabilitás}: definíció, levezetés a konvolúcióból \(\Rightarrow\int_0^\infty|w|\dd\tau<\infty\). (3 perc)
+  \item \textbf{Aszimptotikus stabilitás}: \(\lim y(t)=0\); \(y=\sum g_ie^{p_it}\Rightarrow\Real\{p_i\}<0\);
+        zárt körre \(p(s)=D_o+N_o\). Pólus-ábra. (3 perc)
+  \item \textbf{Routh--Hurwitz}: \(a_i>0\) (szükséges), \(\Delta_i>0\) (elégséges); Hurwitz-mátrix; példa. (4 perc)
+  \item \textbf{Bode-kritérium}: kritikus pont \(\Wo=-1\); \(\varphi_t>0\), \(\kappa_t>1\); ábra. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+A stabilitás a szabályozási kör \textbf{első és legfontosabb} követelménye: instabil körnél a többi (pontosság,
+gyorsaság) értelmetlen. A definíciókat általános \(W(s)\) LTI rendszerre mondjuk ki, majd a zárt körre
+alkalmazzuk: \(\Wcl=\frac{\Wc\Wp}{1+\Wo}\), \(\Wo=\Wc\Wp\Wv\).
+
+% ---------------------------------------------------------------------
+\subsection{Gerjesztés-válasz (BIBO) stabilitás}
+% ---------------------------------------------------------------------
+\begin{fontos}[Definíció -- BIBO stabilitás (bounded-input, bounded-output)]
+Egy LTI rendszer BIBO stabil, ha \textbf{korlátos bemenetre adott válasza is korlátos}:
+\(|u(t)|\le A<\infty\Rightarrow|y(t)|\le B<\infty\).
+\end{fontos}
+\textbf{Levezetés.} A válasz a súlyfüggvénnyel (impulzusválasszal) felírt konvolúció:
+\[
+|y(t)|=\Bigl|\int_0^\infty w(\tau)u(t-\tau)\dd\tau\Bigr|\le\int_0^\infty|w(\tau)|\,|u(t-\tau)|\dd\tau
+\le A\int_0^\infty|w(\tau)|\dd\tau .
+\]
+\textbf{Kritérium:} BIBO stabil, ha \(w(t)\) \textbf{abszolút integrálható}: \(\boxed{\int_0^\infty|w(\tau)|\dd\tau<\infty}\)
+(ehhez szükséges \(\lim_{t\to\infty}w(t)=0\)). Például az integrátor (\(w=\eps(t)\)) nem BIBO stabil:
+ugrásra rámpa a válasz.\sajatjel{}
+
+% ---------------------------------------------------------------------
+\subsection{Aszimptotikus stabilitás (a magára hagyott rendszer stabilitása)}
+% ---------------------------------------------------------------------
+\begin{fontos}[Definíció és kritérium -- aszimptotikus stabilitás]
+A rendszer aszimptotikusan stabil, ha a nyugalmi helyzetből kitérítve, majd magára hagyva (\(u=0\))
+visszatér oda: \(\lim_{t\to\infty}y(t)=0\). Dirac-impulzussal kitérítve \(y=w\), tehát \(\lim_{t\to\infty}w(t)=0\).
+Egyszeres pólusokkal \(y(t)=\sum_i g_ie^{p_it}\), ami akkor és csak akkor tart 0-hoz, ha
+\[
+\boxed{\Real\{p_i\}<0,\quad\forall i}\qquad\text{(minden pólus a bal félsíkon).}
+\]
+Van jobb félsíkbeli pólus \(\Rightarrow\) \textbf{instabil}; egyszeres pólus a képzetes tengelyen, a többi a bal
+félsíkon \(\Rightarrow\) \textbf{határhelyzet}.
+\end{fontos}
+\textbf{Zárt körre} (\(\Wv=1\)): \(\Wo=N_o/D_o\Rightarrow\Wcl=\frac{N_o}{D_o+N_o}\). A
+\(p(s)=D_o(s)+N_o(s)\) a zárt kör \textbf{karakterisztikus polinomja}; gyökei a zárt kör pólusai.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize, >={Stealth[length=1.6mm]},
+  pole/.style={thick, cross out, draw, minimum size=4pt, inner sep=0pt}]
+\newcommand{\splane}{%
+  \draw[->] (-0.9,0) -- (0.9,0) node[right]{$\Real$};
+  \draw[->] (0,-0.8) -- (0,0.85) node[above]{$\Imag$};}
+\newcommand{\taxis}{%
+  \draw[->] (0,0) -- (2.5,0) node[right]{$t$};
+  \draw[->] (0,-0.9) -- (0,1.05) node[above]{$y(t)$};}
+% ---------- 1. sor: stabil
+\begin{scope}[shift={(0,0)}]
+  \splane \node[pole, plotA] at (-0.55,0) {}; \node[plotA, below] at (-0.55,-0.05) {$-\beta$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotA, thick, domain=0:2.3, samples=60] plot (\x,{0.9*exp(-1.6*\x)});
+    \node[plotA] at (1.6,0.6) {$e^{-\beta t}$};
+  \end{scope}
+\end{scope}
+\begin{scope}[shift={(6.6,0)}]
+  \splane \node[pole, plotA] at (-0.45,0.5) {}; \node[pole, plotA] at (-0.45,-0.5) {};
+  \node[plotA, above left, inner sep=1pt] at (-0.45,0.6) {$-\beta\pm j\gamma$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotA, thick, domain=0:2.3, samples=120] plot (\x,{0.9*exp(-1.3*\x)*cos(9*\x r)});
+    \draw[plotA!50, densely dotted, domain=0:2.3, samples=40] plot (\x,{0.9*exp(-1.3*\x)});
+    \draw[plotA!50, densely dotted, domain=0:2.3, samples=40] plot (\x,{-0.9*exp(-1.3*\x)});
+  \end{scope}
+  \node[draw=plotA, text=plotA, font=\scriptsize\bfseries] at (5.9,0.6) {STABIL};
+\end{scope}
+% ---------- 2. sor: határhelyzet
+\begin{scope}[shift={(0,-2.3)}]
+  \splane \node[pole, plotC] at (0,0) {}; \node[plotC, below right] at (0,0) {$0$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotC, thick] (0,0.6) -- (2.3,0.6); \node[plotC, above] at (1.6,0.6) {$e^{0t}=1$};
+  \end{scope}
+\end{scope}
+\begin{scope}[shift={(6.6,-2.3)}]
+  \splane \node[pole, plotC] at (0,0.5) {}; \node[pole, plotC] at (0,-0.5) {};
+  \node[plotC, left] at (-0.05,0.5) {$\pm j\gamma$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotC, thick, domain=0:2.3, samples=120] plot (\x,{0.6*cos(7*\x r)});
+  \end{scope}
+  \node[draw=plotC, text=plotC, font=\scriptsize\bfseries, align=center] at (5.9,0.6) {HATÁR-\\HELYZET};
+\end{scope}
+% ---------- 3. sor: instabil
+\begin{scope}[shift={(0,-4.6)}]
+  \splane \node[pole, plotB] at (0.55,0) {}; \node[plotB, below] at (0.55,-0.05) {$\beta$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotB, thick, domain=0:2.0, samples=60] plot (\x,{0.12*exp(1.05*\x)});
+    \node[plotB] at (1.6,0.9) {$e^{\beta t}$};
+  \end{scope}
+\end{scope}
+\begin{scope}[shift={(6.6,-4.6)}]
+  \splane \node[pole, plotB] at (0.45,0.5) {}; \node[pole, plotB] at (0.45,-0.5) {};
+  \node[plotB, right] at (0.5,0.5) {$\beta\pm j\gamma$};
+  \draw[->, thick, gray] (1.5,0) -- (1.95,0);
+  \begin{scope}[shift={(2.3,0)}] \taxis
+    \draw[plotB, thick, domain=0:2.3, samples=150] plot (\x,{0.1*exp(1.05*\x)*cos(9*\x r)});
+    \draw[plotB!50, densely dotted, domain=0:2.3, samples=40] plot (\x,{0.1*exp(1.05*\x)});
+    \draw[plotB!50, densely dotted, domain=0:2.3, samples=40] plot (\x,{-0.1*exp(1.05*\x)});
+  \end{scope}
+  \node[draw=plotB, text=plotB, font=\scriptsize\bfseries] at (5.9,0.6) {INSTABIL};
+\end{scope}
+\end{tikzpicture}
+\caption{A pólusok helye és a magára hagyott rendszer válasza (EA2 4.\ o.\ alapján).}
+\label{fig:t2_polusok}
+\end{figure}
+
+A pólusokat ötödfoktól nem lehet zárt képlettel kiszámolni, ezért \textbf{stabilitási kritériumokat} használunk:
+algebrai (Routh--Hurwitz) és frekvenciatartománybeli (Bode, Nyquist) kritériumokat.
+
+% ---------------------------------------------------------------------
+\subsection{Routh--Hurwitz-féle stabilitási kritérium}
+% ---------------------------------------------------------------------
+\(p(s)=a_ns^n+a_{n-1}s^{n-1}+\dots+a_1s+a_0\), \(a_n>0\).
+\begin{fontos}[Routh--Hurwitz-kritérium]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Szükséges feltétel}: minden együttható pozitív, \(a_i>0\).
+  \item \textbf{Elégséges feltétel}: a \(\mat H\) Hurwitz-mátrix minden főminora pozitív, \(\Delta_i=\det\mat H_i>0\).
+\end{itemize}
+\(n=2\): a szükséges feltétel elégséges is. \quad \(n=3\): \(a_i>0\) és \(\boxed{a_2a_1>a_3a_0}\).
+\end{fontos}
+A mátrix első sora \(a_{n-1},a_{n-3},\dots\), a második \(a_n,a_{n-2},\dots\), a további sorpárok egy oszloppal
+jobbra tolva; a főátlóban \(a_{n-1},\dots,a_0\). Mivel \(\Delta_n=a_0\Delta_{n-1}\), az utolsó feltétel magától teljesül.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+  \matrix (m) [matrix of math nodes, left delimiter={[}, right delimiter={]},
+     nodes={minimum width=11mm, minimum height=6.5mm, anchor=center},
+     column sep=1mm, row sep=1mm] {
+    a_{n-1} & a_{n-3} & a_{n-5} & \cdots & 0 \\
+    a_{n}   & a_{n-2} & a_{n-4} & \cdots & 0 \\
+    0       & a_{n-1} & a_{n-3} & \cdots & 0 \\
+    \vdots  & \vdots  & \vdots  & \ddots & \vdots \\
+    0       & 0       & 0       & \cdots & a_0 \\
+  };
+  \node[left=6mm of m] {$\mat H=$};
+  \draw[plotC, thick] ($(m-1-1.north west)+(-0.05,0.05)$) rectangle ($(m-1-1.south east)+(0.05,-0.02)$);
+  \draw[plotA, thick] ($(m-1-1.north west)+(-0.1,0.1)$) rectangle ($(m-2-2.south east)+(0.08,-0.05)$);
+  \draw[plotD, thick] ($(m-1-1.north west)+(-0.15,0.15)$) rectangle ($(m-3-3.south east)+(0.1,-0.08)$);
+  \node[plotC, font=\small] at ($(m-1-1.north)+(0,0.95)$) {$\mat H_1$};
+  \node[plotA, font=\small] at ($(m-1-2.north)+(0,0.95)$) {$\mat H_2$};
+  \node[plotD, font=\small] at ($(m-1-3.north)+(0,0.95)$) {$\mat H_3$};
+  \node[right=4mm of m-5-5, font=\small, sajatc] (Hn) {$\mat H_n=\mat H$};
+  \draw[sajatc, dashed] (m-1-1) -- (m-5-5);
+  \node[sajatc, font=\scriptsize] at ($(m-5-5)+(0.4,-0.45)$) {főátló};
+  \draw[->, plotB] ($(m-1-1.north)+(0.15,0.33)$) -- node[above, font=\scriptsize, inner sep=1pt]{index $-2$} ($(m-1-2.north)+(-0.15,0.33)$);
+  \draw[->, plotB] ($(m-1-1.west)+(-0.3,0)$) -- node[left, font=\scriptsize]{$+1$} ($(m-2-1.west)+(-0.3,0)$);
+\end{tikzpicture}
+\caption{A Hurwitz-mátrix felépítése és a \(\mat H_i\) főminorok (EA2 6.\ o.).}
+\label{fig:t2_hurwitz}
+\end{figure}
+
+\paragraph{Példa (GY3): P szabályozás harmadrendű szakaszon.} \(\Wp=\frac{1}{(1+s)(1+2s)(1+3s)}\), \(\Wc=P\):
+\[
+p(s)=6s^3+11s^2+6s+(1+P),\qquad
+\mat H=\begin{bmatrix}11&1+P&0\\6&6&0\\0&11&1+P\end{bmatrix},
+\]
+szükséges: \(P>-1\); \(\Delta_2=66-6(1+P)>0\Rightarrow P<10\). Tehát \(\boxed{-1<P<10}\).
+\textbf{Tanulság}: másodrendű zárt körnél \(P\) tetszőlegesen nagy lehet, harmadrendűnél \emph{felső korlátja} van.
+
+\paragraph{PD szabályozás -- stabilitástérkép (GY3).} \(\Wc=P+Ds\), \(\Wp=\frac{1}{(1+10s)(1+s)(1+0{,}1s)}\):
+\(p(s)=s^3+11{,}1s^2+(11{,}1+D)s+(1+P)\). Feltételek: \(D>-11{,}1\), \(P>-1\) és
+\(\Delta_2>0\Rightarrow P<122{,}21+11{,}1D\): a D tag megnöveli a megengedett \(P\)-t.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.55\textwidth, height=5.2cm, xmin=-20, xmax=20, ymin=-40, ymax=400,
+  xlabel={$D$}, ylabel={$P$}, axis lines=middle, xlabel style={anchor=west}, ylabel style={anchor=south},
+  title={\small PD (GY3 5.\ példa)}, title style={yshift=3mm}, clip=true,
+  ytick={-1,200,300}, yticklabels={,200,300}, xtick={-11.1,10}, xticklabels={{$-11{,}1$},10},
+  tick label style={font=\scriptsize}]
+  \fill[plotC!25] (axis cs:-11.1,-1) -- (axis cs:20,-1) -- (axis cs:20,344.21) -- cycle;
+  \addplot[plotB, thick, domain=-20:20] {122.21+11.1*x};
+  \addplot[plotA, thick, domain=-20:20] {-1};
+  \addplot[sajatc, thick, dashed] coordinates {(-11.1,-40) (-11.1,400)};
+  \node[font=\scriptsize, plotB, rotate=48, anchor=south] at (axis cs:8,211) {$P=122{,}21+11{,}1D$};
+  \fill[plotB] (axis cs:0,122.21) circle (1.5pt);
+  \node[font=\scriptsize, anchor=north west, inner sep=1pt] at (axis cs:0.4,118) {$122{,}21$};
+  \node[font=\small] at (axis cs:12,90) {stabil};
+\end{axis}
+\end{tikzpicture}
+\caption{PD szabályozás stabilitástérképe a Routh--Hurwitz-kritériumból (GY3 5.\ példa).}
+\label{fig:t2_terkep}
+\end{figure}
+\noindent\textbf{Inverz inga} (zh1 diák): \(\Wp=\frac{3/(m\ell^2)}{s^2-3g/(2\ell)}\) instabil. PD-vel \(p(s)\) másodfokú,
+stabil, ha \(D>0\), \(P>\frac12mg\ell\); PI-vel \(a_2=0\), ezért \textbf{nem stabilizálható}.
+
+% ---------------------------------------------------------------------
+\subsection{Bode-féle stabilitási kritérium (frekvenciatartomány)}
+% ---------------------------------------------------------------------
+\(s\to j\omega\): \(|W(j\omega)|\) az amplitúdóarány, \(\angle W(j\omega)\) a fázistolás szinuszos gerjesztésre.
+A zárt kör nevezője ott nulla, ahol
+\[
+1+\Wo=0\iff \Wo(j\omega)=-1\iff |\Wo(j\omega)|=1\ \text{és}\ \arg\Wo(j\omega)=-\pi
+\]
+(\textbf{kritikus pont}). Szemléletesen: \(\pi\) fázistolással és egységnyi erősítéssel visszaérkező jel a negatív
+visszacsatolást pozitívvá teszi, a hiba önmagát gerjeszti.
+\begin{itemize}
+  \item \(\omega_c\) -- \textbf{vágási körfrekvencia}: \(|\Wo(j\omega_c)|=1\); \(\varphi_t=\pi+\varphi(\omega_c)\) -- \textbf{fázistartalék};
+  \item \(\omega_k\): \(\varphi(\omega_k)=-\pi\); \(\kappa_t=1/|\Wo(j\omega_k)|\) -- \textbf{erősítési tartalék}.
+\end{itemize}
+\begin{fontos}[Bode-féle stabilitási kritérium]
+A zárt kör stabil, ha \(\boxed{\varphi_t>0}\), illetve \(\boxed{\kappa_t>1}\). Tervezéskor tipikusan
+\(\varphi_t\approx60^\circ\) (\(45^\circ\)--\(75^\circ\)) -- ez a 4.\ tétel tervezési eljárásának alapja.
+Érvényes, ha a felnyitott kör \(\Wo\) stabil és minimumfázisú; általános esetben a Nyquist-kritérium kell
+(a \(\Wo(j\omega)\) görbe ne kerülje meg a \(-1\) pontot).\sajatjel{}
+\end{fontos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=amp, width=0.82\textwidth, height=4.2cm, xmode=log, xmin=0.1, xmax=100,
+  ymin=-70, ymax=40, ylabel={$B$ [dB]}, grid=both, grid style={gray!20}, xticklabels={},
+  ytick={-60,-40,-20,0,20,40}]
+  \addplot[plotA, thick, domain=-1:2, samples=200]
+     ({10^x},{20*log10(2) - 20*x - 10*log10(1+10^(2*x)) - 10*log10(1+0.01*10^(2*x))});
+  \addplot[black, thin] coordinates {(0.1,0) (100,0)};
+  \draw[dashed, megjc] (axis cs:1.245,-70) -- (axis cs:1.245,40);
+  \draw[dashed, megjc] (axis cs:3.162,-70) -- (axis cs:3.162,40);
+  \draw[<->, plotB, thick] (axis cs:3.162,0) -- node[right, font=\scriptsize]{$20\lg\kappa_t\approx14{,}8$ dB} (axis cs:3.162,-14.8);
+  \node[font=\scriptsize, anchor=south west] at (axis cs:1.245,0) {$\omega_c$};
+  \node[font=\scriptsize, anchor=south west] at (axis cs:3.162,20) {$\omega_k$};
+\end{axis}
+\begin{axis}[at={(amp.below south west)}, anchor=north west, yshift=-2mm,
+  width=0.82\textwidth, height=4.2cm, xmode=log, xmin=0.1, xmax=100,
+  ymin=-265, ymax=-80, xlabel={$\omega$ [rad/s]}, ylabel={$\varphi$ [$^\circ$]}, grid=both, grid style={gray!20},
+  ytick={-270,-225,-180,-135,-90}]
+  \addplot[plotA, thick, domain=-1:2, samples=200] ({10^x},{-90 - atan(10^x) - atan(0.1*10^x)});
+  \addplot[black, thick, dashed] coordinates {(0.1,-180) (100,-180)};
+  \draw[dashed, megjc] (axis cs:1.245,-265) -- (axis cs:1.245,-80);
+  \draw[dashed, megjc] (axis cs:3.162,-265) -- (axis cs:3.162,-80);
+  \draw[<->, plotC, thick] (axis cs:1.245,-180) -- node[left, font=\scriptsize]{$\varphi_t\approx32^\circ$} (axis cs:1.245,-148.3);
+\end{axis}
+\end{tikzpicture}
+\caption{Fázis- és erősítési tartalék, \(\Wo=\frac{2}{s(1+s)(1+0{,}1s)}\): \(\omega_c\approx1{,}25\), \(\varphi_t\approx32^\circ>0\);
+\(\omega_k\approx3{,}16\), \(\kappa_t\approx5{,}5>1\) \(\Rightarrow\) stabil. (Saját számpélda az EA5 vázlata alapján.)}
+\label{fig:t2_bode}
+\end{figure}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\small
+\begin{tabularx}{\textwidth}{@{}lXX@{}}
+\toprule
+\textbf{fogalom} & \textbf{definíció} & \textbf{kritérium (zárt körre)}\\ \midrule
+BIBO & korlátos bemenet \(\Rightarrow\) korlátos kimenet & \(\int_0^\infty|w|\dd\tau<\infty\)\\
+aszimptotikus & magára hagyva \(y(t)\to0\) & \(p(s)=D_o+N_o\) gyökei: \(\Real\{p_i\}<0\)\\
+Routh--Hurwitz & algebrai kritérium \(p(s)\)-re & \(a_i>0\), \(\Delta_i>0\)\\
+Bode & frekvenciatartomány, \(\Wo(j\omega)\) & \(\varphi_t>0\), \(\kappa_t>1\)\\ \bottomrule
+\end{tabularx}
+\end{center}
+\forras{EA2; EA5 1--5.\ o.; zh1 diák 16--20., 36--37.; GY3.}

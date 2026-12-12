@@ -1,0 +1,12 @@
+\begin{tikzpicture}[font=\small,
+  st/.style={draw,rounded corners=2pt,thick,align=center,minimum height=7mm,text width=4.3cm,inner sep=2pt}]
+  \node[st,fill=tealc!12]  (in)  at (90:1.6)  {\textbf{1.} Bemenetek (és belső változók) beolvasása a PII-be};
+  \node[st,fill=bmeblue!10](prg) at (0:3.7)   {\textbf{2.} Program végrehajtása (új értékek kiszámítása)};
+  \node[st,fill=plotC!12]  (out) at (-90:1.6) {\textbf{3.} Kimenetek kiírása (PIQ \(\to\) kimeneti modulok)};
+  \node[st,fill=sajatc!10] (sys) at (180:3.7) {\textbf{4.} Kommunikáció, megszakítások, CPU önteszt};
+  \draw[->,very thick,gray] (in.east) to[bend left=25] (prg.north);
+  \draw[->,very thick,gray] (prg.south) to[bend left=25] (out.east);
+  \draw[->,very thick,gray] (out.west) to[bend left=25] (sys.south);
+  \draw[->,very thick,gray] (sys.north) to[bend left=25] (in.west);
+  \node[align=center,text=bmeblue] at (0,0) {\textbf{SCAN-ciklus}\\ \(T_c\approx 10\)--\(50\) ms};
+\end{tikzpicture}

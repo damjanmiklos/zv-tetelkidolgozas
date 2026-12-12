@@ -1,0 +1,25 @@
+\begin{tikzpicture}[x=6.2mm,y=6mm,font=\footnotesize]
+  % sorok alapvonalai
+  \foreach \y/\n in {6.2/CU, 4.6/R, 0/Q}{
+    \draw[->,gray] (0,\y) -- (12.6,\y);
+    \node[anchor=east] at (0,\y+0.35) {\n};
+  }
+  \draw[->,gray] (0,1.4) -- (12.6,1.4);
+  \draw[->,gray] (0,1.4) -- (0,3.9);
+  \node[anchor=east] at (0,2.6) {CV};
+  % CU impulzusok
+  \draw[very thick,plotA] (0,6.2) \foreach \a in {1,2.5,4,5.5,7}{ -- (\a,6.2) -- (\a,7) -- (\a+0.5,7) -- (\a+0.5,6.2)} -- (12.3,6.2);
+  % R
+  \draw[very thick,plotB] (0,4.6) -- (9,4.6) -- (9,5.4) -- (9.5,5.4) -- (9.5,4.6) -- (12.3,4.6);
+  % CV lépcső (1 egység = 0.42)
+  \draw[very thick,plotC] (0,1.4) -- (1,1.4) -- (1,1.82) -- (2.5,1.82) -- (2.5,2.24) -- (4,2.24) -- (4,2.66)
+     -- (5.5,2.66) -- (5.5,3.08) -- (7,3.08) -- (7,3.5) -- (9,3.5) -- (9,1.4) -- (12.3,1.4);
+  \draw[dashed,gray] (0,2.66) -- (12.3,2.66) node[right,black] {PV\,=\,3};
+  \foreach \v/\x in {1/1.75,2/3.25,3/4.75,4/6.25,5/8}{\node[above] at (\x,1.4+0.42*\v-0.05) {\scriptsize\v};}
+  % Q
+  \draw[very thick,plotD] (0,0) -- (4,0) -- (4,0.8) -- (9,0.8) -- (9,0) -- (12.3,0);
+  \draw[densely dotted] (4,0.8) -- (4,7.2);
+  \draw[densely dotted] (9,0) -- (9,7.2);
+  \node[align=center,font=\scriptsize] at (6.5,-0.6) {Q\,=\,1, ha CV\,\(\ge\)\,PV};
+  \node[align=center,font=\scriptsize] at (10.9,5.4) {R: CV\,:=\,0};
+\end{tikzpicture}

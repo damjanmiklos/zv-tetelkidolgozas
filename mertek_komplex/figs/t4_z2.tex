@@ -1,0 +1,23 @@
+% f(z)=z^2: u=x^2-y^2 (narancs) és v=2xy (kék) szintvonalai merőlegesek
+\begin{tikzpicture}
+\begin{axis}[width=6.2cm,height=6.2cm,xmin=-2,xmax=2,ymin=-2,ymax=2,axis equal image,
+  axis lines=middle,xtick={-1,1},ytick={-1,1},tick label style={font=\scriptsize},
+  xlabel={$x$},ylabel={$y$},xlabel style={font=\small},ylabel style={font=\small}]
+  % u = x^2 - y^2 = c, c>0: x = ±sqrt(c+y^2); c<0: y = ±sqrt(-c+x^2)
+  \foreach \c in {0.5,1.5,3}{
+    \addplot[sajatc,thick,domain=-2:2,samples=60] ({sqrt(\c+x^2)},{x});
+    \addplot[sajatc,thick,domain=-2:2,samples=60] ({-sqrt(\c+x^2)},{x});
+    \addplot[sajatc,thick,domain=-2:2,samples=60] ({x},{sqrt(\c+x^2)});
+    \addplot[sajatc,thick,domain=-2:2,samples=60] ({x},{-sqrt(\c+x^2)});
+  }
+  \addplot[sajatc,thick,dashed,domain=-2:2] {x};
+  \addplot[sajatc,thick,dashed,domain=-2:2] {-x};
+  % v = 2xy = k: y = k/(2x)
+  \foreach \k in {0.5,1.5,3}{
+    \addplot[plotA,thick,domain=\k/4:2,samples=60] {\k/(2*x)};
+    \addplot[plotA,thick,domain=-2:-\k/4,samples=60] {\k/(2*x)};
+    \addplot[plotA,thick,domain=\k/4:2,samples=60] {-\k/(2*x)};
+    \addplot[plotA,thick,domain=-2:-\k/4,samples=60] {-\k/(2*x)};
+  }
+\end{axis}
+\end{tikzpicture}

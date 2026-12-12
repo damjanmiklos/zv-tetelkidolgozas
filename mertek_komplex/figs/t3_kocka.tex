@@ -1,0 +1,15 @@
+% Kockadobás-példa: mu = 1/6 súly az 1..6 pontokban, f(x)=x szubgráfja; a szorzatmérték a függőleges szakaszokon
+\begin{tikzpicture}[x=0.9cm,y=0.5cm]
+  \fill[plotC!12] (0,0) -- (7,7) -- (7,0) -- cycle;
+  \draw[plotC!60,thin] (0,0) -- (7,7);
+  \draw[ax] (-0.2,0) -- (7.4,0) node[below] {$x\ (\mu)$};
+  \draw[ax] (0,-0.2) -- (0,7.6) node[left] {$y\ (\lambda)$};
+  \foreach \k in {1,...,6}{
+    \draw[line width=2.2pt,plotA] (\k,0) -- (\k,\k);
+    \fill[plotB] (\k,0) circle (2.2pt);
+    \node[below,font=\scriptsize] at (\k,0) {$\k$};
+    \node[above,font=\scriptsize,plotA] at (\k,\k) {$\tfrac16\cdot\k$};
+  }
+  \node[font=\scriptsize,plotC,align=left,anchor=west] (sg) at (7.3,3.2) {$B_f=\{0\le y<x\}$\\(szubgráf)};\draw[->,plotC] (sg.south west) -- (6.6,2.2);
+  \node[font=\scriptsize,plotB,anchor=west] at (0.15,6.9) {$\mu(\{k\})=\tfrac16$, máshol $\mu=0$};
+\end{tikzpicture}

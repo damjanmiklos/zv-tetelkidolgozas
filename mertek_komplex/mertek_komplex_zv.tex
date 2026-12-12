@@ -1,0 +1,128 @@
+% =====================================================================
+%  Mértékelmélet és komplex függvénytan (BMEGEMIBMMK) – Záróvizsga felkészítő
+%  ZV tantárgycsoport: Mechatronikai elemzés (ZVEGEMIBMME)
+%  Fordítás: pdflatex mertek_komplex_zv.tex (kétszer, a tartalomjegyzék miatt)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[magyar]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=1.9cm,headheight=14pt]{geometry}
+\input{mk_styles.tex}
+
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{needspace}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{subcaption}
+\usepackage{booktabs,array,multirow,tabularx}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=bmeblue,urlcolor=bmeblue,
+  pdftitle={Mértékelmélet és komplex függvénytan – ZV felkészítő},pdfauthor={}}
+
+\setcounter{tocdepth}{1}
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+% ---------- Fejléc ----------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{bmeblue}{Mértékelmélet és komplex függvénytan -- ZV}}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ---------- Dobozok ----------
+% 1) A tétel eredeti (szó szerinti) szövege
+\newtcolorbox{tetelszoveg}{enhanced,breakable,colback=bmeblue!5,colframe=bmeblue,
+  fonttitle=\bfseries,title={A tétel eredeti szövege (ZVEGEMIBMME, szó szerint)},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 2) 15 perces felelet-vázlat
+\newtcolorbox{vazlat}{enhanced,breakable,colback=tealc!5,colframe=tealc,
+  fonttitle=\bfseries,title={Felelet-vázlat ($\approx$15 perc) -- ezt a sorrendet érdemes követni},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 3) NEM az órai anyagból származó rész (saját kiegészítés)
+\newtcolorbox{sajat}[1][]{enhanced,breakable,colback=sajatc!6,colframe=sajatc,
+  fonttitle=\bfseries\small,
+  title={Kiegészítés -- NEM az órai anyagból (saját tudás)\ifx&#1&\else: #1\fi},
+  left=6pt,right=6pt,top=4pt,bottom=4pt}
+% 4) Megjegyzés
+\newtcolorbox{megj}[1][Megjegyzés]{enhanced,breakable,colback=megjc!7,colframe=megjc,
+  fonttitle=\bfseries\small,title={#1},left=6pt,right=6pt,top=3pt,bottom=3pt}
+% 5) Kulcsképlet / "ezt tudni kell"
+\newtcolorbox{fontos}[1][Kulcsösszefüggés]{enhanced,breakable,colback=fontosc!5,
+  colframe=fontosc,fonttitle=\bfseries\small,title={#1},
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+% 6) Definíció és tétel (matematikai) -- vékony, bal oldali sávos dobozok
+\newtcolorbox{defi}[1][]{enhanced,breakable,colback=bmeblue!3,colframe=bmeblue!60,
+  boxrule=0pt,leftrule=2.2pt,arc=0pt,left=5pt,right=4pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{bmeblue}{Definíció\ifx&#1&\else\ (#1)\fi.}}\ }}
+\newtcolorbox{tet}[1][]{enhanced,breakable,colback=fontosc!3,colframe=fontosc!70,
+  boxrule=0pt,leftrule=2.2pt,arc=0pt,left=5pt,right=4pt,top=2pt,bottom=2pt,
+  before upper={\textbf{\textcolor{fontosc}{Tétel\ifx&#1&\else\ (#1)\fi.}}\ }}
+% 7) Kidolgozott példa
+\newtcolorbox{pelda}[1][]{enhanced,breakable,colback=plotD!4,colframe=plotD!70,
+  fonttitle=\bfseries\small,title={Kidolgozott példa\ifx&#1&\else: #1\fi},
+  left=6pt,right=6pt,top=3pt,bottom=3pt}
+% 8) Forrás-hivatkozás (melyik anyagból)
+\newcommand{\forras}[1]{\par\noindent{\footnotesize\textcolor{megjc}{\textit{Forrás: #1}}}\par}
+% Inline jelölő a saját kiegészítéshez (rövid, egysoros esetekre)
+\newcommand{\sajatjel}{\textsuperscript{\textcolor{sajatc}{\textbf{[S]}}}}
+% Bizonyítás-vázlat
+\newcommand{\biz}{\par\noindent\textit{Bizonyítás (vázlat):}\ }
+
+\begin{document}
+
+% ===================== Címlap =====================
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large Budapesti Műszaki és Gazdaságtudományi Egyetem\\Gépészmérnöki Kar\par}
+\vspace{1.5cm}
+{\Huge\bfseries\textcolor{bmeblue}{Mértékelmélet és\\[2mm] komplex függvénytan}\par}
+\vspace{0.4cm}
+{\Large (BMEGEMIBMMK)\par}
+\vspace{1cm}
+{\LARGE Záróvizsga felkészítő -- a 6 szóbeli tétel kidolgozása\par}
+\vspace{0.5cm}
+{\large ZV tantárgycsoport: Mechatronikai elemzés (ZVEGEMIBMME)\par}
+\vfill
+\begin{minipage}{0.86\textwidth}
+\small
+\textbf{Hogyan használd ezt a jegyzetet?}
+\begin{itemize}
+  \item Minden tétel elején \textcolor{bmeblue}{\textbf{kék dobozban}} a tétel \emph{szó szerinti} eredeti szövege áll,
+        utána egy \textcolor{tealc}{\textbf{felelet-vázlat}} ($\approx$15 perc), majd a tömör kidolgozás.
+  \item A kidolgozás az órai anyagokra épül: Orlovits Zsanett diái (Mértékelmélet EA1--EA4, Komplex
+        függvénytan KFT-1, -2, -3, -6, -7; 2024) és a saját órai jegyzeted. A diákból kivágott ábrák alatt
+        a forrás áll (pl.\ \emph{KFT-2, 5.\ dia}); a tételek végén \textit{szürke dőlt} sor is jelzi.
+  \item \textcolor{bmeblue}{\textbf{Kék sávos}} doboz: definíció; \textcolor{fontosc}{\textbf{zöld sávos}}: tétel;
+        \textcolor{fontosc}{\textbf{zöld keretes}}: fejből tudandó összefoglalás;
+        \textcolor{plotD}{\textbf{lila}}: kidolgozott példa.
+  \item \textcolor{sajatc}{\textbf{Narancs dobozban}} (és a \sajatjel{} jelöléssel) áll minden olyan rész, ami
+        \textbf{nem az órai anyagból} származik, hanem saját kiegészítés.
+\end{itemize}
+\end{minipage}
+\vspace{1.5cm}
+\end{titlepage}
+
+\tableofcontents
+\vspace{1cm}
+
+\IfFileExists{tetelek/t00_bevezeto.tex}{\input{tetelek/t00_bevezeto.tex}}{}
+\IfFileExists{tetelek/t01.tex}{\input{tetelek/t01.tex}}{}
+\IfFileExists{tetelek/t02.tex}{\input{tetelek/t02.tex}}{}
+\IfFileExists{tetelek/t03.tex}{\input{tetelek/t03.tex}}{}
+\IfFileExists{tetelek/t04.tex}{\input{tetelek/t04.tex}}{}
+\IfFileExists{tetelek/t05.tex}{\input{tetelek/t05.tex}}{}
+\IfFileExists{tetelek/t06.tex}{\input{tetelek/t06.tex}}{}
+
+\end{document}

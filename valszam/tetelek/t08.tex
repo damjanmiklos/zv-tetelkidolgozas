@@ -1,0 +1,234 @@
+% =====================================================================
+%  8. TÉTEL – Neyman–Pearson lemma, z-, t- és F-próbák
+% =====================================================================
+\clearpage
+\section{Neyman--Pearson lemma; \texorpdfstring{\(z\)}{z}-, \texorpdfstring{\(t\)}{t}- és \texorpdfstring{\(F\)}{F}-próbák}
+\label{sec:t8}
+\markboth{8.\ Neyman--Pearson, z-, t-, F-próba}{}
+
+\begin{tetelszoveg}
+\textbf{8.} Mutassa be a Neyman-Pearson lemmát és használatát! Definiálja az egy- és kétmintás z-próbákat!
+Definiálja az egy- és kétmintás t-próbákat Definiálja az F-próbát és adja meg legfontosabb alkalmazásait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Keret: \(H_0/H_1\), próbastatisztika, elfogadási/kritikus tartomány, első- és másodfajú hiba, erő,
+        p-érték (ábra). (3 perc)
+  \item Neyman--Pearson lemma (likelihood-hányados próba a legerősebb); használat: normális példa \(\Rightarrow\)
+        a \(z\)-próba a legerősebb. (3 perc)
+  \item Egymintás \(z\)-próba (egy-/kétoldali), kétmintás \(z\)-próba. (2,5 perc)
+  \item Egymintás \(t\)-próba, kétmintás (párosítatlan) \(t\), páros \(t\), Welch. (3,5 perc)
+  \item \(F\)-próba, alkalmazások: szórások egyezése a \(t\)-próba előtt, ANOVA; példa: joghurtok. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A hipotézisvizsgálat kerete}
+% ---------------------------------------------------------------------
+\textbf{Nullhipotézis} \(H_0:\theta\in\Theta_0\) (óvatos, ,,nincs hatás/eltérés'' állítás, pl.\ \(\E\xi=\mu_0\)),
+\textbf{ellenhipotézis} \(H_1:\theta\in\Theta_1\), \(\Theta_0\cup\Theta_1=\Theta\) (S5/5). A \textbf{statisztikai próba}
+egy \(f(X_1,\dots,X_n)\) próbastatisztika és a számegyenes felbontása \(E\) \textbf{elfogadási} és \(K\)
+\textbf{kritikus} tartományra: \(f\in E\Rightarrow H_0\)-t elfogadjuk, \(f\in K\Rightarrow\) elutasítjuk (S5/6).
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \(H_0\)-t elfogadjuk & \(H_0\)-t elutasítjuk \\ \midrule
+\(H_0\) fennáll & helyes döntés & \textbf{elsőfajú hiba} (valószínűsége \(\alpha\)) \\
+\(H_0\) nem áll fenn & \textbf{másodfajú hiba} (\(\beta\)) & helyes döntés \\ \bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Szignifikanciaszint} \(\alpha\): \(\PP(H_0\text{ igaz, de }f\in K)=\alpha\) (tipikusan 5\%). Cél: \(\alpha\)-t
+        rögzítjük, és ennél a \(\beta\)-t minimalizáljuk; \(\alpha\) csökkentése \(\beta\) növekedésével jár, mindkettőt
+        egyszerre csak hatékonyabb próbával vagy nagyobb mintával lehet csökkenteni (S5/9--10).
+  \item \textbf{Erő} (power): \(1-\beta\), a \(H_0\) elutasításának valószínűsége, ha az nem igaz; nő a mintaelemszámmal
+        (S5/11--12). Túl nagy mintánál jelentéktelen eltérés is szignifikáns lesz: \emph{szakmailag releváns és
+        statisztikailag szignifikáns} eredményt keresünk (S5/4).
+  \item \textbf{p-érték} (S6/2): a legnagyobb szignifikanciaszint, amely mellett \(H_0\)-t elfogadjuk;
+        \(p<\alpha\Rightarrow\) elutasítjuk (szignifikáns eltérés), \(p\ge\alpha\Rightarrow\) elfogadjuk (nincs elég
+        bizonyíték \(H_1\)-re). Szemléletesen: a megfigyeltnél legalább ennyire szélsőséges eredmény valószínűsége
+        \(H_0\) mellett (\ref{fig:t8_hibak}b ábra).
+  \item Kapcsolat a konfidenciaintervallummal (S6/5): egymintás próbánál \(H_0\)-t \(\alpha\) szinten pontosan akkor
+        fogadjuk el, ha a benne szereplő érték az \(1-\alpha\) szintű konfidenciaintervallumba esik.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.56\textwidth}\centering
+\begin{tikzpicture}
+\begin{axis}[vsz,width=8.2cm,height=4.4cm,xmin=-3.2,xmax=5.7,ymin=0,ymax=0.45,
+  xlabel={próbastatisztika \(z\)},ylabel={sűrűség},xtick={0,1.645,2.5},xticklabels={\(0\),\(c\),\(\delta\)},
+  ytick=\empty]
+  \addplot[draw=none,fill=plotA!35,domain=-1:1.645,samples=40] {exp(-(x-2.5)^2/2)/sqrt(2*pi)} \closedcycle;
+  \addplot[draw=none,fill=plotB!70,domain=1.645:4.2,samples=40] {exp(-x^2/2)/sqrt(2*pi)} \closedcycle;
+  \addplot[black,thick,domain=-3.2:4.2,samples=80] {exp(-x^2/2)/sqrt(2*pi)};
+  \addplot[plotA,thick,domain=-0.7:5.7,samples=80] {exp(-(x-2.5)^2/2)/sqrt(2*pi)};
+  \draw[dashed] (axis cs:1.645,0) -- (axis cs:1.645,0.44);
+  \node[font=\scriptsize] at (axis cs:-1.4,0.36) {\(H_0\): \(N(0,1)\)};
+  \node[font=\scriptsize,plotA] at (axis cs:4.3,0.36) {\(H_1\): \(N(\delta,1)\)};
+  \node[font=\scriptsize,plotB] (al) at (axis cs:2.7,0.12) {\(\alpha\)};
+  \draw[plotB,->] (al) -- (axis cs:2.0,0.03);
+  \node[font=\scriptsize,plotA] (be) at (axis cs:0.45,0.12) {\(\beta\)};
+  \draw[plotA,->] (be) -- (axis cs:1.25,0.06);
+  \node[font=\scriptsize] at (axis cs:0,-0.0) {};
+  \node[font=\scriptsize,anchor=west] at (axis cs:1.75,0.43) {\(K\) (elutasítás) \(\rightarrow\)};
+  \node[font=\scriptsize,anchor=east] at (axis cs:1.55,0.43) {\(\leftarrow\) \(E\) (elfogadás)};
+\end{axis}
+\end{tikzpicture}
+\caption{Egyoldali próba: \(\alpha\) (piros) és \(\beta\) (kék) \sajatjel}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s5_07_pertek.png}
+\caption{A p-érték szemléltetése (S5/7)}
+\end{subfigure}
+\caption{(a) A \(c\) kritikus érték eltolása jobbra csökkenti \(\alpha\)-t, de növeli \(\beta\)-t; az erő
+\(1-\beta\) a kék görbe \(c\)-től jobbra eső területe. (b) A p-érték a megfigyelt értéknél szélsőségesebb
+eredmények valószínűsége \(H_0\) mellett.}
+\label{fig:t8_hibak}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Neyman--Pearson lemma és használata}
+% ---------------------------------------------------------------------
+\begin{fontos}[Neyman--Pearson lemma (S6/3)]
+A paramétertér két elemű: \(\Theta=\{\theta_0,\theta_1\}\), a likelihood-függvények \(L_{n,0}\), \(L_{n,1}\).
+\textbf{Likelihood-hányados próba:} adott \(c\)-re \(H_0\)-t elutasítjuk, ha
+\(\displaystyle\frac{L_{n,1}(X_1,\dots,X_n)}{L_{n,0}(X_1,\dots,X_n)}\ge c\), különben elfogadjuk.
+\begin{enumerate}[nosep,leftmargin=*]
+  \item Ha a likelihood-hányados próba szignifikanciaszintje \(\alpha\), akkor ez a \textbf{legerősebb} próba a
+        legfeljebb \(\alpha\) szintű próbák között.
+  \item Minden \(\alpha\in(0,1)\)-hez választható olyan \(c\) (és \(p\)) szám, hogy a próba szintje pontosan
+        \(\alpha\) legyen -- tehát mindig létezik legerősebb \(\alpha\) szintű próba.
+\end{enumerate}
+\end{fontos}
+\emph{Megjegyzés:} a dián a \(p\) nincs definiálva; ez a \emph{randomizált} próba valószínűsége: diszkrét esetben,
+ha a hányados pontosan \(c\), \(p\) valószínűséggel utasítunk el, így bármely \(\alpha\) pontosan elérhető.\sajatjel{}
+\textbf{Szemlélet:} ott utasítunk el, ahol a minta \(H_1\) mellett ,,sokkal valószínűbb'', mint \(H_0\) mellett.
+
+\textbf{Használata -- normális példa} (S6/4). \(N(m_0,\sigma)\) kontra \(N(m_1,\sigma)\), \(\sigma\) ismert,
+\(m_1>m_0\):
+\[
+  \frac{L_{n,1}}{L_{n,0}}
+  =\exp\!\Big(-\frac{\sum_j(X_j-m_1)^2}{2\sigma^2}+\frac{\sum_j(X_j-m_0)^2}{2\sigma^2}\Big)
+  =\exp\!\Big(\frac{2(m_1-m_0)\sum_jX_j+(m_0^2-m_1^2)n}{2\sigma^2}\Big).
+\]
+Ez \(\sum_jX_j\)-ben szigorúan nő, ezért \(\frac{L_{n,1}}{L_{n,0}}>c\iff\sum_jX_j>c'\iff\Xbar>c''\). Az egyoldali
+\(z\)-próba pontosan ilyen alakú, tehát \textbf{a \(z\)-próba a legerősebb}; mivel \(c''\) nem függ \(m_1\)-től, ez
+minden \(m_1>m_0\)-ra egyszerre igaz (\emph{egyenletesen} legerősebb).\sajatjel{} Kétoldali \(H_1:m\ne m_0\)
+esetén viszont nincs legerősebb próba (az \(m_1>m_0\) és \(m_1<m_0\) irányhoz más-más tartomány lenne optimális)
+(S6/9).
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{\(z\)}{z}-próbák (várható érték, ismert szórás)}
+% ---------------------------------------------------------------------
+Feltétel (S6/5): független, normális eloszlású megfigyelések, \emph{vagy} véges szórású eloszlás és nagy minta
+(pl.\ \(n\ge100\), CHT).
+\begin{fontos}[Egymintás \(z\)-próba (S6/6, S6/9)]
+\(X_1,\dots,X_n\sim N(m,\sigma)\), \(\sigma\) \emph{ismert}. Próbastatisztika (\(m=m_0\) mellett \(N(0,1)\)):
+\(\displaystyle z=\frac{\Xbar-m_0}{\sigma}\sqrt n\).
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Egyoldali:} \(H_0:m\le m_0\), \(H_1:m>m_0\); elutasítás, ha \(z>\Phi^{-1}(1-\alpha)\) (\(=1{,}645\));
+        \(p=1-\Phi(z)\). Torzítatlan, konzisztens, legerősebb.
+  \item \textbf{Kétoldali:} \(H_0:m=m_0\), \(H_1:m\ne m_0\); elutasítás, ha \(|z|>\Phi^{-1}(1-\alpha/2)\) (\(=1{,}96\));
+        \(p=2-2\Phi(|z|)\). Nem a legerősebb (nincs ilyen).
+\end{itemize}
+\end{fontos}
+\begin{minipage}[c]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s6_07_z_egyoldali.png}\\[-1mm]
+{\scriptsize Egyoldali kritikus érték: \(\Phi^{-1}(0{,}95)=1{,}645\) (S6/7).}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Példák.} \emph{Holland férfiak} (S6/8): \(n=90\), \(\Xbar=181{,}7\), \(\sigma=8{,}5\), \(H_0:m\le177{,}6\):
+\(z=\frac{4{,}1}{8{,}5}\sqrt{90}=4{,}57>1{,}645\), \(p<0{,}0001\) \(\Rightarrow\) szignifikánsan magasabbak.
+\emph{Kalapácsfej} (S6/11): \(\sigma=3\) g, \(n=20\), \(\Xbar=367{,}2\), \(H_0:m=364\):
+\(z=4{,}77\), \(|z|>1{,}96\), \(p=1{,}84\cdot10^{-6}\) \(\Rightarrow\) szignifikáns eltérés.
+\emph{(A dián a döntésnél elírás: ,,\(|z|<\Phi^{-1}(1-\alpha/2)\), azaz elutasítjuk'' -- helyesen \(>\).)}
+\end{minipage}
+
+\medskip
+\textbf{Kétmintás \(z\)-próba}\sajatjel{} (a diákon csak az egymintás szerepel): két független minta,
+\(X_i\sim N(m_1,\sigma_1)\) (\(i=1,\dots,n\)) és \(Y_j\sim N(m_2,\sigma_2)\) (\(j=1,\dots,m\)), \(\sigma_1,\sigma_2\) \emph{ismert}. \(H_0:m_1=m_2\)
+mellett
+\[
+  z=\frac{\Xbar-\Ybar}{\sqrt{\sigma_1^2/n+\sigma_2^2/m}}\sim N(0,1),
+\]
+mert \(\Xbar-\Ybar\) normális, várható értéke \(m_1-m_2\), szórásnégyzete \(\sigma_1^2/n+\sigma_2^2/m\) (függetlenség).
+Döntés ugyanúgy: egyoldali \(z>\Phi^{-1}(1-\alpha)\), kétoldali \(|z|>\Phi^{-1}(1-\alpha/2)\).
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{\(t\)}{t}-próbák (várható érték, ismeretlen szórás)}
+% ---------------------------------------------------------------------
+A \(\sigma\)-t \(s_n^*\)-gal helyettesítjük; a Fisher--Bartlett tétel (\ref{sec:t7}.\ tétel) szerint
+\(\frac{\Xbar-m}{s_n^*}\sqrt n\sim t_{n-1}\) (S6/12).
+\begin{fontos}[\(t\)-próbák (S6/14, 17, 20, 22, 27--29)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Egymintás:} \(\displaystyle t=\frac{\Xbar-m_0}{s_n^*}\sqrt n\sim t_{n-1}\). Egyoldali
+        (\(H_1:m>m_0\)): elutasítás, ha \(t>t^*_{n-1}(1-\alpha)\) -- legerősebb; kétoldali: \(|t|>t^*_{n-1}(1-\alpha/2)\)
+        -- nincs legerősebb.
+  \item \textbf{Kétmintás, párosítatlan} (független minták, \emph{azonos} szórás):
+        \[t=\frac{\Xbar-\Ybar}{\sqrt{(n-1)s_n^{*2}(X)+(m-1)s_m^{*2}(Y)}}\sqrt{\frac{nm(n+m-2)}{n+m}}\sim t_{n+m-2};\]
+        egyoldali: \(t>t^*_{n+m-2}(1-\alpha)\), kétoldali: \(|t|>t^*_{n+m-2}(1-\alpha/2)\).
+  \item \textbf{Welch-próba} (független minták, \emph{eltérő} szórás): \(\displaystyle t=\frac{\Xbar-\Ybar}
+        {\sqrt{s_n^{*2}(X)/n+s_m^{*2}(Y)/m}}\), közelítőleg \(t_f\) eloszlású,
+        \(f=\frac{\left(s_n^{*2}/n+s_m^{*2}/m\right)^2}{\frac{s_n^{*4}}{n^2(n-1)}+\frac{s_m^{*4}}{m^2(m-1)}}\).
+  \item \textbf{Páros (párosított) \(t\)-próba} (összetartozó minták, pl.\ ugyanaz az egyed kétszer):
+        \(D_i=X_i-Y_i\) különbségekre egymintás \(t\)-próba \(m_0=0\)-val.
+\end{itemize}
+\end{fontos}
+\textbf{Mikor melyik?} (S6/27) Normális minta vagy nagy \(n\); független minták \(\to\) párosítatlan, összetartozó
+\(\to\) páros; azonos szórás (\(F\)-próbával ellenőrizve) \(\to\) kétmintás \(t\), különben Welch.
+\emph{Példák:} ivóvíz keménysége (S6/15): \(n=10\), \(\Xbar=358\), \(s^*=10{,}77\), \(H_0:m\le350\):
+\(t=2{,}35>t^*_9(0{,}95)=1{,}833\), \(p=0{,}022\) \(\Rightarrow\) szignifikánsan meghaladja (a dián elírás:
+\(H_0:m\le250\)). Tabletta (S6/19): \(n=30\), \(\Xbar=9{,}8\), \(s^*=0{,}62\), \(H_0:m=10\): \(|t|=1{,}77\le2{,}045\),
+\(p=0{,}087\) \(\Rightarrow\) nincs szignifikáns eltérés. Csapadék Budapest--Szeged (S6/28): az évek párosak
+(ugyanaz az időjárás) \(\Rightarrow\) páros \(t\), \(p=0{,}366\), nincs szignifikáns különbség.
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{\(F\)}{F}-próba és alkalmazásai}
+% ---------------------------------------------------------------------
+\begin{fontos}[\(F\)-próba (S6/24)]
+\(X_1,\dots,X_n\sim N(m_1,\sigma_1)\), \(Y_1,\dots,Y_m\sim N(m_2,\sigma_2)\) független minták, minden paraméter
+ismeretlen. \(H_0:\sigma_1=\sigma_2\), \(H_1:\sigma_1\ne\sigma_2\).
+\[
+  F=\frac{s_n^{*2}(X)}{s_m^{*2}(Y)}\ \sim\ F_{n-1,\,m-1}\quad(H_0\text{ mellett}).
+\]
+Elutasítás, ha \(F>F^*_{n-1,m-1}(1-\alpha/2)\) vagy \(1/F>F^*_{m-1,n-1}(1-\alpha/2)\).
+\end{fontos}
+\emph{Miért \(F\)?}\sajatjel{} Fisher--Bartlett szerint \((n-1)s_n^{*2}/\sigma_1^2\sim\chi^2_{n-1}\), és két független
+\(\chi^2\) (szabadsági fokukkal osztott) hányadosa \(F\)-eloszlású; \(\sigma_1=\sigma_2\) esetén a \(\sigma\)-k
+kiesnek. \emph{Megjegyzés a diához:} az S6/24 feltételei között ,,azonos szórású'' szerepel (ezt épp teszteljük), és
+a kritikus érték \(1-\alpha\)-val van felírva; a kétoldali próbához \(1-\alpha/2\) kell, ahogy a példa (S6/26) is
+használja: \(F^*_{19,11}(0{,}975)=3{,}24\), \(F^*_{11,19}(0{,}975)=2{,}76\) (az S6/25 ábrafelirat ,,\(0{,}95\)''
+értéke ezért elírás; \(F^*_{19,11}(0{,}95)=2{,}66\)).
+
+\begin{minipage}[c]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s6_25_F.png}\\[-1mm]
+{\scriptsize \(F_{19,11}\) sűrűség, kritikus tartomány \(3{,}24\)-től (S6/25).}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\textwidth}
+\textbf{Legfontosabb alkalmazások:}
+\begin{itemize}[nosep,leftmargin=*]
+  \item két normális minta \textbf{szórásának összehasonlítása};
+  \item a \textbf{kétmintás \(t\)-próba előfeltételének} (azonos szórás) ellenőrzése -- ennek alapján választunk a
+        kétmintás \(t\) és a Welch-próba között (S6/26--27);
+  \item \textbf{szóráselemzés (ANOVA)}: a csoportok közötti és csoporton belüli szórásnégyzet hányadosa
+        \(F\)-eloszlású, ezzel teszteljük több várható érték egyezését (\ref{sec:t9}.\ tétel).
+\end{itemize}
+\end{minipage}
+
+\begin{pelda}[Példa: kétféle joghurt cukortartalma -- \(F\)-próba, majd kétmintás \(t\) (S6/23, S6/26)]
+\(n=20\): \(\Xbar=18{,}4\), \(s^*_n=1{,}2\); \(m=12\): \(\Ybar=19{,}9\), \(s^*_m=1{,}3\); független, normális minták,
+\(\alpha=0{,}05\). \textbf{1.\ \(F\)-próba:} \(F=1{,}2^2/1{,}3^2=0{,}85<3{,}24\) és \(1/F=1{,}17<2{,}76\)
+\(\Rightarrow\) a szórások egyezése elfogadható, a kétmintás \(t\)-próba alkalmazható.
+\textbf{2.\ Kétoldali \(t\)-próba} (\(H_0:m_1=m_2\)):
+\[
+  t=\frac{18{,}4-19{,}9}{\sqrt{19\cdot1{,}2^2+11\cdot1{,}3^2}}\sqrt{\frac{20\cdot12\cdot30}{32}}=-3{,}3,\qquad
+  |t|>t^*_{30}(0{,}975)=2{,}042
+\]
+\(\Rightarrow\) elutasítjuk \(H_0\)-t, a cukortartalom szignifikánsan különbözik (\(p\approx0{,}002\)\sajatjel).
+Ellenőrzésként a Welch-próba is ugyanezt adja: \(t=-3{,}25\), \(f\approx21{,}8\), \(p\approx0{,}004\).\sajatjel
+\end{pelda}
+
+\forras{S5/3--12 (hipotézisvizsgálat alapjai, hibák, erő), S6/2--29 (p-érték, Neyman--Pearson, \(z\)-, \(t\)-,
+\(F\)-próbák, páros és Welch-próba, példák).}

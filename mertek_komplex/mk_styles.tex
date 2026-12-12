@@ -1,0 +1,53 @@
+% =====================================================================
+%  Közös stílusok: a fődokumentum ÉS az egyedi ábra-tesztek is ezt használják
+% =====================================================================
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+  decorations.markings,decorations.pathreplacing,fit,backgrounds,babel,patterns,intersections}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{/pgf/number format/use comma}
+
+% ---------- Színek ----------
+\definecolor{bmeblue}{RGB}{0,62,120}
+\definecolor{tealc}{RGB}{0,128,128}
+\definecolor{sajatc}{RGB}{205,95,0}
+\definecolor{fontosc}{RGB}{0,120,60}
+\definecolor{megjc}{RGB}{110,110,110}
+\definecolor{plotA}{RGB}{0,90,181}
+\definecolor{plotB}{RGB}{220,50,32}
+\definecolor{plotC}{RGB}{0,150,70}
+\definecolor{plotD}{RGB}{160,80,200}
+
+% ---------- Jelölések ----------
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rb}{\overline{\mathbb{R}}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\Lc}{\mathcal{L}}
+\newcommand{\Pow}{\mathcal{P}}
+\newcommand{\mm}{\text{ m.m.}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Arg}{\operatorname{arg}}
+\newcommand{\Log}{\operatorname{Log}}
+\newcommand{\ac}{\ll}
+
+% ---------- TikZ stílusok ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  pnt/.style={circle, fill, inner sep=1.1pt},
+  lbl/.style={font=\small},
+  slbl/.style={font=\scriptsize},
+  ax/.style={->, thin},
+}
+% Kivágott dia-kép keretben: \dia[szélesség]{fájl}
+\newcommand{\dia}[2][0.45\textwidth]{\fbox{\includegraphics[width=#1]{#2}}}

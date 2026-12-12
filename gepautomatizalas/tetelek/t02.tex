@@ -1,0 +1,144 @@
+% =====================================================================
+%  2. TÉTEL – Egy és két változó függvényei; egyszerűsítés, minterm tábla
+% =====================================================================
+\clearpage
+\section{Egy és két változó logikai függvényei, egyszerűsítés minterm táblával}
+\label{sec:t2}
+\markboth{2.\ Logikai függvények egyszerűsítése}{}
+
+\begin{tetelszoveg}
+\textbf{2.} Egy és két változó logikai függvényei. Logikai függvények egyszerűsítésének módszerei. Egyszerűsítés
+minterm tábla segítségével.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Logikai függvény, \(k=2^n\), \(N=2^{2^n}\); a függvény sorszáma. (1 perc)
+  \item Egyváltozós függvények (4 db): szakadás, negáció, jelmásolás, rövidzár. (1 perc)
+  \item Kétváltozós függvények (16 db) táblázata, nevük, kapcsolatuk a kapukkal. (4 perc)
+  \item Egyszerűsítés célja, módszerei: elemi (Boole-algebra), grafikus (minterm tábla), szisztematikus
+        (számjegyes). (2 perc)
+  \item \textbf{Minterm tábla}: felépítés (Gray-kód, szomszédosság), csoportképzés szabályai, kiolvasás; példák:
+        többségi függvény, 4 változós példa, a dia R-S tároló példája. (7 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Egy és két változó logikai függvényei}
+% ---------------------------------------------------------------------
+\(n\) változó esetén \(k=2^n\) bemeneti kombináció és \(N=2^{2^n}\) különböző függvény van. A függvény
+\textbf{sorszáma}: a kimenet értékeiből kettes számrendszerben felírt szám decimális megfelelője (a táblázat
+felső sora a legnagyobb helyiérték).
+
+\paragraph{Egy változó (\(n=1\), \(k=2\), \(N=4\)):}
+\begin{center}\small
+\begin{tabular}{@{}c|cccc@{}}
+\toprule
+\(A\) & \(f_0^1\) & \(f_1^1\) & \(f_2^1\) & \(f_3^1\)\\ \midrule
+1 & 0 & 0 & 1 & 1\\
+0 & 0 & 1 & 0 & 1\\ \midrule
+képlet & \(0\) & \(\nem A\) & \(A\) & \(1\)\\
+elnevezés & szakadás & negáció & jelmásolás & rövidzár\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Két változó (\(n=2\), \(k=4\), \(N=16\)):} a diákon a \(f_0,f_3,f_4,f_8,f_{10},f_{14},f_{15}\) szerepel;
+a teljes táblázat:\sajatjel{}
+\begin{table}[H]
+\centering\small\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}c cc|cccccccccccccccc@{}}
+\toprule
+hely.\ & \(A\) & \(B\) & \(f_0\)&\(f_1\)&\(f_2\)&\(f_3\)&\(f_4\)&\(f_5\)&\(f_6\)&\(f_7\)&\(f_8\)&\(f_9\)&\(f_{10}\)&\(f_{11}\)&\(f_{12}\)&\(f_{13}\)&\(f_{14}\)&\(f_{15}\)\\ \midrule
+\(2^3\)&1&1& 0&0&0&0&0&0&0&0&1&1&1&1&1&1&1&1\\
+\(2^2\)&1&0& 0&0&0&0&1&1&1&1&0&0&0&0&1&1&1&1\\
+\(2^1\)&0&1& 0&0&1&1&0&0&1&1&0&0&1&1&0&0&1&1\\
+\(2^0\)&0&0& 0&1&0&1&0&1&0&1&0&1&0&1&0&1&0&1\\ \bottomrule
+\end{tabular}
+
+\vspace{2mm}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\(f_0=0\) szakadás & \(f_4=A\nem B\) inhibíció & \(f_8=AB\) ÉS (AND) & \(f_{12}=A\) jelmásolás \(A\)\\
+\(f_1=\nem{A+B}\) NOR & \(f_5=\nem B\) negáció \(B\) & \(f_9=A\odot B\) ekvivalencia & \(f_{13}=A+\nem B\) implikáció\\
+\(f_2=\nem AB\) inhibíció & \(f_6=A\oplus B\) antivalencia (XOR) & \(f_{10}=B\) jelmásolás \(B\) & \(f_{14}=A+B\) VAGY (OR)\\
+\(f_3=\nem A\) negáció \(A\) & \(f_7=\nem{AB}\) NAND & \(f_{11}=\nem A+B\) implikáció & \(f_{15}=1\) rövidzár\\ \bottomrule
+\end{tabular}
+\caption{A 16 kétváltozós logikai függvény. Megfigyelés: \(f_i\) és \(f_{15-i}\) egymás negáltjai (pl.\ \(f_8\) ÉS
+-- \(f_7\) NAND, \(f_9\) EKV -- \(f_6\) XOR). Valódi kétváltozós művelet csak 10 van; \(f_0,f_{15}\) konstans,
+\(f_3,f_5,f_{10},f_{12}\) csak egy változótól függ.}
+\label{tab:t2_16}
+\end{table}
+
+% ---------------------------------------------------------------------
+\subsection{Logikai függvények egyszerűsítésének módszerei}
+% ---------------------------------------------------------------------
+\textbf{Az egyszerűsítés célja}: a változók számának csökkentése, a logikai kapuk (érintkezők) számának
+minimalizálása, több kimenet esetén a közös (több kimenetnél is felhasználható) részhálózatok megkeresése.
+Kevesebb elem = olcsóbb, megbízhatóbb, gyorsabb hálózat.
+
+\begin{fontos}[Egyszerűsítési módszerek]
+\begin{enumerate}[nosep]
+  \item \textbf{Elemi módszer} -- a Boole-algebra összefüggései alapján (\ref{sec:t1}.\ tétel). Kevés változóra jó,
+        de nem szisztematikus: nem garantált, hogy a minimumot kapjuk.
+  \item \textbf{Grafikus módszer} -- minterm táblával (Karnaugh-, Veitch-tábla). Kb.\ 4--5 változóig áttekinthető.
+  \item \textbf{Szisztematikus (számjegyes) módszer} -- a mintermek bináris alakjának táblázatos összevonása
+        (Quine--McCluskey\sajatjel{}); sok változóra, számítógéppel is.
+\end{enumerate}
+\end{fontos}
+Mindhárom az \(AB+A\nem B=A(B+\nem B)=A\) összevonáson alapul: \emph{két minterm, amely csak egy változóban
+különbözik, összevonható, és az a változó kiesik}.
+
+\paragraph{Elemi példa} (a \ref{sec:t1}.\ tétel többségi függvénye): az \(ABC\) tagot háromszor hozzáadva
+(\(X+X=X\)):
+\[
+y=\nem ABC+A\nem BC+AB\nem C+ABC=(\nem A+A)BC+A(\nem B+B)C+AB(\nem C+C)=BC+AC+AB.
+\]
+
+% ---------------------------------------------------------------------
+\subsection{Egyszerűsítés minterm tábla segítségével}
+% ---------------------------------------------------------------------
+\begin{sajat}[a módszer leírása; a diákon csak a kész R-S példa szerepel]
+\textbf{A tábla felépítése.} Minden cella egy mintermnek (az igazságtábla egy sorának) felel meg, \(n\) változóra
+\(2^n\) cella. A sorokat és oszlopokat \textbf{Gray-kód} szerint (00, 01, 11, 10) rendezzük, így a
+\textbf{szomszédos cellák pontosan egy változóban különböznek} -- a tábla szélei is szomszédosak (,,körbeér'',
+tórusz). A cellákba a függvényértéket írjuk (1, 0, közömbös esetén \(-\) vagy \(x\)).
+
+\textbf{Csoportképzés szabályai:}
+\begin{enumerate}[nosep]
+  \item Az 1-eseket \textbf{téglalap alakú}, \(2^m\) elemű (1, 2, 4, 8, \dots) csoportokba fogjuk össze, csak
+        szomszédos cellákból (a széleken átlépve is).
+  \item A csoportok \textbf{a lehető legnagyobbak} legyenek (\(2^m\) elemű csoportból \(m\) változó esik ki).
+  \item \textbf{A lehető legkevesebb} csoport fedje le az összes 1-est; egy cella több csoportban is lehet.
+  \item A közömbös (\(-\)) cellákat akkor vesszük be, ha ezzel nagyobb csoport képezhető (\ref{sec:t3}.\ tétel).
+\end{enumerate}
+\textbf{Kiolvasás:} minden csoport egy ÉS-tag, amelyben csak azok a változók maradnak, amelyek a csoporton belül
+nem változnak (1 értéknél ponált, 0-nál negált alakban); a tagokat VAGY kapcsolja össze (minimális DNF).
+\end{sajat}
+
+\begin{figure}[H]
+\centering
+\input{figs/t2_kmap.tex}
+\caption{Minterm táblák (a kis szürke szám a minterm sorszáma). \emph{Bal:} a többségi függvény,
+\(y=\sum m(3,5,6,7)\); három kettes csoport, mindegyikből egy változó esik ki. \emph{Jobb:} 4 változós példa,
+\(y=\sum m(0,2,5,7,8,10,13,15)\); két négyes csoport, mindegyikből két változó esik ki.\sajatjel{}}
+\label{fig:t2_kmap}
+\end{figure}
+
+\paragraph{Eredmény-ellenőrzés:} a 4 változós példában a kanonikus alak 8 db négybemenetű ÉS tag lenne, az
+egyszerűsített \(y=BD+\nem B\,\nem D=B\odot D\) (ekvivalencia) -- \(A\) és \(C\) teljesen kiesett.
+
+\paragraph{A diák példája (R-S tároló).} A diákon a minterm tábla \textbf{Veitch-féle jelöléssel} szerepel:
+a tábla mellé húzott vonal jelöli, mely sorokban/oszlopokban 1 az adott változó. A \(Q\) kimenet az \(S\), \(R\)
+bemenetektől és a \(y\) előző állapottól függ; \(S=R=1\) tiltott, ezért ott közömbös (\(-\)) az érték:
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/d169_minterm.png}
+\caption{Az R-S tároló minterm táblája (dia 169). Oszlopok balról: \(SR=00,01,11,10\); felső sor \(y=0\), alsó
+\(y=1\). Csoportok: a jobb oldali két oszlop (\(-\) cellákkal együtt) \(\Rightarrow S\); az alsó sor bal szélső és
+jobb szélső cellája (szomszédosak, a tábla körbeér) \(\Rightarrow y\nem R\). Eredmény: \(Q=S+y\nem R\).}
+\label{fig:t2_rs}
+\end{figure}
+
+\forras{dia 159--161 (logikai függvény, egy- és kétváltozós függvények), 164 (egyszerűsítés célja, módszerei),
+169 (minterm tábla példa). A 16 függvény teljes táblázata, a minterm tábla szabályai és a többségi / 4 változós
+példák saját kiegészítések.}

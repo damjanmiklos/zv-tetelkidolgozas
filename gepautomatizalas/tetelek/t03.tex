@@ -1,0 +1,153 @@
+% =====================================================================
+%  3. TÉTEL – Kombinációs / szekvenciális hálózat, nem teljesen határozott, hazárd
+% =====================================================================
+\clearpage
+\section{Kombinációs és szekvenciális hálózatok, hazárdok}
+\label{sec:t3}
+\markboth{3.\ Kombinációs és szekvenciális hálózatok}{}
+
+\begin{tetelszoveg}
+\textbf{3.} Kombinációs és szekvenciális logikai hálózat fogalma. Nem teljesen határozott logikai hálózat fogalma.
+Statikus és dinamikus hazárd.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Kombinációs hálózat: kimenet csak a pillanatnyi bemenetektől függ; logikai függvénnyel leírható. (2 perc)
+  \item Szekvenciális hálózat: kimenet az előző állapottól is függ, tárolót tartalmaz; \(f_y\), \(f_q\);
+        példa: R-S tároló (igazságtábla, idődiagram, megvalósítás kapukkal, \(Q=S+y\nem R\)). (5 perc)
+  \item Nem teljesen határozott hálózat: közömbös bemeneti kombinációk; R-S tároló tiltott állapota és kezelése
+        (dominánsan beíró / törlő tároló). (4 perc)
+  \item Hazárd: oka a késleltetések különbsége; statikus (1 és 0) és dinamikus hazárd; példa és kiküszöbölés
+        (redundáns tag); PLC-nél blokkos I/O kezelés. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Kombinációs hálózat}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.52\textwidth}
+\begin{itemize}
+  \item A kimenőjeleket a bemenetek \textbf{azonos időpillanatban fellépő} értékei (kombinációi) határozzák meg:
+        \(F_i=f_i(A_1,\dots,A_n)\) -- \emph{nincs emlékezete}.
+  \item A be- és kimenetek kapcsolatát a logikai függvények \textbf{egyértelműen} leírják (igazságtábla).
+  \item Logikai kapukkal megvalósítható (fix huzalozás). Pl.\ kódoló, multiplexer, a \ref{sec:t1}.\ tétel
+        többségi függvénye.
+\end{itemize}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\centering\includegraphics[width=\linewidth]{img/d166_komb.png}\\[-1mm]
+{\footnotesize Kombinációs hálózat (dia 166)}
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{Szekvenciális (sorrendi) hálózat}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.45\textwidth}
+\centering\includegraphics[width=\linewidth]{img/d167_szekv.png}\\[-1mm]
+{\footnotesize Szekvenciális hálózat (dia 167)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\begin{itemize}
+  \item A kimenőjelek nemcsak a bemenetek értékvariációjától, hanem a hálózat \textbf{előző állapotától}
+        (a bemeneti kombinációk korábbi fellépési sorrendjétől) is függenek.
+  \item Tartalmaznia kell a korábbi hatásokat \textbf{tároló} hálózatrészt (késleltetés v.\ tárolás,
+        visszacsatolás).
+  \item Leírása: kimenet \(Y^n=f_y(X^n,Q^n)\), következő állapot \(Q^{n+1}=f_q(X^n,Q^n)\).
+\end{itemize}
+\end{minipage}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.42\textwidth}\centering
+\includegraphics[width=0.92\linewidth]{img/d168_rs.png}
+\captionof{figure}{\textbf{Példa: R-S tároló} (S = set, beállítás; R = reset, törlés): jelképe, igazságtáblája és idődiagramja (dia 168). Az \(S\) impulzus után
+\(Q=1\) marad (tartás), amíg \(R\) nem törli.}
+\label{fig:t3_rs}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d169_rskapu.png}
+\captionof{figure}{R-S tároló kapukkal: a kimenetet (\(y\)) visszavezetjük, a kombinációs részt a minterm
+táblából (\ref{fig:t2_rs}.\ ábra) tervezzük: \(Q=S+y\nem R\). Jobb lent: keresztbe csatolt NOR kapuk. (dia 169)}
+\label{fig:t3_rskapu}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Nem teljesen határozott logikai hálózat}
+% ---------------------------------------------------------------------
+A gyakorlatban (valós berendezéseknél) gyakran
+\begin{itemize}[nosep]
+  \item nem definiáljuk az összes lehetséges bemeneti kombinációt, azaz nem határozzuk meg a kimeneti függvény
+        összes értékét;
+  \item bizonyos bemenőjel-kombinációk \textbf{nem fordulhatnak elő} (pl.\ egy munkahenger nem lehet egyszerre
+        mindkét véghelyzetben), vagy \textbf{tiltottak}.
+\end{itemize}
+\begin{fontos}[Nem teljesen határozott hálózat]
+A nem definiált (redundáns) bemenőjel-kombinációkhoz tartozó kimenet értéke \textbf{közömbös} (\(-\), \(x\),
+,,don't care''): akár 1, akár 0 lehet. Egyszerűsítéskor szabadon választjuk meg úgy, hogy a minterm táblában
+minél nagyobb csoportokat kapjunk.
+\end{fontos}
+Az R-S tároló \textbf{nem teljesen határozott szekvenciális hálózat}: \(S=R=1\) tiltott, a táblában ,,\(-\)''.
+A minterm táblában ezeket 1-nek véve az \(S\) oszloppár egy négyes csoport lesz, így kapjuk \(Q=S+y\nem R\)-t.
+
+\paragraph{A tiltott állapot kezelése ipari rendszerekben.} Valós rendszerben \emph{nem engedhető meg} a tiltott
+állapot (pl.\ BE és KI nyomógomb egyidejű megnyomása). Megoldás:
+\begin{itemize}[nosep]
+  \item szinkron tárolók (J-K, T) -- villamos rendszereknél járható út;
+  \item \textbf{SET-domináns} vagy \textbf{RESET-domináns} R-S tároló -- pneumatikus, aszinkron hálózatoknál ez a
+        megoldás: \(S=R=1\) esetén egyértelműen definiált a kimenet.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.42\textwidth}\centering\includegraphics[width=\linewidth]{img/d171_setdom.png}
+\caption{Dominánsan beíró (SET-domináns): \(R1=K1+R1\cdot\nem{K2}\) -- ha mindkét gomb nyomva, \(R1=1\).}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.42\textwidth}\centering\includegraphics[width=\linewidth]{img/d172_resetdom.png}
+\caption{Dominánsan törlő (RESET-domináns): \(R1=\nem{K2}\cdot(K1+R1)\) -- ha mindkét gomb nyomva, \(R1=0\).}\end{subfigure}
+\caption{Öntartó kapcsolások pneumatikusan (bal: szelepekkel) és relével (jobb: \(K1\) BE, \(K2\) KI nyomógomb,
+\(R1\) relé öntartó érintkezővel). Biztonsági okból (pl.\ gépindítás) általában a \textbf{törlő-domináns} a
+kedvező: a KI gomb mindig hat.\sajatjel{} (dia 171--172; a laborban: ,,be-/kidomináns kapcsolás'')}
+\label{fig:t3_dom}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Statikus és dinamikus hazárd}
+% ---------------------------------------------------------------------
+\begin{sajat}[a diákon a hazárd csak a PLC blokkos I/O kezelésénél kerül elő (dia 141)]
+\textbf{Hazárd}: a hálózat kimenetén átmenetileg megjelenő, a logikai függvény alapján nem várt, rövid
+idejű hibás jel (tüske, ,,glitch''). \textbf{Oka}: a valós kapuk, relék, szelepek \textbf{véges és eltérő
+késleltetése} -- ha egy bemenet változása több, különböző késleltetésű úton jut el a kimenetig, a jelek
+,,versenyeznek''. A logikai függvény (statikus leírás) ezt nem látja.
+
+\begin{fontos}[Hazárdfajták]
+\begin{itemize}[nosep]
+  \item \textbf{Statikus hazárd}: a kimenetnek egy bemenetváltozáskor \emph{változatlannak} kellene maradnia, de
+        átmenetileg megváltozik. \textbf{Statikus 1-hazárd}: \(1\to0\to1\); \textbf{statikus 0-hazárd}:
+        \(0\to1\to0\).
+  \item \textbf{Dinamikus hazárd}: a kimenetnek \emph{egyszer} kellene megváltoznia, de többször vált, mielőtt
+        beáll: \(0\to1\to0\to1\) vagy \(1\to0\to1\to0\). Többszintű hálózatban lép fel, ahol a változó jel
+        legalább három különböző késleltetésű úton halad (jellemzően egy statikus hazárdos részhálózat
+        következménye).
+\end{itemize}
+\end{fontos}
+
+\textbf{Példa (statikus 1-hazárd):} \(y=AC+B\nem C\), \(A=B=1\) mellett \(y=C+\nem C=1\) állandó lenne. Ha \(C\)
+\(1\to0\)-ra vált, \(AC\) azonnal 0 lesz, de \(B\nem C\) csak az inverter késleltetése után lesz 1 -- közben
+\(y\) egy rövid időre 0:
+\begin{center}
+\input{figs/t3_hazard.tex}
+\end{center}
+\textbf{Kiküszöbölés:} a minterm táblában az \(AC\) és \(B\nem C\) csoport szomszédos, de nem fedik át egymást;
+a közös határon áthidaló \textbf{redundáns (konszenzus) tag} \(AB\) bevétele -- \(y=AC+B\nem C+AB\) -- logikailag
+nem változtat, de \(A=B=1\) esetén \(C\)-től függetlenül tartja az 1-et (zöld szaggatott kapu). Általános szabály:
+\emph{minden szomszédos csoportpárt fedjen le egy közös csoport}. Dinamikus hazárd ellen: a részhálózatok
+statikus hazárdjainak megszüntetése, szinkron (órajeles) működés, vagy a kimenet mintavételezése a beállás után.
+
+\textbf{PLC-ben} a \textbf{blokkos I/O kezelés} miatt nincs ilyen ,,szoftveres hazárd'': a program egy scan-ciklus
+elején rögzített (mintavételezett) bemeneti állapotkép alapján számol, a kimenetek csak a ciklus végén
+íródnak ki (\ref{sec:t8}.\ tétel).
+\end{sajat}
+
+\forras{dia 165--172 (nem teljesen határozott hálózat, kombinációs és szekvenciális hálózat, R-S tároló,
+tiltott állapot kezelése), 141 (szoftveres hazárd); labor 2/b (be-/kidomináns kapcsolás). A hazárdok elmélete
+és példája saját kiegészítés.}

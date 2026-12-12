@@ -1,0 +1,157 @@
+% =====================================================================
+%  6. TÉTEL – Gauss-kvadratúra
+% =====================================================================
+\clearpage
+\section{A Gauss-féle kvadratúra}
+\label{sec:t6}
+\markboth{6.\ Gauss-kvadratúra}{}
+
+\begin{tetelszoveg}
+\textbf{6.} Foglalja össze a Gauss-féle kvadratúra alkalmazását!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Miért kell: a négycsomópontos elem \(\mx K=\iint\mx B\T\mx D\mx B\,t\det\mx J\dd\xi\dd\eta\) közvetlenül nem integrálható. (1 perc)
+  \item A módszer lényege, lépései: transzformáció \([-1,1]\)-re (\(\det\mx J=L/2\)), Gauss-pontok számának kiválasztása,
+        súlyozott összegzés. (4 perc)
+  \item Gauss-pontok és súlyok táblázata \(n=1,2,3\); pontosság: \(2n-1\) fokszámú polinomra egzakt. (3 perc)
+  \item Példa: \(\int_0^3(1+2x^2-x^3)\dd x\) \(n=1,2,3\) ponttal (ábrák). (4 perc)
+  \item Kétváltozós eset: \(\iint g(\xi,\eta)\approx\sum\sum w_iw_jg(\xi_i,\eta_j)\); alkalmazás a VEM-ben (\(2\times2\) pont). (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Miért és mire?}
+% ---------------------------------------------------------------------
+A síkbeli négycsomópontos elem merevségi mátrixa
+\(\mx K=\int_{-1}^{1}\int_{-1}^{1}\mx B\T\mx D\mx B\,t\det\mx J\dd\xi\dd\eta\) (\ref{sec:t5}.\ tétel). Az elemen belül \(\mx J\)
+változik, így az integrálás nem végezhető el közvetlenül -- numerikus integrálási sémát kell alkalmazni: ez a
+\textbf{Gauss-kvadratúra} (EA09/17).
+
+A Gauss-kvadratúra \textbf{numerikus módszer határozott integrálok kiszámítására}; alkalmazható egyváltozós vagy
+többváltozós függvények határozott integrálszámítására (görbe alatti terület) (EA09/21).
+
+\begin{fontos}[A Gauss-kvadratúra lépései (EA09/21)]
+\begin{enumerate}[itemsep=0pt]
+  \item Transzformáció a ,,lokális'' koordináta-rendszerbe (\([a,b]\to[-1,1]\)).
+  \item A Gauss-pontok számának kiválasztása (\(n\)).
+  \item A függvényérték lekérdezése a \((\xi_i)\) Gauss-pontokban és súlyozott (\(w_i\)) összegzése.
+\end{enumerate}
+\(2n-1\) fokszámú polinomra alkalmazva az \(n\) pontos Gauss-kvadratúra az \textbf{egzakt} értéket adja.
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Egyváltozós függvény}
+% ---------------------------------------------------------------------
+\paragraph{1) Transzformáció a lokális koordináta-rendszerbe} (EA09/22--23). Feladat:
+\(\int_a^bf(x)\dd x=?\) Legyen
+\[
+L=b-a,\qquad x=\frac{a+b}2+\frac L2\xi,\qquad \mathrm dx=\frac L2\mathrm d\xi,\quad \mathrm d\xi=\frac2L\mathrm dx
+\qquad\Longrightarrow\qquad
+\int_a^bf(x)\dd x=\int_{-1}^{+1}f(\xi)\,\frac L2\dd\xi ,
+\]
+ahol \(L/2\) a transzformáció Jacobi-mátrixának determinánsa (\(\det\mx J\)).
+\begin{figure}[H]
+\centering
+\dia[0.55\textwidth]{img/ea09_transz.png}
+\caption{Transzformáció a \([-1,1]\) lokális intervallumra (EA09/23).}
+\end{figure}
+
+\needspace{6\baselineskip}
+\paragraph{2) A Gauss-pontok számának kiválasztása, 3) súlyozott összegzés} (EA09/24--25):
+\begin{fontos}[Egyváltozós Gauss-kvadratúra]
+\[
+\int_a^bf(x)\dd x=\int_{-1}^{+1}f(\xi)\frac L2\dd\xi\approx\frac L2\sum_{i=1}^nw_i\,f(\xi_i)
+\]
+\centering
+\begin{tabular}{ccc}
+\toprule
+\(n\) (pontok száma) & \(\xi_i\) (Gauss-pont koordinátája) & \(w_i\) (súly)\\
+\midrule
+1 & \(\xi_1=0\) & \(w_1=2\)\\
+\midrule
+2 & \(\xi_{1,2}=\mp1/\sqrt3=\mp0{,}5774\) & \(w_1=w_2=1\)\\
+\midrule
+3 & \(\xi_{1,3}=\mp\sqrt{3/5}=\mp0{,}7746\);\ \(\xi_2=0\) & \(w_{1,3}=\frac59\approx0{,}556\);\ \(w_2=\frac89\approx0{,}889\)\\
+\bottomrule
+\end{tabular}
+\end{fontos}
+\begin{sajat}[honnan jönnek a pontok és súlyok?]
+\(n\) pontnál \(2n\) szabad paraméter van (\(n\) db \(\xi_i\) és \(n\) db \(w_i\)); ezeket úgy választjuk, hogy az
+\(1,\xi,\xi^2,\dots,\xi^{2n-1}\) monomokat pontosan integrálja: innen a \(2n-1\) fokszámú egzaktság. Pl.\ \(n=2\):
+\(\int_{-1}^1\xi^2\dd\xi=\frac23=w_1\xi_1^2+w_2\xi_2^2=2\xi_1^2\Rightarrow\xi_{1,2}=\mp1/\sqrt3\); \(\int\xi^0=2=w_1+w_2\).
+A pontok a Legendre-polinom gyökei; a súlyok összege mindig 2 (= az intervallum hossza). Szemben a
+Newton--Cotes-képletekkel (egyenközű pontok), azonos pontszámmal kb.\ kétszer nagyobb fokszámig pontos.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Példa: egyváltozós Gauss-integrálás}
+% ---------------------------------------------------------------------
+\(\int_0^3f(x)\dd x\), \(f(x)=1+2x^2-x^3\) (EA09/26--34). \textbf{Analitikus} megoldás:
+\(\bigl[x+\frac{2x^3}3-\frac{x^4}4\bigr]_0^3=3+18-\frac{81}4=\frac34=0{,}75\).\\
+\textbf{Áttérés}: \(L=3\), \(x=\frac32+\frac32\xi\), \(\mathrm dx=\frac32\mathrm d\xi\);
+\(f(\xi)=\frac{17}8-\frac98\xi-\frac{45}8\xi^2-\frac{27}8\xi^3\) (harmadfokú).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea09_n1.png}\\
+{\footnotesize \(n=1\): \(f(0)=\frac{17}8\);\\ \(\int\approx\frac32\bigl(2\cdot\frac{17}8\bigr)=6{,}375\);\\ \(\delta_{rel}=750\%\)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea09_n2.png}\\
+{\footnotesize \(n=2\): \(f(\mp\frac1{\sqrt3})=1{,}54904;\ -1{,}04904\);\\ \(\int\approx\frac32(1{,}54904-1{,}04904)=0{,}75\);\\ \(\delta_{rel}=0\%\)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea09_n3.png}\\
+{\footnotesize \(n=3\): \(f=1{,}18998;\ \frac{17}8;\ -3{,}68998\);\\ \(\int\approx\frac32\bigl(\frac59 1{,}18998+\frac89\frac{17}8-\frac59 3{,}68998\bigr)=0{,}75\); \(\delta_{rel}=0\%\)}
+\end{minipage}
+\caption{Gauss-integrálás 1, 2 és 3 ponttal. A téglalapok szélessége a súly (\(w_i\)), magassága a függvényérték a
+Gauss-pontban; területük összege (\(\times L/2\)) közelíti az integrált (EA09/29, 31, 34).}
+\end{figure}
+\noindent A harmadfokú függvényre az \(n=2\) pontos kvadratúra (\(2n-1=3\)) már \textbf{pontos} eredményt ad, így
+\(n=3\) felesleges; \(n=1\) (csak elsőfokúig pontos) nagyon rossz.
+
+% ---------------------------------------------------------------------
+\subsection{Kétváltozós függvény és alkalmazás a VEM-ben}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.6\textwidth}
+Hasonló módon számítható (EA09/35--36):
+\[
+\int_{a_y}^{b_y}\!\!\int_{a_x}^{b_x}\!f\dd x\dd y=\int_{-1}^{+1}\!\int_{-1}^{+1}\underbrace{f(\xi,\eta)\det\mx J}_{g(\xi,\eta)}\dd\xi\dd\eta
+\]
+\[
+\approx\sum_{i=1}^n\sum_{j=1}^nw_i\,w_j\,g(\xi_i,\eta_j).
+\]
+\(n=1\): \((\xi_1,\eta_1)=(0,0)\), \(w=2\) (\(w_iw_j=4\)); \(n=2\): \((\mp1/\sqrt3,\mp1/\sqrt3)\), 4 pont, \(w=1\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\textwidth}\centering
+\begin{tikzpicture}[scale=0.9]
+\foreach \dx/\np in {0/1,3/2}{
+  \begin{scope}[xshift=\dx cm]
+  \fill[blue!35] (-1,-1) rectangle (1,1); \draw[blue,thick] (-1,-1) rectangle (1,1);
+  \draw[->] (-1.3,0)--(1.35,0) node[right,font=\scriptsize]{\(\xi\)};
+  \draw[->] (0,-1.3)--(0,1.35) node[above,font=\scriptsize]{\(\eta\)};
+  \node[font=\scriptsize] at (0,-1.6) {\(n=\np\)};
+  \end{scope}}
+\fill[red] (0,0) circle (2.5pt);
+\foreach \a in {-0.577,0.577} \foreach \b in {-0.577,0.577} \fill[red] (3+\a,\b) circle (2.5pt);
+\node[font=\tiny,blue] at (-1,-1.2) {\((-1,-1)\)}; \node[font=\tiny,blue] at (1,1.2) {\((1,1)\)};
+\end{tikzpicture}\\{\footnotesize Gauss-pontok a lokális négyzeten (vö.\ EA09/36)}
+\end{minipage}
+
+\medskip
+\noindent\textbf{A négycsomópontos elemre}:
+\(g(\xi,\eta)=\mx B\T(\xi,\eta)\mx D\mx B(\xi,\eta)\,t\det\mx J(\xi,\eta)\) (\(8\times8\) mátrix-értékű függvény), így
+\[
+\mx K\approx\sum_{i=1}^{2}\sum_{j=1}^{2}w_iw_j\,\mx B\T(\xi_i,\eta_j)\,\mx D\,\mx B(\xi_i,\eta_j)\,t\det\mx J(\xi_i,\eta_j),
+\]
+\[
+\]
+azaz \(\mx B\)-t és \(\det\mx J\)-t csak a 4 Gauss-pontban kell kiértékelni (EA09/41: a kételemes példa mindkét elemén
+\(2\times2\) Gauss-pont). Téglalap elemnél \(\det\mx J\) állandó és \(\mx B\) elemei \(\xi,\eta\)-ban lineárisak, így
+\(\mx B\T\mx D\mx B\) másodfokú \(\to\) \(2\times2\) pont egzakt.\sajatjel{} Ugyanígy a rúd-/gerendaelemeknél is
+\(\int_{-1}^1(\dots)\frac L2\dd\xi\) alakú integrálok adódnak (\ref{sec:t4}.\ tétel).
+
+\forras{EA09/17, 20--36 (Gauss-kvadratúra, példa), EA09/41 (alkalmazás a síkbeli példában).}

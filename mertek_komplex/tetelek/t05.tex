@@ -1,0 +1,207 @@
+% =====================================================================
+%  5. TÉTEL – Komplex vonalintegrál, Cauchy-tétel, Cauchy-féle integrálformula
+% =====================================================================
+\clearpage
+\section{Komplex vonalintegrál, Cauchy-tétel, Cauchy-féle integrálformula}
+\label{sec:t5}
+\markboth{5.\ Vonalintegrál, Cauchy-tétel és -formula}{}
+
+\begin{tetelszoveg}
+\textbf{5.} Komplex vonalintegrál: definíció, tulajdonságok, primitív függvény, Cauchy-tétel és
+általánosítása. Cauchy-féle integrálformula és általánosítása, következmények.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Definíció: görbe felosztása, közelítő összeg \(\sum f(\gamma_k)(z_{k+1}-z_k)\), határérték; folytonos \(f\)
+        integrálható. (2 perc)
+  \item Tulajdonságok: lineáris, görbék szerint additív, irányításváltás \(-1\), \(ML\)-becslés; paraméterezéssel
+        számolás; példa: \(z^2\) és \(1/z\) két úton. (3 perc)
+  \item Primitív függvény: egyszeresen összefüggő tartományon úttól független \(\Rightarrow F(z)=\int_a^zf\),
+        \(\int_Gf=F(b)-F(a)\). (2 perc)
+  \item Cauchy-tétel (+ bizonyítás Green-tétellel és C--R-rel); általánosítás többszörösen összefüggő tartományra (ábra). (3 perc)
+  \item Cauchy-féle integrálformula, általánosított formula (\(f^{(n)}\)); példa. (2 perc)
+  \item Következmények: végtelen sokszor differenciálható, Taylor-sor, Cauchy-egyenlőtlenség, Liouville,
+        középérték-tétel, maximum-elv. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A komplex vonalintegrál definíciója}
+% ---------------------------------------------------------------------
+A komplex függvények Riemann-féle vonalintegrálja (görbementi integrálja) az egyváltozós valós határozott integrál
+általánosítása; önmagán túl sok alapvető tétel bizonyításának alapja. (Előzmény: valós vektormező vonalintegrálja
+\(\int_\gamma\underline F\dd\underline r=\int_a^b\underline F(\gamma(t))\cdot\gamma'(t)\dd t\); ha
+\(\underline F=\nabla f\), akkor \(=f(P)-f(Q)\), és úttól független \(\Leftrightarrow\) minden zárt görbén 0: konzervatív mező.)
+
+\noindent\begin{minipage}[c]{0.74\textwidth}
+\textbf{Görbék paraméterezése} (KFT-3, 3.\ dia): \(\gamma(t)=(x(t),y(t))\), komplex alakban \(g(t)=x(t)+iy(t)\),
+\(t\in[\alpha,\beta]\) -- egy mozgó pont, amely a görbét rajzolja; \(\gamma'(t)=(x'(t),y'(t))\), ill.\
+\(\dot g(t)=x'(t)+iy'(t)\) a görbe érintővektora, a mozgó pont pillanatnyi sebessége. Pl.\ egységkör:
+\(g(t)=e^{it}\), \(\dot g(t)=ie^{it}\), \(t\in[0,2\pi]\); szakasz \(z_1\to z_2\): \(g(t)=z_1+t(z_2-z_1)\), \(t\in[0,1]\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.22\textwidth}\centering
+\dia[0.88\linewidth]{img/kft3_03_gorbe.png}
+\end{minipage}
+
+\begin{defi}[komplex vonalintegrál]
+Legyen \(T\subset\C\) tartomány, \(G\) rektifikálható (véges ívhosszú), irányított görbe \(T\)-ben \(a\) kezdő- és \(b\)
+végponttal, \(f:T\to\C\) folytonos. Vegyük \(G\) egy \(P=\{a=z_0,z_1,\dots,z_n=b\}\) felosztását (az irányítás szerint
+növő pontok), finomsága \(|P|=\max_k d(\widehat{z_kz_{k+1}})\), és a \(\gamma_k\in\widehat{z_kz_{k+1}}\) pontokkal a
+\[S(f,G,P)=\sum_{k=0}^{n-1}f(\gamma_k)\,(z_{k+1}-z_k)\]
+közelítő összeget. Ha van olyan \(I\), hogy \(\forall\varepsilon>0\ \exists\delta>0\): \(|P|<\delta\) esetén bármely
+\(\{\gamma_k\}\)-ra \(|S-I|<\varepsilon\), akkor \(f\) a \(G\) mentén \textbf{integrálható}, és
+\(\int_Gf(z)\dd z=I\) (zárt görbén \(\oint_G\)).
+\end{defi}
+\noindent(A dián a közelítő összeg indexelése \(f(\gamma_k)(z_k-z_{k-1})\), \(i=0\)-tól -- a fenti a következetes alak.)
+
+% ---------------------------------------------------------------------
+\subsection{Tulajdonságok}
+% ---------------------------------------------------------------------
+\begin{fontos}[A vonalintegrál tulajdonságai (KFT-3, 10--12.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Folytonos} komplex függvény rektifikálható görbe mentén mindig integrálható.
+  \item \textbf{Linearitás}: \(\int_G(c_1f_1+c_2f_2)\dd z=c_1\int_Gf_1\dd z+c_2\int_Gf_2\dd z\).
+  \item \textbf{Additivitás}: csatlakozó görbékre \(\int_{G_1+G_2}f\dd z=\int_{G_1}f\dd z+\int_{G_2}f\dd z\).
+  \item \textbf{Irányításváltás}: \(\int_{-G}f\dd z=-\int_Gf\dd z\).
+  \item \textbf{Becslés} (\(ML\)-egyenlőtlenség): ha \(|f(z)|\le M\) a \(G\)-n, akkor
+        \(\bigl|\int_Gf\dd z\bigr|\le M\cdot l(G)\) (\(l(G)\): ívhossz).
+  \item \textbf{Számolás paraméterezéssel}: ha \(G\) paraméterezése \(g:[\alpha,\beta]\to\C\) folytonosan differenciálható,
+        \[\boxed{\int_Gf(z)\dd z=\int_\alpha^\beta f(g(t))\,\dot g(t)\dd t.}\]
+        A paraméterezéstől független.
+\end{itemize}
+\end{fontos}
+
+\begin{pelda}[ugyanaz a két végpont, két út (KFT-3, 1.a és 1.d feladat; saját jegyzet)]
+\textbf{(a)} \(f(z)=z^2\), \(1\to-1\). Egyenes mentén (\(g(t)=t\), \(t:1\to-1\)):
+\(\int_1^{-1}t^2\dd t=\bigl[\tfrac{t^3}3\bigr]_1^{-1}=-\tfrac23\).
+Felső félkörív mentén (\(g(t)=e^{it}\), \(t\in[0,\pi]\), \(\dot g=ie^{it}\)):
+\(\int_0^\pi e^{2it}\,ie^{it}\dd t=\bigl[\tfrac{e^{3it}}3\bigr]_0^\pi=\tfrac{-1-1}3=-\tfrac23\). \(\Rightarrow\) \textbf{ugyanaz}
+(\(z^2\) az egész síkon analitikus, primitív függvénye \(z^3/3\)).
+
+\textbf{(b)} \(f(z)=1/z\), \(1\to-1\). Felső félkörív: \(\int_0^\pi e^{-it}\,ie^{it}\dd t=i\pi\); alsó félkörív
+(\(t:0\to-\pi\)): \(\int_0^{-\pi}i\dd t=-i\pi\). \(\Rightarrow\) \textbf{különböző}! Az egész egységkörön (felső mínusz alsó):
+\[\boxed{\oint_{|z|=1}\frac{\mathrm dz}{z}=\int_0^{2\pi}i\dd t=2\pi i\neq0.}\]
+Oka: \(1/z\) a \(0\)-ban nem analitikus, a \(\C\setminus\{0\}\) pedig nem egyszeresen összefüggő -- a két út ,,közrefogja''
+a szingularitást. (Ez a reziduum-tétel csírája, 6.\ tétel.)
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{Primitív függvény}
+% ---------------------------------------------------------------------
+\begin{tet}[úttól függetlenség]
+Az \textbf{egyszeresen összefüggő} \(T\) tartományon analitikus függvény \(T\)-ben haladó görbék menti integrálja
+csak a görbe kezdő- és végpontjától függ, az úttól nem.
+\end{tet}
+Ekkor rögzített \(a\) kezdőponttal az integrál a végpont függvénye: \(F(z)=\int_a^zf(\xi)\dd\xi\), és megmutatható,
+hogy \(F'(z)=f(z)\).
+\begin{defi}[primitív függvény]
+Ha a \(T\) tartományon analitikus \(f\)-hez van olyan, \(T\)-n analitikus \(F\), hogy \(F'(z)=f(z)\), akkor \(F\) az \(f\)
+\textbf{primitív függvénye}.
+\end{defi}
+\begin{tet}
+Egyszeresen összefüggő tartományon analitikus \(f\)-nek \textbf{mindig van} primitív függvénye, és
+\(\displaystyle\int_Gf(z)\dd z=F(b)-F(a)\) (\(a,b\): a \(G\) kezdő- és végpontja) -- a Newton--Leibniz-formula
+komplex megfelelője.
+\end{tet}
+
+% ---------------------------------------------------------------------
+\subsection{A Cauchy-tétel és általánosítása}
+% ---------------------------------------------------------------------
+\begin{tet}[Cauchy-tétel, a komplex függvénytan főtétele]
+Ha \(f\) a \(T\) \textbf{egyszeresen összefüggő} tartományban analitikus és \(G\) a \(T\) belsejében haladó, zárt,
+rektifikálható görbe, akkor
+\[\boxed{\oint_Gf(z)\dd z=0.}\]
+\end{tet}
+\biz (saját órai jegyzet; ha \(f'\) folytonos) \(f\dd z=(u+iv)(\mathrm dx+i\,\mathrm dy)\):
+\[\oint_Gf\dd z=\oint_G(u\dd x-v\dd y)+i\oint_G(v\dd x+u\dd y)
+\overset{\text{Green}}{=}\iint_{\mathrm{int}\,G}(-v'_x-u'_y)\dd A+i\iint_{\mathrm{int}\,G}(u'_x-v'_y)\dd A=0,\]
+mert C--R miatt mindkét integrandus azonosan 0. (A Green-tétel: \(\oint P\dd x+Q\dd y=\iint(Q'_x-P'_y)\dd A\).)
+\sajatjel{} A tétel \(f'\) folytonossága nélkül is igaz (Goursat).
+
+\begin{tet}[a Cauchy-tétel általánosítása]
+Legyenek \(G,G_1,\dots,G_n\) egyszerű, zárt, rektifikálható görbék, \(G\) a belsejében tartalmazza az összes többit,
+de azok egymást nem, és \(f\) analitikus a \(G\) belseje és a \(G_i\)-k külseje közötti tartományon (és a görbéken).
+Ekkor \textbf{azonos irányítás} mellett
+\[\oint_Gf(z)\dd z=\sum_{i=1}^n\oint_{G_i}f(z)\dd z.\]
+\end{tet}
+Indoklás: a tartományt vágásokkal egyszeresen összefüggővé tesszük; a vágások mentén oda-vissza integrálunk (ezek
+kiesnek), a \(G_i\)-ket ellentétes irányban járjuk be, és a Cauchy-tétel szerint az összeg 0 (KFT-3, 6.\ dia: a Green-tétel
+kiterjesztése, \ref{fig:t5_green}.\ ábra). Következmény: \textbf{az integrációs görbe a szingularitások ,,átlépése''
+nélkül szabadon deformálható.}
+
+\begin{figure}[H]
+\centering
+\dia[0.62\textwidth]{img/kft3_06_green.png}
+\caption{A Green-tétel kiterjesztése többszörösen összefüggő tartományra (KFT-3, 6.\ dia): a lyukak határát (\(C_2,\dots\))
+a külső határral (\(C_1\)) ellentétesen járjuk be; jobbra a vágás (\(\pm C_3\)), amely mentén az oda-vissza integrálok
+kiesnek.}
+\label{fig:t5_green}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\input{figs/t5_gorbek.tex}
+\caption{Bal: a Cauchy-tétel általánosítása -- a külső \(G\) menti integrál a belső \(G_i\)-k menti integrálok összege
+(mind pozitív irányítású). Jobb: a Cauchy-féle integrálformula bizonyításának ötlete -- \(G\) összehúzható a \(z_0\) körüli
+kis \(k_r\) körre.\sajatjel}
+\label{fig:t5_gorbek}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{A Cauchy-féle integrálformula és általánosítása}
+% ---------------------------------------------------------------------
+\begin{tet}[Cauchy-féle integrálformula]
+Ha \(f\) analitikus a \(T\) tartományon, akkor minden pozitív irányban befutott, egyszerű, zárt \(G\) görbére, amely
+belsejével együtt \(T\)-ben van és a \(z_0\) pontot a belsejében tartalmazza:
+\[\boxed{f(z_0)=\frac{1}{2\pi i}\oint_G\frac{f(z)}{z-z_0}\dd z.}\]
+\end{tet}
+\noindent\begin{minipage}[c]{0.72\textwidth}
+Más szóval: \textbf{ha ismerjük \(f\) értékeit egy zárt görbe mentén, akkor ismerjük \(f\)-et a görbe minden belső
+pontjában is!} (A jobb oldali ábrán \(f\) analitikus az \(A\) tartományon, a \(C\) görbe a belsejével együtt
+\(A\)-ban van, és körülfogja \(z_0\)-t.)
+\end{minipage}\hfill
+\begin{minipage}[c]{0.24\textwidth}\centering
+\dia[0.9\linewidth]{img/kft3_17_cauchy.png}
+\end{minipage}
+
+\biz (saját órai jegyzet) A \(g(z)=\frac{f(z)-f(z_0)}{z-z_0}\) függvény \(T\setminus\{z_0\}\)-ban analitikus, és
+\(\lim_{z\to z_0}g(z)=f'(z_0)\) létezik, így a \(z_0\)-ban is analitikussá tehető \(\Rightarrow\oint_Gg\dd z=0\) (Cauchy). Tehát
+\(\oint_G\frac{f(z)}{z-z_0}\dd z=f(z_0)\oint_G\frac{\mathrm dz}{z-z_0}=f(z_0)\cdot2\pi i\) (az utolsó integrál a görbét
+\(z_0\) körüli körré deformálva, mint a példa (b) részében).
+
+\begin{tet}[általánosított Cauchy-féle integrálformula]
+Ha \(f\) analitikus a \(T\) tartományon, akkor ott \textbf{akárhányszor differenciálható}, és minden, a fenti
+feltételeknek eleget tevő \(G\)-re
+\[\boxed{f^{(n)}(z_0)=\frac{n!}{2\pi i}\oint_G\frac{f(z)}{(z-z_0)^{n+1}}\dd z.}\]
+\end{tet}
+(Formálisan: a Cauchy-formulát \(n\)-szer deriváljuk \(z_0\) szerint az integráljel alatt.)
+\textbf{Használat integrálok kiszámítására} (KFT-3, 3.a feladat; saját jegyzet):
+\(\oint_{|z|=2}\frac{e^z-1}{z^3}\dd z\): \(z_0=0\), \(n=2\), \(f(z)=e^z-1\), \(f''(0)=1\) \(\Rightarrow\)
+\(=\frac{2\pi i}{2!}\cdot1=\pi i\).
+
+% ---------------------------------------------------------------------
+\subsection{Az integrálformula következményei}
+% ---------------------------------------------------------------------
+\begin{fontos}[Következmények (KFT-3, 21--23.\ dia; KFT-6, 2.\ dia)]
+\begin{enumerate}[nosep,leftmargin=*]
+  \item \textbf{Analitikus \(\Rightarrow\) végtelen sokszor differenciálható} (a valós esettel éles ellentétben).
+  \item \textbf{Taylor-sor}: \(f\) minden \(z_0\in T\) körül hatványsorba fejthető,
+        \(f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n\),
+        \(a_n=\frac{f^{(n)}(z_0)}{n!}=\frac{1}{2\pi i}\oint_\gamma\frac{f(z)}{(z-z_0)^{n+1}}\dd z\); a sor a \(z_0\)
+        \textbf{legnagyobb, teljesen \(T\)-ben fekvő körlapján} konvergál (pl.\ \(\frac1{1-z}\) a \(z_0=5\) körül \(|z-5|<4\)-en).
+  \item \textbf{Cauchy-egyenlőtlenség}: ha \(f\) analitikus a \(|z-z_0|\le R\) zárt körlapon és \(M_R=\max_{|z-z_0|=R}|f|\), akkor
+        \(\displaystyle|f^{(n)}(z_0)|\le\frac{n!\,M_R}{R^n}\).
+        \emph{Biz.:} \(ML\)-becslés az általánosított formulára: \(|f^{(n)}(z_0)|\le\frac{n!}{2\pi}\cdot\frac{M_R}{R^{n+1}}\cdot2\pi R\).
+  \item \textbf{Liouville-tétel}: ha \(f\) az egész síkon reguláris és korlátos, akkor \textbf{konstans}.
+        \emph{Biz.:} \(|f|\le M\), \(n=1\): \(|f'(z_0)|\le M/R\to0\) (\(R\to\infty\)), tehát \(f'\equiv0\).
+        (Pl.\ \(\sin z\) nem korlátos \(\C\)-n!\sajatjel)
+  \item \textbf{Középérték-tétel}: \(f(z_0)=\frac1{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\dd\theta\) -- a középpontbeli érték a
+        körvonal menti értékek átlaga (a formula \(z=z_0+re^{i\theta}\) paraméterezéssel).
+  \item \textbf{Maximum-elv}: ha \(|f|\)-nek egy belső \(z_0\) pontban lokális maximuma van, akkor \(f\) ott (egy környezetben)
+        konstans; korlátos összefüggő \(T\)-n, ha \(f\) a lezárton folytonos, akkor \(f\) konstans, vagy \(|f|\) a
+        \textbf{határon} veszi fel a maximumát.
+\end{enumerate}
+\end{fontos}
+
+\forras{Komplex függvénytan KFT-3 (2--23.\ dia), KFT-6 (2--3.\ dia); bizonyítás-vázlatok és példák: saját órai jegyzet (4--7.\ o.).}

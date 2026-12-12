@@ -1,0 +1,223 @@
+% =====================================================================
+%  9. TÉTEL – Khi-négyzet próbák, nemparaméteres próbák, ANOVA
+% =====================================================================
+\clearpage
+\section{\texorpdfstring{\(\chi^2\)}{Khi-négyzet}-próbák, nemparaméteres próbák, ANOVA}
+\label{sec:t9}
+\markboth{9.\ \(\chi^2\)-próbák, nemparaméteres próbák, ANOVA}{}
+
+\begin{tetelszoveg}
+\textbf{9.} Mutassa be a khi\textasciicircum2-próbák alkalmazását! Mutassa be a nemparaméteres-próbák alkalmazását!
+Mutassa be ANOVA teszt alkalmazását!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \(\chi^2\)-próbák: aszimptotikus, \(\ge4\) elem/osztály; illeszkedés (kocka), becsléses illeszkedés
+        (\(f=r-d-1\), gólok -- Poisson), függetlenség (\(2\times2\): pozitív korreláció), homogenitás. (5,5 perc)
+  \item Nemparaméteres próbák: mikor (nem normális, kiugró értékek), próbaválasztó táblázat; Kolmogorov--Szmirnov
+        (illeszkedés, homogenitás), Lilliefors, QQ-plot, előjelpróba, Wilcoxon. (5 perc)
+  \item ANOVA: feltevések, \(S=S_t+S_g\), \(F\)-statisztika; példa: városok középhőmérséklete. (4,5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{\texorpdfstring{\(\chi^2\)}{Khi-négyzet}-próbák}
+% ---------------------------------------------------------------------
+\textbf{Alkalmazási területek} (S6/30): \emph{illeszkedésvizsgálat} (diszkrét eloszlás: adott eloszlásból származik-e
+a minta?), \emph{függetlenségvizsgálat} (két szempont szerinti kategóriák függetlenek-e?), \emph{homogenitásvizsgálat}
+(két minta eloszlása azonos-e?). \textbf{Tulajdonságok:} \emph{aszimptotikus} próba (a statisztika csak
+\(n\to\infty\) esetén \(\chi^2\)-eloszlású), ezért minden osztályba \textbf{legalább 4} megfigyelés kell essen
+(különben osztályokat vonunk össze); túl nagy mintánál viszont túl érzékeny.
+
+\begin{fontos}[\(\chi^2\)-illeszkedésvizsgálat (S6/31) és becsléses illeszkedésvizsgálat (S7/2)]
+\(A_1,\dots,A_r\) teljes eseményrendszer, \(N_k\) az \(A_k\) gyakorisága \(n\) független megfigyelésben.
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Tiszta illeszkedés:} \(H_0:\PP(A_k)=p_k\ \forall k\) (adott \(p_k\)-k), \(H_1\): valamely \(k\)-ra nem.
+        \[\chi^2=\sum_{k=1}^r\frac{(N_k-np_k)^2}{np_k},\qquad\text{szabadsági fok: }f=r-1.\]
+  \item \textbf{Becsléses:} \(H_0\): van olyan \(\lambda\in L\), hogy \(\PP(A_k)=p_k(\lambda)\) (eloszláscsalád).
+        \(\lambda\) ML-becslése \(\hat\lambda\), \(\hat p_k=p_k(\hat\lambda)\), \(d=\dim\lambda\) (becsült paraméterek száma):
+        \[\chi^2=\sum_{k=1}^r\frac{(N_k-n\hat p_k)^2}{n\hat p_k},\qquad f=r-d-1\]
+        (minden becsült paraméter egy szabadsági fokot ,,elvisz'').
+\end{itemize}
+Elutasítás, ha \(\chi^2>c_{\text{krit}}=\chi^2_f(1-\alpha)\) (az \(f\) szabadsági fokú \(\chi^2\) eloszlás
+\(1-\alpha\) kvantilise).
+\end{fontos}
+
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s6_32_chi2_f5.png}\\[-1mm]
+{\scriptsize \(\chi^2_5\) sűrűség; \(c_{\text{krit}}=11{,}1\) (\(\alpha=0{,}05\)) (S6/32).}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.61\textwidth}
+\textbf{Szabályos-e a kocka?} (S6/33--35) 100 dobás: gyakoriságok 21, 11, 20, 22, 11, 15; \(p_k=1/6\), \(f=5\):
+\(\chi^2=\frac{(21-16{,}67)^2}{16{,}67}+\dots=7{,}52<11{,}1\) (\(p=0{,}18\)) \(\Rightarrow\) elfogadjuk, hogy szabályos.
+1000 dobás (191, 154, 140, 184, 156, 175): \(\chi^2=11{,}68>11{,}1\) (\(p=0{,}039\)) \(\Rightarrow\) szignifikáns eltérés:
+nagyobb mintán kisebb relatív eltérés is kimutatható.
+\end{minipage}
+
+\medskip
+\textbf{Becsléses példa -- Poisson-e a gólok száma?} (S7/3--4) \(n=95\) mérkőzés, \(\hat\lambda=\Xbar=1{,}379\) (ML,
+\ref{sec:t6}.\ tétel); a 4-nél ritkább osztályokat ,,\(\ge4\)''-be vonjuk össze:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+gólok száma & 0 & 1 & 2 & 3 & \(\ge4\) \\ \midrule
+mérkőzések (\(N_k\)) & 23 & 37 & 20 & 11 & 4 \\
+\(n\hat p_k=95\,\frac{\hat\lambda^k}{k!}e^{-\hat\lambda}\) & 23,92 & 32,99 & 22,75 & 10,46 & 4,88 \\ \bottomrule
+\end{tabular}
+\end{center}
+\(\chi^2=1{,}04\), \(f=5-1-1=3\), \(c_{\text{krit}}=\chi^2_3(0{,}95)=7{,}81\) \(\Rightarrow\) elfogadjuk: a minta
+Poisson-eloszlásúnak tekinthető. \emph{(A dián \(p=0{,}21\) áll; a helyes p-érték \(\PP(\chi^2_3>1{,}04)=0{,}79\) --
+a 0,21 ennek komplementere.)}\sajatjel
+
+\begin{fontos}[Függetlenségvizsgálat (S7/5--6) és homogenitásvizsgálat (S7/9)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Függetlenség:} két szempont \(A_1,\dots,A_r\) és \(B_1,\dots,B_s\); \(H_0:\PP(A_i\cap B_j)=\PP(A_i)\PP(B_j)\
+        \forall i,j\). \(N_{ij}\): \(A_i\) és \(B_j\) együttes gyakorisága, \(N_{i\cdot}=\sum_jN_{ij}\),
+        \(N_{\cdot j}=\sum_iN_{ij}\):
+        \[\chi^2=\sum_{i=1}^r\sum_{j=1}^s\frac{\big(N_{ij}-N_{i\cdot}N_{\cdot j}/n\big)^2}{N_{i\cdot}N_{\cdot j}/n},\qquad
+        f=(r-1)(s-1)\]
+        (a szabadsági fokot a dia nem adja meg\sajatjel).
+  \item \textbf{Pozitív korreláció} (\(2\times2\) eset): \(H_1:\PP(A_1\cap B_1)>\PP(A_1)\PP(B_1)\),
+        \[z=\sqrt n\,\frac{N_{11}N_{22}-N_{12}N_{21}}{\sqrt{N_{1\cdot}N_{2\cdot}N_{\cdot1}N_{\cdot2}}}\sim N(0,1)
+        \ (H_0\text{ mellett}),\qquad\text{elutasítás, ha }z>\Phi^{-1}(1-\alpha).\]
+  \item \textbf{Homogenitás:} \(X\), \(Y\) független minták (\(n\), \(m\) elem), \(H_0:\PP(X\in A_k)=\PP(Y\in A_k)\ \forall k\);
+        \(N_k\), \(M_k\) a gyakoriságok:
+        \[\chi^2=nm\sum_{k=1}^r\frac{(N_k/n-M_k/m)^2}{N_k+M_k},\qquad f=r-1.\]
+\end{itemize}
+\end{fontos}
+\emph{Példák:} vérnyomás-szűrés (S7/7): 40 év felett 24 magas / 62 megfelelő, alatta 12 / 88, \(n=186\):
+\(z=\sqrt{186}\frac{24\cdot88-62\cdot12}{\sqrt{86\cdot100\cdot36\cdot150}}=2{,}74>1{,}645\) (\(p=0{,}003\)) \(\Rightarrow\)
+szignifikáns pozitív kapcsolat életkor és magas vérnyomás között. Figyelem (S7/8): osztályonként \(\ge6\) megfigyelés;
+\emph{a korreláció nem ok-okozat}; sok változópár vizsgálatánál előre kell rögzíteni, hol keressük az összefüggést
+(5 mennyiség = 10 pár \(\Rightarrow\) jó eséllyel lesz ,,véletlenül szignifikáns''). Háztartáslétszám két városban
+(S7/10): \(\chi^2=2{,}23<\chi^2_4(0{,}95)=9{,}49\) \(\Rightarrow\) nincs szignifikáns eltérés.
+
+% ---------------------------------------------------------------------
+\subsection{Nemparaméteres próbák}
+% ---------------------------------------------------------------------
+\textbf{Mikor?} (S5/15, S5/19, S7/11) Paraméteres próbánál (\(t\), \(F\), ANOVA) az eloszlást véges sok paraméter
+határozza meg (pl.\ normális). Ha a minta \emph{nem normális} vagy sok a \emph{kiugró érték}, átlag és szórás helyett
+medián és interkvartilis terjedelem írja le jól, és \textbf{nemparaméteres} próbát használunk; ezek ereje
+gyengébb a megfelelő paraméteresnél (kevesebb háttérfeltevés). Kérdések: illeszkedés folytonos eloszláshoz,
+normalitás, két minta homogenitása. Megoldás: diszkretizálás + \(\chi^2\) (függ a beosztástól) vagy a
+\emph{tapasztalati eloszlásfüggvények távolságán} alapuló próbák (Kolmogorov--Szmirnov, Anderson--Darling,
+Cramér--von Mises); normalitásra Lilliefors, Shapiro--Wilk, ferdeség/csúcsosság, QQ-plot.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{img/s5_20_tesztvalasztas.png}
+\caption{Próbaválasztás: csoportok száma, függetlensége és a normalitás szerint (S5/20).}
+\label{fig:t9_valaszt}
+\end{figure}
+
+\begin{fontos}[Kolmogorov--Szmirnov-próba (S7/12--13, S7/21) és Lilliefors-próba (S7/17)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Illeszkedés:} \(G\) rögzített folytonos eloszlásfüggvény, \(H_0:\PP(X_1\le t)=G(t)\ \forall t\).
+        Alap: Glivenko--Cantelli (\(\hat F_n\to F\) egyenletesen, 1 valószínűséggel; \ref{sec:t5}.\ tétel).
+        \(D_n=\sup_t|\hat F_n(t)-G(t)|\); \(H_0\) mellett (normálva) Kolmogorov--Szmirnov-eloszlású; elutasítás,
+        ha \(D_n>D_{\text{krit}}\) (táblázat).
+  \item \textbf{Homogenitás (kétmintás):} \(H_0\): a két minta ugyanabból az eloszlásból származik;
+        \(D_{n,m}=\sup_t|\hat F_n(t)-\hat G_m(t)|\) (a két tapasztalati eloszlásfüggvény távolsága).
+  \item \textbf{Lilliefors} (normalitás, ismeretlen paraméterek): \(\hat G(t)=\Phi\big((t-\Xbar)/s_n^*\big)\), ugyanaz a
+        \(D_n\), de saját (kisebb) kritikus értékekkel, mert a paramétereket a mintából becsültük.
+\end{itemize}
+\end{fontos}
+\emph{Megjegyzés:} a dián \(n\ge35\)-re \(D_{\text{krit}}\sim\sqrt{\log(4/\alpha)}/\sqrt n\) áll; a szokásos
+közelítés \(D_{\text{krit}}\approx\sqrt{\ln(2/\alpha)/2}\,/\sqrt n\) (\(\alpha=0{,}05\): \(1{,}36/\sqrt n\)).\sajatjel{}
+\emph{Példák:} GDP-volumenindex (1993--2018) eltolt Beta-eloszlásra: \(D=0{,}167\), \(p>0{,}05\) \(\Rightarrow\) elfogadható
+(S7/15); testmagasság (\(n=96\)) Lilliefors: \(D=0{,}068<0{,}09\) (\(p=0{,}53\)) \(\Rightarrow\) normális, a GDP-index
+viszont \(p<0{,}05\) \(\Rightarrow\) nem (Shapiro--Wilk ugyanezt adja: \(p=0{,}36\), ill.\ \(0{,}0002\)) (S7/18--19);
+férfiak és nők testmagassága (KS homogenitás): elutasítjuk, az eloszlások eltérnek (S7/22).
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s7_16_ks_gdp.png}\caption{KS illeszkedés: \(\hat F_n\) és \(G\)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s7_20_ks_ferfino.png}\caption{KS homogenitás: férfiak/nők}
+\end{subfigure}\\[3mm]
+\begin{subfigure}[b]{0.47\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s7_25_qq.png}\caption{QQ-plot: adat vs.\ normális minta}
+\end{subfigure}
+\caption{(a) A \(D_n\) a lépcsős tapasztalati és a sima elméleti eloszlásfüggvény legnagyobb függőleges távolsága
+(S7/16). (b) Két tapasztalati eloszlásfüggvény; a nagy vízszintes eltolódás miatt \(D_{n,m}\) nagy (S7/20). (c) A
+pontok közel esnek az \(y=x\) egyeneshez \(\Rightarrow\) hasonló eloszlás (S7/25).}
+\label{fig:t9_ks}
+\end{figure}
+
+\textbf{QQ-plot} (S7/23--25): leíró eszköz két minta (vagy minta és elméleti eloszlás) összehasonlítására; a
+\((q_1,q_2)\) pontok a két minta ugyanazon \(z\)-hez tartozó tapasztalati kvantilisei. Minél jobban egyezik a két
+eloszlás, annál közelebb vannak a pontok az \(y=x\) egyeneshez.
+
+\textbf{Előjelpróba} (S7/26): \((X_i,Y_i)\) párok egymástól függetlenek (a páron belül nem), folytonos eloszlásúak;
+\(H_0:\PP(X>Y)=\PP(X<Y)\). \(W\) = azon párok száma, ahol \(Y_i>X_i\); \(H_0\) mellett \(W\sim\mathrm{Bin}(n,\frac12)\),
+CHT-vel \(z=\frac{W-n/2}{\sqrt{n/4}}\); elutasítás, ha \(|z|>\Phi^{-1}(1-\alpha/2)\).
+
+\textbf{Wilcoxon (előjeles rang-) próba} (S7/27--29): ugyanarra a kérdésre, de a különbségek nagyságát is
+figyelembe veszi. Az \(X_i=Y_i\) párokat elhagyjuk (marad \(k\)); \(|Y_j-X_j|\) szerint rangsorolunk (\(R_j\); egyezésnél
+átlagos rang), és \(W=\sum_j\mathrm{sgn}(Y_j-X_j)R_j\), amit táblázati kritikus értékkel, nagy mintánál
+\(z=W/\sqrt{k(k+1)(2k+1)/6}\)-vel kétoldali \(z\)-próbaként vizsgálunk (a dián elírás: a kritikus érték
+\(\Phi^{-1}(1-\alpha/2)\), nem \(1-\Phi^{-1}(\cdot)\)). \emph{Példa:} 6 szálloda májusi/júniusi bevétele, rangok
+6; 3,5; 2; 5; 1; 3,5, előjelek \(+,+,-,+,-,+\): \(W=15\). A dia a 2-es kritikus értékkel hasonlít (,,\(2<15\), elfogadjuk'');
+a táblázat valójában a \(T=\min(T_+,T_-)\) rangösszegre vonatkozik (\(T_+=18\), \(T_-=3\)), és \(T\le\) kritikus érték
+esetén utasít el; \(3>2\), így elfogadjuk -- ugyanaz a döntés, és a normális közelítés is ezt adja:
+\(z=15/\sqrt{91}=1{,}57<1{,}96\).\sajatjel
+
+További nemparaméteres próbák (S5/15): Mann--Whitney \(U\) (két független minta), Kruskal--Wallis (több független
+minta -- az egyszempontos ANOVA megfelelője), Friedman (több összetartozó minta), és a \(\chi^2\)-próbák.
+
+% ---------------------------------------------------------------------
+\subsection{Szórásanalízis (ANOVA)}
+% ---------------------------------------------------------------------
+\textbf{Kérdés} (S7/30): a megfigyeléseket csoportokba soroljuk (egy faktor különböző szintjei); azonos-e egy
+normális eloszlású mennyiség várható értéke minden csoportban, azaz van-e a faktornak szignifikáns hatása?
+Két csoportra ez a kétmintás \(t\)-próba (\(F=t^2\)\sajatjel).
+
+\begin{fontos}[Egyszempontos ANOVA (S7/33--34)]
+\textbf{Feltevések:} \(X_{ij}\sim N(\mu_i,\sigma)\) független (\(i=1,\dots,k\) csoport, \(j=1,\dots,n_i\)),
+\emph{azonos} \(\sigma\) minden csoportban. \(H_0:\mu_1=\dots=\mu_k\) (nincs faktorhatás), \(H_1\): nem mind egyenlő.
+Csoportátlag \(\overline X_{i\cdot}=\frac1{n_i}\sum_jX_{ij}\), teljes átlag \(\Xbar\), \(n=\sum_in_i\).
+\[
+  \underbrace{\sum_{i,j}(X_{ij}-\Xbar)^2}_{S\ \text{(teljes)}}
+  =\underbrace{\sum_i n_i(\overline X_{i\cdot}-\Xbar)^2}_{S_t\ \text{(csoportok közötti)}}
+  +\underbrace{\sum_{i,j}(X_{ij}-\overline X_{i\cdot})^2}_{S_g\ \text{(csoporton belüli, hiba)}},
+\]
+\[
+  F=\frac{S_t/(k-1)}{S_g/(n-k)}\ \sim\ F_{k-1,\,n-k}\ (H_0\text{ mellett}).
+\]
+Elutasítás, ha \(F>F^*_{k-1,n-k}(1-\alpha)\): legalább egy pár várható értéke szignifikánsan eltér.
+\end{fontos}
+\emph{Miért \(F\)?}\sajatjel{} \(S_g/\sigma^2\sim\chi^2_{n-k}\) mindig, \(H_0\) mellett \(S_t/\sigma^2\sim\chi^2_{k-1}\), és a
+kettő független (Fisher--Bartlett csoportonként); a hányadosban \(\sigma^2\) kiesik. Ha a csoportátlagok nagyon
+szóródnak a csoporton belüli zajhoz képest, \(F\) nagy. Ellenőrizni kell a normalitást (Lilliefors, QQ) és a szórások
+egyezését; ha nem teljesül, Kruskal--Wallis.
+
+\begin{minipage}[c]{0.42\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s7_32_anova_box.png}\\[-1mm]
+{\scriptsize Évi középhőmérsékletek városonként (S7/32).}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\textwidth}
+\begin{pelda}[Példa: évi középhőmérséklet négy városban (S7/31--36)]
+\small
+\begin{tabular}{@{}lcccc@{}}
+ & Bp. & Debr. & Szeged & Szomb. \\ \hline
+\(n_i\) & 6 & 7 & 6 & 5 \\
+\(\overline X_{i\cdot}\) & 10,8 & 10,1 & 10,5 & 9,2 \\
+\(s_i^*\) & 0,57 & 0,63 & 0,42 & 0,34
+\end{tabular}\\[1mm]
+\(n=24\), \(k=4\), \(\Xbar=10{,}17\), \(S_g=5{,}34\), \(S_t=7{,}15\), \(S=12{,}49\):
+\[F=\frac{7{,}15\cdot20}{5{,}34\cdot3}\approx8{,}9>F^*_{3,20}(0{,}95)=3{,}10\]
+\(\Rightarrow\) a hely (faktor) hatása szignifikáns (\(p=0{,}0006\)\sajatjel).
+\end{pelda}
+\end{minipage}
+
+\smallskip
+\emph{Megjegyzés a diához:} ott \(F=8{,}77\) és \(c_{\text{krit}}=F^*_{3;20}(0{,}95)=3{,}86\) áll; a nyers adatokból
+\(F=8{,}89\), és \(3{,}86\) valójában \(F^*_{3;9}(0{,}95)\), a helyes \(F^*_{3;20}(0{,}95)=3{,}10\). A döntés nem
+változik.\sajatjel
+
+\forras{S6/30--35 (\(\chi^2\)-illeszkedés), S7/2--10 (becsléses illeszkedés, függetlenség, pozitív korreláció,
+homogenitás), S7/11--29 (KS, Lilliefors, QQ-plot, előjel- és Wilcoxon-próba), S5/15, 19--20 (paraméteres vs.\
+nemparaméteres, próbaválasztás), S7/30--36 (ANOVA).}

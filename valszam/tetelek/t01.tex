@@ -1,0 +1,307 @@
+% =====================================================================
+%  1. TÉTEL – Valószínűségszámítási alapok
+% =====================================================================
+\clearpage
+\section{Valószínűségszámítási alapok: Bayes-tétel, függetlenség, eloszlások, kovariancia, konvergencia}
+\label{sec:t1}
+\markboth{1.\ Valószínűségszámítási alapok}{}
+
+\begin{tetelszoveg}
+\textbf{1.} Valószínűségszámítási alapok: Bayes tétel és teljes valószínűség tétele, függetlenség, nevezetes
+diszkrét és folytonos eloszlások. Kovariancia, korreláció, konvergencia fogalmak. Definiálja az
+eloszlás- és sűrűségfüggvényeket, és írja fel az őket karakterizáló tulajdonságokat!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Valószínűségi mező \((\Omega,\mathcal F,\PP)\), axiómák -- csak röviden. (1 perc)
+  \item Feltételes valószínűség, teljes eseményrendszer \(\to\) teljes valószínűség tétele és Bayes-tétel
+        (bizonyítás vázlata), a sátras példa számokkal. (3 perc)
+  \item Függetlenség: eseményekre és valószínűségi változókra; \emph{kizáró \(\neq\) független}. (1,5 perc)
+  \item Eloszlásfüggvény és sűrűségfüggvény definíciója + a 4 karakterizáló tulajdonság. (3 perc)
+  \item Nevezetes eloszlások táblázata (binomiális, Poisson, geometriai; egyenletes, exponenciális, normális),
+        Poisson-közelítés. (3 perc)
+  \item Kovariancia, korreláció, tulajdonságaik; korrelálatlan \(\not\Rightarrow\) független. (2 perc)
+  \item Konvergenciafajták (1 valószínűséggel, sztochasztikusan, eloszlásban) és kapcsolatuk. (1,5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Valószínűségi mező}
+% ---------------------------------------------------------------------
+Egy véletlen kísérlet kimenetei az \textbf{elemi események} (\(\omega\)), ezek összessége az \textbf{eseménytér}
+(\(\Omega\)). Az \textbf{eseményalgebra} \(\mathcal F\) az \(\Omega\) részhalmazainak olyan gyűjteménye, amely zárt a
+metszetre, unióra, komplementerre, és \(\Omega\in\mathcal F\) (így \(\emptyset\in\mathcal F\) is). A \(\PP:\mathcal F\to\R\)
+\textbf{valószínűségi mérték}, ha (i) \(0\le\PP(A)\le1\), (ii) \(\PP(\Omega)=1\), (iii) páronként kizáró
+események uniójának valószínűsége a valószínűségek összege; ekkor \((\Omega,\mathcal F,\PP)\) a
+\textbf{valószínűségi mező} (Kolmogorov). Következmények: \(\PP(\nem{A})=1-\PP(A)\),
+\(A\subset B\Rightarrow\PP(A)\le\PP(B)\), \(\PP(A\cup B)=\PP(A)+\PP(B)-\PP(A\cap B)\) (szitaformula).
+Klasszikus mező: \(\PP(A)=|A|/|\Omega|\); geometriai mező: \(\PP(A)=t(A)/t(\Omega)\) (V1/7--11).
+\begin{sajat}
+A (iii) axiómát a szigorú definíció \emph{megszámlálhatóan végtelen} sok eseményre is megköveteli
+(\(\sigma\)-additivitás), és \(\mathcal F\) ekkor \(\sigma\)-algebra; a diák a véges változatot írják.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{Feltételes valószínűség, teljes valószínűség tétele, Bayes-tétel}
+% ---------------------------------------------------------------------
+Ha \(\PP(B)\neq0\), az \(A\) esemény \(B\)-re vonatkozó \textbf{feltételes valószínűsége}
+\[
+\PP(A\mid B)=\frac{\PP(A\cap B)}{\PP(B)}
+\]
+(szemléletesen: csak azokat a kísérleteket nézzük, ahol \(B\) bekövetkezett, és ezek között \(A\) relatív
+gyakoriságát: \(r_{A\cap B}/r_B\)). Az \(A_1,\dots,A_n\) események \textbf{teljes eseményrendszert} alkotnak, ha
+páronként kizárják egymást és uniójuk \(\Omega\); ekkor \(\sum_i\PP(A_i)=1\) (V1/17--19).
+
+\needspace{8\baselineskip}
+\begin{fontos}[Teljes valószínűség tétele és Bayes-tétel (V1/20)]
+Ha \(A_1,\dots,A_n\) teljes eseményrendszer (és \(\PP(A_i)>0\)), akkor bármely \(B\) eseményre
+\[
+\PP(B)=\sum_{i=1}^{n}\PP(B\mid A_i)\,\PP(A_i),\qquad\qquad
+\boxed{\PP(A_k\mid B)=\frac{\PP(B\mid A_k)\,\PP(A_k)}{\sum_{i=1}^{n}\PP(B\mid A_i)\,\PP(A_i)}}\quad(\PP(B)>0).
+\]
+Szóhasználat: \(\PP(A_k)\) az \emph{a priori}, \(\PP(A_k\mid B)\) az \emph{a posteriori} valószínűség.\sajatjel
+\end{fontos}
+
+\begin{sajat}[a bizonyítás menete -- a diákon nincs kiírva]
+\emph{Teljes valószínűség:} \(B=B\cap\Omega=\bigcup_i (B\cap A_i)\), és a \(B\cap A_i\) halmazok páronként
+diszjunktak, így az additivitás miatt \(\PP(B)=\sum_i\PP(B\cap A_i)\); a feltételes valószínűség definíciójából
+\(\PP(B\cap A_i)=\PP(B\mid A_i)\PP(A_i)\).\\
+\emph{Bayes:} \(\PP(A_k\mid B)=\PP(A_k\cap B)/\PP(B)\); a számlálót a definíció szerint
+\(\PP(B\mid A_k)\PP(A_k)\) alakban, a nevezőt a teljes valószínűség tételével írjuk fel.
+\end{sajat}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v1_23_teljes.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\begin{pelda}[Példa: beázik-e a sátor? (V1/21--24)]
+\(A\): a sátor beázik; \(B_1,\dots,B_4\): a csapadék-kategóriák (teljes eseményrendszer, az előrejelzés adja
+\(\PP(B_i)\)-t).\\[1mm]
+\emph{Teljes vszg.:} \(\PP(A)=0\cdot0{,}4+0{,}15\cdot0{,}1+0{,}35\cdot0{,}3+0{,}6\cdot0{,}2=\mathbf{0{,}24}\).\\[1mm]
+\emph{Bayes:} beázott a sátor; mi a valószínűsége, hogy 10 mm-nél több eső esett?
+\(\displaystyle\PP(B_4\mid A)=\frac{\PP(A\mid B_4)\PP(B_4)}{\PP(A)}=\frac{0{,}6\cdot0{,}2}{0{,}24}=\mathbf{0{,}5}.\)\\[1mm]
+Az a priori \(0{,}2\) a megfigyelés hatására \(0{,}5\)-re nőtt.
+\end{pelda}
+\end{minipage}
+\caption{A teljes valószínűség tétele fa-diagramon (V1/23): az \(A\) eseményhez minden \(B_i\) ágon
+\(\PP(A\mid B_i)\PP(B_i)\) súllyal jutunk el.}
+\label{fig:t1_fa}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Függetlenség}
+% ---------------------------------------------------------------------
+\begin{fontos}[Függetlenség (V1/19, V2/26)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(A\) és \(B\) \textbf{független események}, ha \(\PP(A\cap B)=\PP(A)\cdot\PP(B)\).
+        Ha \(\PP(A)\neq0\neq\PP(B)\), ez ekvivalens azzal, hogy \(\PP(A\mid B)=\PP(A)\) és \(\PP(B\mid A)=\PP(B)\):
+        a \(B\)-ről kapott információ nem változtat \(A\) esélyén.
+  \item Az \(X,Y\) \textbf{valószínűségi változók függetlenek}, ha minden \(t_1,t_2\in\R\)-re
+        \(\PP(X\le t_1,\,Y\le t_2)=\PP(X\le t_1)\cdot\PP(Y\le t_2)\); \(n\) változóra ugyanígy szorzat;
+        végtelen sok változó független, ha bármely véges részrendszerük az.
+\end{itemize}
+\end{fontos}
+\textbf{Példa} (V2/27): két kockadobásnál az első (\(X\)) és a második (\(Y\)) dobás független, pl.\
+\(\PP(X=3,Y=5)=\frac1{36}=\frac16\cdot\frac16\). Az összeg és a szorzat viszont \emph{nem}:
+\(\PP(\text{összeg}=2,\ \text{szorzat}=2)=0\), de \(\PP(\text{összeg}=2)\PP(\text{szorzat}=2)=\frac1{36}\cdot\frac1{18}>0\).
+\begin{sajat}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \emph{Kizáró \(\neq\) független:} ha \(A\cap B=\emptyset\) és \(\PP(A),\PP(B)>0\), akkor
+        \(\PP(A\cap B)=0\neq\PP(A)\PP(B)\), tehát az egymást kizáró események éppen hogy \emph{nem} függetlenek.
+  \item Több esemény (teljes) függetlensége: \emph{bármely} részrendszerükre teljesül a szorzatszabály
+        (a páronkénti függetlenség ennél gyengébb).
+\end{itemize}
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\needspace{6\baselineskip}
+\subsection{Eloszlásfüggvény és sűrűségfüggvény}
+% ---------------------------------------------------------------------
+Az \(X:\Omega\to\R\) függvény \textbf{valószínűségi változó}, ha minden \(t\)-re \(\{X\le t\}\in\mathcal F\)
+(azaz \(\PP(X\le t)\) értelmes). \(X\) \textbf{diszkrét}, ha értékkészlete \(x_1,x_2,\dots\) legfeljebb
+megszámlálható; eloszlása a \(p_i=\PP(X=x_i)\) sorozat, \(p_i\ge0\), \(\sum_i p_i=1\) (V2/4--5).
+
+\begin{fontos}[Eloszlásfüggvény és karakterizáló tulajdonságai (V3/16, V3/18)]
+\(\displaystyle F_X(t):=\PP(X<t)\), \(t\in\R\) \ -- minden valószínűségi változónak van, és jól jellemzi az eloszlást.
+\begin{enumerate}[nosep,label=(\roman*),leftmargin=*]
+  \item \(0\le F_X(t)\le1\) minden \(t\in\R\)-re;
+  \item \(F_X\) monoton növő;
+  \item \(\lim_{t\to-\infty}F_X(t)=0\) és \(\lim_{t\to\infty}F_X(t)=1\);
+  \item \(F_X\) balról folytonos: \(\lim_{t\to a-0}F_X(t)=F_X(a)\) minden \(a\)-ra.
+\end{enumerate}
+\textbf{Megfordítva:} ha egy \(F\) függvény teljesíti (i)--(iv)-et, akkor van olyan \(X\), amelynek \(F\) az
+eloszlásfüggvénye \(\Rightarrow\) ez a négy tulajdonság \textbf{karakterizálja} az eloszlásfüggvényeket.
+\end{fontos}
+\noindent Használat: \(\PP(a\le X<b)=F_X(b)-F_X(a)\).\sajatjel{} Véges értékkészletű \(X\)-re \(F_X\)
+\textbf{lépcsős függvény}, az ugrások nagysága a \(p_i\) valószínűségek (\ref{fig:t1_F}.\ ábra).
+\emph{Megjegyzés:} a diák egy része (V5, S1) \(F(t)=\PP(X\le t)\)-vel dolgozik; ekkor (iv) helyett
+\emph{jobbról} folytonos az \(F\) (a különbség csak az ugráshelyeken van). Az ábra is ilyen konvencióval
+készült (a pötty a lépcsőfok bal végén van).
+
+\begin{fontos}[Sűrűségfüggvény (V3/20)]
+\(X\) \textbf{abszolút folytonos}, ha van olyan \(f_X:\R\to\R^+\) függvény, hogy minden \(I\subset\R\)
+intervallumra \(\PP(X\in I)=\int_I f_X(t)\dd t\). Ekkor \(f_X\) a \textbf{sűrűségfüggvény}, és
+\[
+f_X\ge0,\qquad \int_{-\infty}^{\infty}f_X(t)\dd t=1,\qquad F_X(t)=\int_{-\infty}^{t}f_X(u)\dd u,\qquad
+F_X'(t)=f_X(t)\ \ (\text{ahol } f_X \text{ folytonos}).
+\]
+\(f_X\) nem feltétlenül folytonos (pl.\ egyenletes eloszlás). Az első két tulajdonság karakterizáló:
+minden \(f\ge0\), \(\int f=1\) függvény sűrűségfüggvénye valamely változónak.\sajatjel
+\end{fontos}
+\noindent Folytonos esetben \(\PP(X=a)=0\) minden \(a\)-ra, így ott mindegy, hogy \(<\) vagy \(\le\)
+szerepel.\sajatjel{} A sűrűségfüggvény \emph{nem} valószínűség (lehet 1-nél nagyobb), csak a görbe alatti
+\emph{terület} az.
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.37\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v3_17_kocka_F.png}
+\caption{Kockadobás eloszlásfüggvénye (V3/17).}\label{fig:t1_F}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.60\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v3_19_suruseg.png}
+\caption{Sűrűségfüggvény: a satírozott területek valószínűségek; mellette egy 1000 elemű minta hisztogramja
+(V3/19).}
+\end{subfigure}
+\caption{Eloszlásfüggvény (diszkrét eset) és sűrűségfüggvény (folytonos eset).}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Nevezetes diszkrét és folytonos eloszlások}
+% ---------------------------------------------------------------------
+\begin{table}[H]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{4.6cm}ll>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Eloszlás} & \(\PP(X=k)\) ill.\ \(f(x)\) & \(\E(X)\) & \(D(X)\) & \textbf{Mire jó?} \\
+\midrule
+Indikátor \((p)\) & \(\PP(X=1)=p,\ \PP(X=0)=1-p\) & \(p\) & \(\sqrt{p(1-p)}\) & egy esemény bekövetkezik-e \\
+Binomiális \((n,p)\) & \(\binom nk p^k(1-p)^{n-k}\), \(k=0..n\) & \(np\) & \(\sqrt{np(1-p)}\) &
+   \(n\) független kísérletből a sikerek száma (selejtek, meghibásodások) \\
+Poisson \((\lambda)\) & \(\frac{\lambda^k}{k!}e^{-\lambda}\), \(k=0,1,\dots\) & \(\lambda\) & \(\sqrt\lambda\) &
+   sok, kis valószínűségű esemény száma (balesetek, hívások, sajtóhibák) \\
+Geometriai (Pascal) \((p)\) & \((1-p)^{k-1}p\), \(k=1,2,\dots\) & \(1/p\) & \(\sqrt{1-p}/p\) &
+   hányadik kísérlet az első sikeres \\
+Hipergeometrikus & \(\binom Mk\binom{N-M}{n-k}\big/\binom Nn\)\sajatjel & \(n\frac MN\)\sajatjel & -- &
+   visszatevés nélküli mintavétel (lottó) \\
+\midrule
+Egyenletes \([a,b]\) & \(\frac1{b-a}\), ha \(a\le x\le b\) & \(\frac{a+b}2\) & \(\frac{b-a}{2\sqrt3}\) &
+   ,,bármikor egyformán'' (futár érkezése) \\
+Exponenciális \((\lambda)\) & \(\lambda e^{-\lambda x}\), \(x\ge0\); \(F=1-e^{-\lambda x}\) & \(1/\lambda\) &
+   \(1/\lambda\) & élettartam, várakozási, kiszolgálási idő; \textbf{örökifjú} \\
+Normális \(N(m,\sigma)\) & \(\frac{1}{\sigma\sqrt{2\pi}}e^{-(x-m)^2/(2\sigma^2)}\) & \(m\) & \(\sigma\) &
+   mérési hibák, sok kis hatás összege (CHT) \\
+\bottomrule
+\end{tabularx}
+\caption{Nevezetes eloszlások (V2/6--25, V4/3--19). \(D\) a szórás (nem a szórásnégyzet).}
+\label{tab:t1_eloszl}
+\end{table}
+
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Poisson-közelítés} (V2/24): ha \(np=\lambda\) állandó és \(n\to\infty\), akkor
+        \(\binom nk p^k(1-p)^{n-k}\to\frac{\lambda^k}{k!}e^{-\lambda}\) (a \(\lim(1-x/n)^n=e^{-x}\)
+        határértékből). Pl.\ \(n=100\,000\) ügyfél, \(p=0{,}0001\) \(\Rightarrow\) Poisson(10)
+        (\ref{fig:t1_eloszl}a ábra).
+  \item \textbf{Örökifjú tulajdonság} (V4/13): \(\PP(X<x+y\mid X\ge y)=\PP(X<x)\) -- az exponenciális
+        eloszlásnak nincs memóriája (levezetés a \ref{sec:t2}.\ tételben).
+  \item \textbf{Normális} (V4/15--18): standard \(N(0,1)\) eloszlásfüggvénye \(\Phi\) (nincs zárt alakja,
+        táblázat), \(\Phi(-x)=1-\Phi(x)\), \(\PP(a\le Z\le b)=\Phi(b)-\Phi(a)\). Standardizálás:
+        \(X\sim N(m,\sigma)\Rightarrow\frac{X-m}{\sigma}\sim N(0,1)\). Független normálisok összege
+        normális: \(X_1+X_2\sim N\big(m_1+m_2,\sqrt{\sigma_1^2+\sigma_2^2}\big)\).
+  \item \textbf{Statisztikai eloszlások} (V4/21--30, a 7--9.\ tételekhez):
+        \(\chi^2_q=X_1^2+\dots+X_q^2\) (\(X_i\) független \(N(0,1)\));
+        \(t_f=X_0\big/\sqrt{(X_1^2+\dots+X_f^2)/f}\) (\(f=1\): Cauchy, nincs várható értéke);
+        \(F_{m,n}=\frac{(X_1^2+\dots+X_m^2)/m}{(Y_1^2+\dots+Y_n^2)/n}\);
+        Gamma\((a,\lambda)\) (\(a=1\): exponenciális; \(n\) független exp.\ összege);
+        Beta (\([0,1]\)-értékű változók, rendezett minta); Pareto (jövedelmek, végtelen momentumok).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v2_20_binpoi.png}
+\caption{\(\mathrm{Bin}(100\,000;\,0{,}0001)\) és Poisson(10) (V2/20).}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.52\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v4_19_normal.png}
+\caption{Normális sűrűségfüggvények (V4/19): \(m\) eltol, \(\sigma\) szélesít.}
+\end{subfigure}
+\caption{Diszkrét és folytonos nevezetes eloszlások.}
+\label{fig:t1_eloszl}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Kovariancia és korreláció}
+% ---------------------------------------------------------------------
+\begin{fontos}[Kovariancia és korreláció (V3/4--9)]
+\[
+\cov(X,Y):=\E\big[(X-\E X)(Y-\E Y)\big]\ \Big(=\E(XY)-\E(X)\E(Y)\Big)^{\sajatjel},\qquad
+\corr(X,Y):=\frac{\cov(X,Y)}{D(X)\,D(Y)}
+\]
+(ha \(\E(X^2),\E(Y^2)\) véges; \(D(X)=0\) vagy \(D(Y)=0\) esetén \(\corr:=0\)).
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(\cov\) szimmetrikus, bilineáris, \(\cov(X,X)=\Dsz(X)\);
+        \(|\cov(X,Y)|\le D(X)D(Y)\) (Cauchy--Schwarz) \(\Rightarrow\) \(|\corr(X,Y)|\le1\).
+  \item \(\Dsz(X\pm Y)=\Dsz(X)+\Dsz(Y)\pm2\cov(X,Y)\).
+  \item \(\cov(X,Y)=0\): \textbf{korrelálatlanok}. Független \(\Rightarrow\) korrelálatlan, de
+        \textbf{fordítva nem igaz} (pl.\ \(X\sim N(0,1)\), \(Y=X^2\): \(\cov=\E(X^3)=0\), pedig \(Y\) függ
+        \(X\)-től\sajatjel).
+  \item \(|\corr(X,Y)|=1\) \(\iff\) \(\PP(Y=aX+b)=1\) valamely \(a\neq0\), \(b\) számokra
+        (\(a>0\): \(+1\), \(a<0\): \(-1\)) -- a korreláció a \emph{lineáris} kapcsolat erőssége.
+  \item A kovariancia \textbf{mértékegységfüggő} (Ft helyett ezer Ft-ban mérve ezredére csökken),
+        a korreláció nem.
+\end{itemize}
+\end{fontos}
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\includegraphics[width=\linewidth]{img/v3_03_scatter.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\textwidth}
+\caption{Független (bal, \(\corr\approx0\)) és nem független, pozitívan korrelált (jobb) standard normális
+párok (V3/3).}
+\label{fig:t1_scatter}
+\end{minipage}
+\end{figure}
+\noindent Példa (V3/6--10): két újság eladott példányszáma \(X\sim\)Poisson(100), \(Y\sim\)Poisson(180),
+függetlenek; bilinearitással \(\cov(X+Y,\,300X+400Y)=300\Dsz X+400\Dsz Y=102\,000\), a korreláció
+\(0{,}9915\). A korreláció \textbf{nem jelent ok-okozati kapcsolatot}
+(Maine-i válási arány és margarinfogyasztás: \(\corr=0{,}99\), V3/14).
+% ---------------------------------------------------------------------
+\subsection{Konvergenciafogalmak}
+% ---------------------------------------------------------------------
+Valószínűségi változók \(Z_1,Z_2,\dots\) sorozatának (pl.\ az átlagoknak) a határértéke többféle értelemben
+definiálható (V6/11, V6/20):
+\begin{fontos}[Konvergenciafajták]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{1 valószínűséggel} (majdnem biztosan): \(\PP\big(\omega:\ Z_n(\omega)\to Z(\omega)\big)=1\).
+  \item \textbf{Sztochasztikusan} (valószínűségben): minden \(\varepsilon>0\)-ra
+        \(\PP(|Z_n-Z|>\varepsilon)\to0\) \((n\to\infty)\).
+  \item \textbf{Eloszlásban}: \(\PP(Z_n\le t)\to\PP(Z\le t)\) minden olyan \(t\)-re, ahol \(Z\) eloszlásfüggvénye
+        folytonos.
+\end{itemize}
+\end{fontos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=10mm and 20mm]
+  \node[blk,fill=plotA!8] (as) {1 valószínűséggel};
+  \node[blk,fill=plotA!8,right=of as] (p) {sztochasztikusan};
+  \node[blk,fill=plotA!8,right=of p] (d) {eloszlásban};
+  \draw[-{Implies},double,thick] (as) -- (p);
+  \draw[-{Implies},double,thick] (p) -- (d);
+  \draw[->,thick,plotB,dashed] (p.north) to[bend right=28] node[above,slbl,text=plotB]{nem igaz} (as.north);
+  \draw[->,thick,plotB,dashed] (d.north) to[bend right=28] node[above,slbl,text=plotB]{nem igaz} (p.north);
+  \node[below=3mm of as,slbl,align=center] {NSZ \textbf{erős} törvénye};
+  \node[below=3mm of p,slbl,align=center] {NSZ \textbf{gyenge} törvénye};
+  \node[below=3mm of d,slbl,align=center] {\textbf{CHT}};
+\end{tikzpicture}
+\caption{A konvergenciafajták kapcsolata (V6/11, V6/20) és hogy melyik tétel melyikről szól (\ref{sec:t4}.\ tétel).}
+\label{fig:t1_konv}
+\end{figure}
+\noindent\emph{Ellenpélda}\sajatjel: \(Z\sim N(0,1)\), \(Z_n:=-Z\): eloszlásban \(Z_n\to Z\) (ugyanaz az
+eloszlásuk), de \(|Z_n-Z|=2|Z|\not\to0\) -- az eloszlásbeli konvergencia csak az \emph{eloszlásokról} szól.
+
+\forras{V1/7--24 (mező, feltételes vszg., Bayes), V2/4--27 (diszkrét eloszlások, függetlenség),
+V3/2--20 (kovariancia, korreláció, eloszlás- és sűrűségfüggvény), V4/3--30 (folytonos eloszlások),
+V6/11, V6/20 (konvergenciák).}

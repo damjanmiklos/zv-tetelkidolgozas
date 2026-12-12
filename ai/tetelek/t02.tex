@@ -1,0 +1,294 @@
+% =====================================================================
+%  2. TÉTEL – Keresés
+% =====================================================================
+\clearpage
+\section{Keresési feladatok és keresési eljárások}
+\label{sec:t2}
+\markboth{2.\ Keresés}{}
+
+\begin{tetelszoveg}
+\textbf{2.} Ismertesse a keresési feladatok megadásának alapfogalmait és a keresi eljárások legfontosabb
+tulajdonságait! Ismertesse a vak keresés, a heurisztikus keresés, valamint a lokális és populációban
+való keresés sajátosságait, előnyeit és korlátait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Keresés mint módszeres próbálkozás; alapfogalmak (kezdeti állapot, operátor, állapottér, célteszt, út,
+        költség, megoldás); keresési fa, $b$ és $d$; általános keresési algoritmus (L lista, ,,front''). (3 perc)
+  \item A stratégiák tulajdonságai: teljesség, idő- és memóriakomplexitás, optimalitás. (1 perc)
+  \item Vak keresés: szélességi, egységes költségű, mélységi, korlátozott mélységű, iteratív mélyítés + táblázat. (3 perc)
+  \item Heurisztikus keresés: $h(n)$ (optimista, konzisztens), mohó, A*, IDA*; példa: Nyíregyháza $\to$ Fehérgyarmat. (4 perc)
+  \item Lokális keresés: hegymászó, szimulált hűtés, tabu. Populációs: genetikus algoritmus, DE, PSO. (3 perc)
+  \item Összegzés: előnyök és korlátok táblázata. (1 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A keresési feladat megadása}
+% ---------------------------------------------------------------------
+A keresés \textbf{módszeres próbálkozás}: a megoldás tulajdonságait ismerjük, de nem tudjuk, hogyan jutunk el hozzá;
+az intelligencia jele, hogy \emph{tudásunkat a keresés egyszerűsítésére} használjuk (E3/20). Feladattípusok:
+\textbf{útkeresés}, \textbf{korlátozás-kielégítés} (\ref{sec:t4}.\ tétel), \textbf{kétszemélyes játék}. Módszerek:
+\textbf{vak}, \textbf{heurisztikus} (informált), \textbf{lokális/populációban való} keresés (E3/21).
+
+\begin{fontos}[Alapfogalmak (E3/22--23)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Kezdeti állapot} ($i$): a feladatmegoldás kiindulási állapota (lehet több is).
+  \item \textbf{Operátorok}: a lehetséges akciók; egy állapotból egy másikba visznek át.
+  \item \textbf{Állapottér}: mindazon állapotok halmaza, amelyek a kezdeti állapotból az operátorokkal elérhetők.
+  \item \textbf{Cél} ($g$): azok az állapotok, amelyekben a keresés sikerrel jár; nem kell felsorolni, elég
+        specifikálni (\textbf{célteszt}).
+  \item \textbf{Út} ($p$): két állapotot összekötő akciósorozat. \textbf{Költség}: az akciókhoz, ill.\ az úthoz
+        rendelhető.
+  \item \textbf{Megoldás}: út a kezdeti állapotból egy célállapotba; \textbf{optimális megoldás}: minimális költségű.
+\end{itemize}
+\end{fontos}
+\textbf{Példa megfogalmazás} (E3/31): \emph{kezdeti állapot}: Nyíregyházán vagyunk; \emph{operátor}: utazás
+úttal összekötött szomszédos városba; \emph{állapot}: valamely városban vagyunk; \emph{célteszt}: Fehérgyarmaton
+vagyunk-e már?; \emph{költség}: a megtett út hossza.
+
+\paragraph{A keresés folyamata} (E3/24--27). \textbf{Kiterjesztés}: egy állapotból az operátorokkal a közvetlenül
+elérhető állapotok előállítása; \textbf{stratégia}: melyik állapotot érdemes kiterjeszteni. Közben az állapottér
+felett \textbf{keresési fa} épül: \emph{csomópont} = állapot + a hozzá vezető út és annak költsége; \emph{gyökér} =
+kezdeti állapot; \emph{levél} = még nem kiterjesztett (vagy nem kiterjeszthető) csomópont. Jellemzői a
+\textbf{mélység} $d$ (gyökértől való távolság) és az \textbf{elágazási tényező} $b$ (a kiterjeszthető csomópontok
+átlagos/maximális gyermekszáma). Véges állapottér felett is épülhet végtelen fa (hurkok)! Kétféle költség van: a
+\emph{megoldás} költsége és a \emph{keresés} költsége.
+
+\begin{fontos}[Általános keresési algoritmus (E3/33)]
+\begin{enumerate}[nosep,leftmargin=*,label=\arabic*)]
+  \item Legyen $L$ a kezdeti állapotot tartalmazó lista.
+  \item Ha $L$ üres, a keresés sikertelen; egyébként legyen $n$ egy csomópont $L$-ből.
+  \item Ha $n$ célállapot, állj le, és add vissza (a hozzá vezető úttal együtt).
+  \item Egyébként töröld $n$-et $L$-ből, állítsd elő $n$ gyermekeit, jegyezd fel a hozzájuk vezető utat, add a
+        gyermekeket $L$-hez, és menj vissza 2)-re.
+\end{enumerate}
+A \textbf{legfontosabb döntés} a ,,front'' elmozdítása: hogyan választunk csomópontot $L$-ből (2.\ lépés).
+\textbf{Vak} keresésnél ehhez csak a csomópont fán belüli helyzete számít, \textbf{heurisztikus} keresésnél más
+(feladatspecifikus) információt is felhasználunk (E3/34).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A keresési stratégiák tulajdonságai}
+% ---------------------------------------------------------------------
+(E3/35) \textbf{Teljesség}: biztosan talál-e megoldást, ha az létezik? \textbf{Időbeli komplexitás}: mennyi időt
+igényel (legrosszabb/átlagos esetben)? \textbf{Memóriakomplexitás}: mennyi tárhely kell hozzá? \textbf{Optimalitás}:
+több megoldás közül a legjobbat találja-e meg, és milyen feltételek mellett bizonyítható ez?
+
+% ---------------------------------------------------------------------
+\subsection{Vak (nem informált) keresés}
+% ---------------------------------------------------------------------
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Szélességben-először} (BFS, E3/36--38): mindig a legmagasabb szinten lévő csomópontot terjeszti ki
+        (2: az \emph{első} elemet veszi, 4: a gyermekeket $L$ \emph{végére} teszi -- sor/FIFO). Teljes; optimális, ha minden
+        lépés költsége azonos. Idő: $1+b+b^2+\dots+b^d\approx b^d$; memória: $b^d$ (minden levelet tárolni kell).
+        \emph{A memóriaigény még kritikusabb, mint az idő}: $b=10$, 1 ms és 100 byte/csomópont mellett $d=8$-nál
+        31 óra és 11 GB, $d=12$-nél 35 év és 111 TB.
+  \item \textbf{Egységes költségű} keresés (Dijkstra, 1956; E3/39--40): mindig a pillanatnyilag \emph{legkisebb
+        $g(n)$ útköltségű} csomópontot terjeszti ki ($L$ költség szerint rendezve). Teljes; optimális, ha minden
+        operátor pozitív költségű. Ha $g(n)=d(n)$, akkor BFS.
+  \item \textbf{Mélységben-először} (DFS, E3/41--42): mindig a legmélyebb csomópontot terjeszti ki, zsákutcából
+        visszalép (\emph{backtracking}); a gyermekeket $L$ \emph{elejére} teszi (verem/LIFO). \textbf{Nem teljes}
+        (végtelen ágon elakadhat), \textbf{nem optimális}; idő $b^m$, de memória csak $b\cdot m$ ($m$: a fa max.\
+        mélysége). Ajánlott, ha sok megoldás közül elég egy; kerülendő, ha $m$ nagy vagy végtelen.
+  \item \textbf{Korlátozott mélységű} keresés (E3/43): DFS előre adott $l$ mélységi korláttal (véd a végtelen
+        ágaktól); teljes, ha $l\ge d$, nem optimális. A korlát lehet a feladatból adódó (pl.\ városok száma).
+  \item \textbf{Iteratív mélyítés} (E3/44--47): korlátozott mélységű keresés $l=0,1,2,\dots$ korláttal; ha nem ért
+        célba, növeli a korlátot és \emph{elölről} kezdi. Ötvözi a DFS kis memóriáját ($b\cdot d$) és a BFS
+        teljességét/optimalitását. A redundancia kicsi: $b=10$, $d=5$ esetén $111\,111$ csomópont helyett
+        $6\cdot1+5\cdot10+\dots+1\cdot10^5=123\,456$ kiterjesztés (+11\,\%); minél nagyobb $b$, annál kisebb.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e3_d36_bfs.png}\\{\small (a) szélességben-először}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e3_d41_dfs.png}\\{\small (b) mélységben-először}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.32\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e3_d45_id.png}\\{\small (c) iteratív mélyítés}
+\end{minipage}
+\caption{A kiterjesztés sorrendje (számok) ugyanazon a fán, $g$ a cél (E3/36, 41, 45). BFS-nél a cél a 15.,
+DFS-nél a 18.\ kiterjesztés; a piros nyíl a visszalépést mutatja.}
+\label{fig:t2_vak}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Vak stratégia} (E3/49) & \textbf{Teljes?} & \textbf{Idő} & \textbf{Memória} & \textbf{Optimális?}\\ \midrule
+Szélességben-először & igen & $b^d$ & $b^d$ & igen$^*$\\
+Egységes költségű & igen & $b^d$ & $b^d$ & igen$^{**}$\\
+Mélységben-először & nem & $b^m$ & $b\cdot m$ & nem\\
+Korlátozott mélységű & ha $d\le l$ & $b^l$ & $b\cdot l$ & nem\\
+Iteratív mélyítés & igen & $b^d$ & $b\cdot d$ & igen$^*$\\ \bottomrule
+\end{tabular}\\[1pt]
+{\footnotesize $^*$ ha minden lépés költsége azonos;\quad $^{**}$ ha minden lépés pozitív költségű.\quad
+$b$: elágazási tényező, $d$: a megoldás mélysége, $l$: mélységi korlát, $m$: maximális mélység.}
+\end{center}
+\textbf{Ismétlődő állapotok} (gráfban keresés, E3/48): ugyanahhoz az állapothoz több út vezethet; a kiterjesztés
+tiltható a szülő/előd felé (lokális hurkok) vagy minden már kiterjesztett csomópont felé (globális hurkok). Ez plusz
+számítás és memória, de sok hurok esetén megéri.
+
+% ---------------------------------------------------------------------
+\subsection{Heurisztikus (informált) keresés}
+% ---------------------------------------------------------------------
+\textbf{Heurisztika} (E4/5): olyan becslés, szabály vagy tapasztalati információ, amely segít eldönteni, melyik
+irányban érdemes tovább keresni; technikailag egy \textbf{heurisztikus kiértékelő függvény}, amely egy állapothoz
+számot rendel. \emph{Általában nem garantálja a legjobb döntést, de jelentősen csökkentheti a keresés hosszát.}
+Célja: (a) a számításigény csökkentése, vagy (b) adott erőforrás mellett a lehető legjobb megoldás. Kihívás: a
+kiértékelés drága lehet, és mivel becslés, félre is vezethet (E4/7).
+
+\begin{fontos}[Milyen legyen a heurisztikus függvény? (E4/8)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Az eredeti probléma \textbf{egyszerűsített modellje} (egy korlátozás elhagyásával kapott, könnyebb feladat
+        optimális költsége becsüli az eredetiét); legyen \textbf{hatékonyan kiszámítható}.
+  \item Legyen \textbf{optimista}: ne becsülje túl a tényleges költséget, $h(n)\le h^*(n)$ (különben a keresés
+        elmulaszthatja a valóban kedvező irányt).
+  \item Legyen \textbf{konzisztens}: $h(n)\le c(n,a,n')+h(n')$ (háromszög-egyenlőtlenség).
+\end{itemize}
+Példák (E4/10): 8-as játék: $f_1$ = rossz helyen lévő lapok száma, $f_2$ = a lapok céltól mért Manhattan-távolságainak
+összege; útkeresés: légvonalbeli távolság a céltól; $n$-királynő: a konfliktusok száma.
+\end{fontos}
+
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Mohó keresés} (greedy, E4/13): mindig a céltól \emph{becsült} legkisebb távolságú ($h(n)$ minimális)
+        csomópontot terjeszti ki. Gyors, de \emph{a legrövidebbnek tűnő út nem biztos, hogy optimális}; nem is teljes
+        (beragadhat).\sajatjel{}
+  \item \textbf{A* keresés} (Hart, Nilsson, Raphael 1968; E4/22, 37): az egységes költségű keresés kiterjesztése
+        heurisztikával:
+        \[ \boxed{f(n)=g(n)+h(n)} \]
+        ahol $g(n)$ a kezdettől megtett út tényleges költsége, $h(n)$ a céltól becsült távolság.
+        \textbf{Teljes}, ha $b$ véges és minden operátor költsége $>\varepsilon>0$; \textbf{optimális}, ha $h$ soha nem
+        becsüli túl a céltávolságot és $f$ monoton nő minden úton (ekkor az optimális út minden csomópontjának $f$-je
+        kisebb bármely szuboptimális megoldásénál). \textbf{Korlát}: a tárolt csomópontok száma exponenciális marad
+        (jellegében BFS, $h\equiv0$ esetén az is); nagy feladatnál előbb fogy el a memória, mint az idő.
+  \item \textbf{IDA*} (E4/39--41): iteratív mélyítés, de a mélységi korlát helyett $f(n)$-re vonatkozó ,,jósági''
+        korláttal; ciklusonként mélységi keresés, a következő korlát az előző körben túllépett $f$-értékek minimuma.
+        Teljes és optimális (mint A*), memóriája csak \emph{lineáris}; ideje exponenciális, erősen függ $h$-tól. Ha
+        minden $f(n)$ különböző (pl.\ utazóügynök), iterációnként csak 1 csomóponttal bővül a front.
+\end{itemize}
+
+\paragraph{Kidolgozott példa: Nyíregyháza (NyE) $\to$ Fehérgyarmat (FGy)} (E4/15--35). A heurisztika a
+légvonalbeli távolság (km, a csomópont melletti karikában), az élek mellett a tényleges úthossz áll.
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e4_d20_moho.png}\\{\small (a) mohó keresés, 5 lépés}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.53\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e4_d35_astar.png}\\{\small (b) A*, 12 lépés, az értékek $g+h=f$}
+\end{minipage}
+\caption{(a) A mohó keresés mindig a céltól légvonalban legközelebbi várost terjeszti ki:
+NyE$\to$B(34)$\to$R(27)$\to$MSz(13)$\to$FGy(0), úthossz $34+7+29+25=95$ km -- \emph{nem optimális}. (b) Az A*
+$f=g+h$ szerint halad; a 7.\ lépésben elérné FGy-t 95-tel, de a fronton még kisebb $f$ értékű csomópontok vannak
+(NK-ág), ezért azokat terjeszti ki tovább, és a 12.\ lépésben az NyE$\to$NK$\to$NyB$\to$MSz$\to$FGy úton
+$15+27+25+25=92$ km-rel ér célba -- \emph{ez optimális}, mert a légvonal sosem becsüli túl a valódi utat (E4/20, 35).}
+\label{fig:t2_astar}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Lokális keresés és optimalizálás}
+% ---------------------------------------------------------------------
+Ha a megoldás egyetlen csomópontként értelmezhető, gyakran \textbf{nem számít a hozzá vezető út} (pl.\ gyártásütemezés,
+layout-tervezés). Ekkor \textbf{iteratív javító} algoritmusok: a megoldásjelöltet kiértékeljük, új jelöltet állítunk elő,
+és (lehetőleg jobb) állapotba lépünk; a cél egy célfüggvény szerinti legjobb állapot (\textbf{optimalizálás}).
+\textbf{Előny}: rendszerint alacsony memóriaigény, és akár végtelen (folytonos) keresési térben is megfelelő eredmény.
+Analógia: tájékozódás egy felületen -- magasság = a csomópont jósága, csúcsok = lokális optimumok (E4/43).
+
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Hegymászó algoritmus} (hill-climbing, E4/45--50): csak az aktuális állapot szomszédait vizsgálja, nem
+        épít fát, mindig a legjobb szomszédba lép (gradiens-módszer), és megáll, ha nincs jobb. Memóriaigénye minimális,
+        de mohó: \textbf{elakad} lokális magaslaton, kiterjedt síkvidéken (nincs irány), gerincen/nyeregfelületen.
+        Javítások: \emph{véletlen újraindításos} (,,sörétes puska'') és \emph{sztochasztikus} (véletlen szomszéd,
+        csak ha jobb, átlépünk -- több lépés, de kevesebb függvénykiértékelés) változat.
+  \item \textbf{Szimulált hűtés} (simulated annealing, E4/51--53): a fém lassú hűtésének analógiája. Véletlen szomszéd
+        $s'$; ha javít, elfogadja, ha ront, akkor is elfogadja
+        \(\;P=e^{(f(s')-f(s))/T}\;\) valószínűséggel. A $T$ hőmérséklet csökkenésével egyre kisebb a rontó lépés esélye,
+        végül hegymászóvá válik. Sztochasztikus; lassú hűtésnél jó eséllyel a globális optimumot találja (pl.\
+        utazóügynök).
+  \item \textbf{Tabu keresés} (E4/57--59): memóriában tárolt \textbf{tabulista} vezérli; a szomszédság minden elemét
+        megvizsgálja, és a \emph{nem tiltott} lépések közül a legjobbat választja -- akkor is, ha ront. Tabu az állapot,
+        ha néhány lépéssel korábbival egyezik, túl sokat ront, vagy tiltott tulajdonságú (feloldás/aspiráció lehetséges).
+        A célfüggvény értéke így \emph{nem monoton}, de kijut a lokális optimumokból.
+\end{itemize}
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e4_d46_hegy.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.6\textwidth}
+\caption{A hegymászó algoritmus problémái egydimenziós állapottéren: ,,shoulder'' (lapos váll), lokális maximum,
+lapos lokális maximum; a jelenlegi állapotból felfelé lépkedve a lokális maximumon akad el (E4/46, AIMA).}
+\label{fig:t2_hegy}
+\end{minipage}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Populációban való keresés}
+% ---------------------------------------------------------------------
+\textbf{Genetikus algoritmus} (GA; Holland 1975; E4/60--68): a természetes kiválasztódás metaforája; a keresés egyszerre
+\textbf{sok megoldásjelölttel (populációban)} folyik, sztochasztikusan, globális optimalizálásra. (Változata a genetikus
+programozás, ahol magát a megoldó programot állítjuk elő.)
+\begin{itemize}[itemsep=1pt]
+  \item \emph{Fogalmak}: egyed = megoldásjelölt; populáció = egy generáció egyedei; \textbf{genotípus} = belső kódolás;
+        \textbf{fenotípus} = megjelenés a problématérben; \textbf{fitnesz} = jósági függvény.
+  \item \emph{Műveletek}: \textbf{szelekció} (a rátermettebb nagyobb eséllyel szaporodik, de nem kizárólagosan),
+        \textbf{keresztezés} (két szülő szegmenseinek kombinálása, ne hozzon létre életképtelen egyedet),
+        \textbf{mutáció} (véletlen változtatás a változatosság megőrzésére, az idő előtti konvergencia ellen).
+  \item \emph{Ciklus}: kezdeti populáció $\to$ kiválasztás $\to$ műveletek $\to$ kiértékelés $\to$ a legrosszabbak
+        kihalása $\to$ \dots, amíg a leállási feltétel nem teljesül.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.56\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e4_d64_ga.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e4_d65_gaciklus.png}
+\end{minipage}
+\caption{Bal: genetikus műveletek a 8-királynő problémán (a számjegyek a királynők sorai oszloponként): kezdeti
+populáció, fitnesz (nem ütő párok száma és a kiválasztás valószínűsége), szelekció, keresztezés, mutáció (E4/64).
+Jobb: a GA ciklusa (E4/65).}
+\label{fig:t2_ga}
+\end{figure}
+Jellegzetességei (E4/67--68): implicit párhuzamosság; \emph{felfedezés vs.\ kihasználás} (exploration vs.\
+exploitation); sikeres építőelemek elterjedése; kompromisszumok: elitizmus vs.\ sokszínűség, keresztezés védje a jó
+struktúrákat vs.\ szabad kombináció, mutáció a korai uniformizálódás ellen vs.\ ne rombolja a jó struktúrákat.
+Utazóügynök-feladatnál a reprezentáció (szomszédsági kódolás), az életképtelen (ciklusos) túrák elkerülése és a
+sorrendmegőrző keresztezés (OX) a kulcs (E5/4--8).
+
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Differenciál evolúció} (Storn \& Price 1995, E5/16): folytonos térben is kiváló, nem kell
+        deriválhatóság; új egyed \(\;y_i=a_i+F\,(b_i-c_i)\;\) ($a,b,c$ véletlen egyedek, $F$ súly); az új egyed csak akkor
+        váltja le az előzőt, ha jobb (monoton fejlődés); kevés paraméter.
+  \item \textbf{Természet által inspirált módszerek} (E5/18--23): rajintelligencia, pl.\ a \textbf{részecske\-raj-op\-ti\-ma\-li\-zá\-lás}
+        (PSO) és \textbf{hangyakolónia-optimalizálás} (ACO): az egyedek közötti ,,kommunikáció'' (a raj legjobb
+        pontjának ismerete, feromonnyom) segíti a globális optimum megtalálását.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Összegzés: sajátosságok, előnyök, korlátok}
+% ---------------------------------------------------------------------
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}XXX@{}}
+\toprule
+ & \textbf{Sajátosság} & \textbf{Előny} & \textbf{Korlát} \\ \midrule
+\textbf{Vak} & csak a fán belüli helyzet alapján választ; szisztematikus & egyszerű, általános; teljesség/optimalitás
+  garantálható (BFS, UCS, ID) & exponenciális idő (és BFS-nél memória) $\to$ csak kis feladatokra \\
+\textbf{Heurisztikus} & feladatspecifikus $h(n)$ becslés irányít & nagyságrendekkel kisebb keresés; A*: optimális, ha
+  $h$ optimista & jó $h$ kell; drága lehet; A* memóriája exponenciális (\(\to\) IDA*) \\
+\textbf{Lokális} & egyetlen aktuális állapot, iteratív javítás; az út nem számít & minimális memória; nagy/folytonos
+  térben is működik & lokális optimum, síkság; nem teljes, nem garantáltan optimális \\
+\textbf{Populációs} & sok jelölt párhuzamosan, sztochasztikus operátorok & globális optimalizálás, nem kell deriválás,
+  robusztus & sok paraméter (GA), sok kiértékelés, nincs garancia; reprezentáció tervezése nehéz \\ \bottomrule
+\end{tabularx}
+\end{center}
+\noindent{\footnotesize A táblázat az előadás állításainak összefoglalása.\sajatjel{}}
+
+\forras{E3 (Keresés I) 20--52., E4 (Keresés II) 5--68., E5 (Keresés III) 4--23.\ dia.}

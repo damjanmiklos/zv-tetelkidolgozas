@@ -1,0 +1,209 @@
+% =====================================================================
+%  3. TÉTEL – Logikán alapuló tudásreprezentáció, rezolúció
+% =====================================================================
+\clearpage
+\section{Logikán alapuló tudásreprezentáció és következtetés, rezolúció}
+\label{sec:t3}
+\markboth{3.\ Logika, rezolúció}{}
+
+\begin{tetelszoveg}
+\textbf{3.} Ismertesse a logikán alapuló tudásreprezentáció legfontosabb elemeit! Ismertesse a szintaxis, a
+szemantika és a következtetés fogalmait és összefüggéseit! Ismertesse a rezolúció fogalmát és
+működését!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Tudásalapú ágens, tudásreprezentáció; mitől jó egy reprezentáció; a logika két fő eleme (reprezentáció +
+        következtetés). (2 perc)
+  \item Szintaxis, szemantika, interpretáció, igazság, érvényesség; az ábra (mondatok $\leftrightarrow$ világ). (3 perc)
+  \item Következmény ($\models$) vs.\ levezethetőség ($\vdash$); igazságtartó és teljes eljárás; igazságtábla. (3 perc)
+  \item Ítéletkalkulus és korlátai $\to$ elsőrendű logika (predikátumok, kvantorok); következtetési szabályok,
+        általánosított Modus Ponens, előre/hátra láncolás. (3 perc)
+  \item Rezolúció: szabály, klózforma, cáfolatos bizonyítás lépései, példa (,,megeszi Mir a halat?''), stratégiák. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Tudásreprezentáció és a logika szerepe}
+% ---------------------------------------------------------------------
+A \textbf{tudásalapú ágens} belső tudásreprezentáció (objektumok, tények, szabályok, relációk) segítségével,
+\textbf{következtetések} (reasoning) végrehajtásával dönti el, mit cselekedjen; a cél az intelligens viselkedés
+\emph{logikai alapon} (E7/3). \textbf{Tudásreprezentáció}: az információ strukturált modellezése, amely lehetővé teszi
+az emberi tudás leírását és a hatékony számítást. Egy gondolat többféleképpen kifejezhető, és a nyelv behatárolja, mi
+mondható el; mérnöki szempontból a modell akkor jó, ha elégséges alapot ad a sikeres cselekvéshez (E7/4).
+
+\begin{fontos}[Mitől jó egy reprezentáció? (E7/5--6)]
+\textbf{Kifejező erő} (mennyi és milyen tudás fogalmazható meg formálisan), \textbf{következtetési képesség} (milyen
+új tudás vezethető le), \textbf{követhetőség és egyértelműség} (mennyire átlátható, magyarázható) -- ezekben a
+\textbf{logika} kiemelkedő. Továbbá: \emph{ontológia} (a világ minden érdekes eleme megjelenik), \emph{teljesség}
+(minden releváns kérdés megfogalmazható), \emph{konzisztencia} (van olyan interpretáció, amelyben a tudásbázis minden
+állítása egyszerre igaz), \emph{kiszámíthatóság} (van algoritmus a következtetéshez), \emph{bonyolultság}.
+\end{fontos}
+
+A \textbf{logika} a jelentés és a helyes következtetés formális megragadása; analitikus eszköz és a számítógépes
+reprezentációs sémák alapja (E7/8). \textbf{Fő elemei}:
+\begin{itemize}[nosep]
+  \item \textbf{reprezentáció}: a világ tényeire vonatkozó állítások megfogalmazása \emph{mondatok} formájában;
+  \item \textbf{következtetés}: a mondatokból \emph{mechanikus eljárásokkal} új, korábban nem reprezentált mondatok
+        származtatása.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Szintaxis, szemantika, következtetés}
+% ---------------------------------------------------------------------
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Szintaxis}: a nyelv szimbólumai és a (jól formált) mondatok képzési szabályai (E7/9).
+  \item \textbf{Szemantika}: kapcsolatot teremt a világ és a szimbólumrendszer között; megszabja, hogy a mondatok a
+        világ mely tényeire vonatkoznak, azaz \emph{jelentést} ad a mondatoknak.
+  \item \textbf{Tény}: a világ része, tőlünk független; \textbf{reprezentáció}: kifejezés egy nyelven, a világ
+        ,,tükörképe''; \textbf{interpretáció}: megfeleltetés a tények és a mondatok között -- általában több is
+        lehetséges (lehetséges világok, \emph{modellek}) (E7/10).
+  \item \textbf{Igazság}: egy mondat igaz, ha valóban előfordul a világban, amit leír; függ a világ állapotától és az
+        interpretációtól (pl.\ $x+y=4$ igaz, ha $x=y=2$, hamis, ha $x=y=1$). \textbf{Érvényes} a mondat, ha minden
+        interpretációban igaz (\textbf{tautológia}, pl.\ ,,Esik vagy nem esik.'') (E7/11).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{img/e7_d09_szint.png}
+\caption{A szintaxis, a szemantika és a következtetés összefüggése (E7/9, AIMA). A reprezentáció szintjén a
+mondatok között a \emph{vonzat} (entails) reláció áll; a szemantika a mondatokat a világ tényeihez köti; a jó
+következtetés azt biztosítja, hogy a levezetett mondatnak megfelelő tény a világban is \emph{következik} (follows)
+a kiinduló tényekből.}
+\label{fig:t3_szint}
+\end{figure}
+
+\begin{fontos}[Következmény és következtetés (E7/12--13, 26)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Következmény (vonzat, entailment)}, $TB\models q$: ha a $TB$ tudásbázis mondatai igazak, akkor $q$ is
+        igaz -- azaz $q$ \emph{minden olyan interpretációban igaz, amelyben $TB$ minden mondata igaz} (szemantikai
+        fogalom).
+  \item \textbf{Következtetés (inference)}, $TB\vdash q$: $q$ \emph{mechanikus szabályok} alkalmazásával levezethető
+        $TB$-ből (szintaktikai fogalom). \textbf{Bizonyítás}: a szabályok alkalmazásának sorozata a premisszáktól a
+        konklúzióig.
+  \item Az eljárás \textbf{igazságtartó} (sound), ha csak következményt vezet le: $TB\vdash q\Rightarrow TB\models q$;
+        \textbf{teljes}, ha minden következményt le tud vezetni: $TB\models q\Rightarrow TB\vdash q$.
+  \item Vigyázat: $\beta\Rightarrow\alpha$ egy \emph{formula} (a TB-ben tárolható); $TB\models\alpha$
+        \emph{következmény}; $TB\vdash\alpha$ \emph{levezethetőség}.
+\end{itemize}
+\end{fontos}
+A gép nem ismeri a nyelv szemantikáját, csak a $TB$-t; ezért $TB\models q$ eldöntéséhez azt kell megmutatnia, hogy
+,,ha $TB$ igaz, akkor $q$ is igaz'' \textbf{érvényes} -- vagy, ami ugyanaz, hogy $TB\wedge\neg q$
+\textbf{kielégíthetetlen} (ezen alapul a rezolúció) (E7/14).
+
+% ---------------------------------------------------------------------
+\subsection{Ítéletkalkulus}
+% ---------------------------------------------------------------------
+A legegyszerűbb logika (E7/16--26). \emph{Szintaxis}: ítéletváltozók (T/F értékkel), \emph{atomi mondatok} (egyetlen
+ítéletszimbólum) és belőlük logikai műveletekkel ($\neg,\wedge,\vee,\Rightarrow,\Leftrightarrow$) képzett
+\emph{összetett mondatok}; önmagára utaló mondat nem képezhető. \emph{Szemantika}: az interpretáció minden
+szimbólumhoz igazságértéket rendel ($n$ szimbólumra $2^n$ modell), az összetett mondat értéke igazságtáblával
+számolható. Az \textbf{implikáció} $\alpha\Rightarrow\beta$ csak akkor hamis, ha $\alpha$ igaz és $\beta$ hamis --
+\emph{nem fejez ki okságot} (,,Az 5 páros $\Rightarrow$ Budapest Japán fővárosa'' igaz). Két mondat
+\textbf{ekvivalens} ($\equiv$), ha minden interpretációban azonos az értékük, pl.\ $P\Rightarrow Q\equiv\neg P\vee Q$.
+
+\begin{figure}[H]
+\begin{minipage}[c]{0.52\textwidth}\centering
+\includegraphics[width=\linewidth]{img/e7_d23_torv.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.44\textwidth}
+\small
+\textbf{Következtetés igazságtáblával} (E7/24): $P=\{P_1\vee P_2,\ \neg P_2\}\models K=P_1$?\\[1mm]
+\begin{tabular}{@{}cc|cc|c@{}}
+$P_1$&$P_2$&$P_1\vee P_2$&$\neg P_2$&mindkettő\\\hline
+T&T&T&F&F\\
+T&F&T&T&\textbf{T}\\
+F&T&T&F&F\\
+F&F&F&T&F
+\end{tabular}\\[1mm]
+Az egyetlen sorban, ahol minden premissza igaz, $P_1$ is igaz $\Rightarrow P\models K$.
+\end{minipage}
+\caption{Logikai törvények (ekvivalenciák, E7/23, AIMA) és a következmény ellenőrzése igazságtáblával.}
+\label{fig:t3_torv}
+\end{figure}
+Az igazságtáblás következtetés \textbf{teljes}, de \textbf{exponenciális} ($2^n$ sor). Ezért következtetési szabályokat
+(mintákat) használunk, pl.\ \textbf{Modus Ponens} $\frac{\alpha\Rightarrow\beta,\ \alpha}{\beta}$, és a
+\textbf{rezolúció} $\frac{\alpha\vee\beta,\ \neg\beta\vee\gamma}{\alpha\vee\gamma}$ ($\beta$ nem lehet egyszerre igaz és
+hamis). Hatékony speciális eset a \textbf{Horn-logika}: $P_1\wedge\dots\wedge P_n\Rightarrow Q$ alakú szabályok.
+Műszaki alkalmazások: PLC- és digitális áramkör-tervezés/ellenőrzés, biztonságkritikus rendszerek bizonyítása (model
+checking, SAT), hibadiagnosztika (E7/27--30).
+
+% ---------------------------------------------------------------------
+\subsection{Elsőrendű (predikátum-) logika}
+% ---------------------------------------------------------------------
+Az ítéletkalkulus kifejezőereje korlátozott: nem tud általánosan beszélni objektumokról és kapcsolataikról
+(,,Minden ember halandó. Szókratész ember.'' $\vdash$ ,,Szókratész halandó'' nem vezethető le) (E7/31). Az
+\textbf{elsőrendű logika} ezért \emph{objektumokkal}, \emph{tulajdonságokkal}, \emph{relációkkal} és
+\emph{függvényekkel} dolgozik (E7/32--36). Szintaxis: konstansok (\textit{János}), változók ($x,y$), függvények
+(\textit{apja(János)}), predikátumok (\textit{birtokol(János, könyv)}), logikai műveletek, \textbf{kvantorok}
+($\forall$, $\exists$), termek. Pl.\ ,,Minden kertész szereti a Napot'': $\forall x\ \textit{kertész}(x)\Rightarrow
+\mathit{szereti}(x,\mathit{Nap})$; részleges tudás: $\exists x\ \textit{húga}(x,\textit{Miklós})$. \textbf{Axiómák}:
+alapvető tények; \textbf{tételek}: belőlük levezetendő állítások.
+
+\paragraph{Következtetés.} \textbf{Dedukció}: biztos következtetés (csak következményt állít elő); \textbf{abdukció}:
+megfigyelésre magyarázat keresése (diagnosztika -- nem biztos). A logika \textbf{monoton} (a TB bővítésével a korábbi
+következmények megmaradnak), ezért a szabályok \textbf{lokálisan} alkalmazhatók (E7/37--38). Szabályok: Modus Ponens,
+Modus Tollens, szillogizmusok, \dots; levezetés \emph{állítás révén} (Modus Ponens) vagy \emph{cáfolat révén}
+(\emph{reductio ad absurdum}: feltesszük a tagadást, és ellentmondásra jutunk) (E7/39--42). Kvantoros mondatoknál
+\textbf{helyettesítés} kell: $\mathrm{subst}(\Theta,\alpha)$, $\Theta=\{v_1/t_1,\dots\}$ (E7/43).
+
+A következtetés \textbf{keresés} (kiinduló állapot: axiómák, operátor: szabályok, cél: a tétel), de a sok szabály miatt
+óriási az elágazási tényező $\to$ \emph{egyetlen általános szabály} kell (E7/44):
+\begin{itemize}[nosep]
+  \item \textbf{Általánosított Modus Ponens} (E7/45--48): $\dfrac{p_1',\dots,p_n',\ (p_1\wedge\dots\wedge p_n\Rightarrow q)}
+        {\mathrm{subst}(\Theta,q)}$, ahol $\mathrm{subst}(\Theta,p_i')=\mathrm{subst}(\Theta,p_i)$ (egyesítés).
+        \textbf{Előre láncolás}: az axiómákból adatvezérelten generál új tényeket (sok irreleváns konklúzió);
+        \textbf{hátra láncolás}: a célból kiindulva részcélokra bont. Melyik jobb: az elágazási tényező dönti el.
+  \item \textbf{Általánosított rezolúció} -- lásd lent.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{A rezolúció}
+% ---------------------------------------------------------------------
+\begin{fontos}[Az általánosított rezolúció szabálya (E7/49)]
+\[
+\frac{P_1\vee P_2\vee\dots\vee P_n,\qquad \neg P_1\vee Q_2\vee\dots\vee Q_m}
+     {P_2\vee\dots\vee P_n\vee Q_2\vee\dots\vee Q_m}\ \ (\text{rezolvens})
+\]
+Két \textbf{klóz} (literálok diszjunkciója) egymás ellentettjét tartalmazó literálpárja ($P_1$, $\neg P_1$) kiesik, a
+maradék literálok diszjunkciója a \textbf{rezolvens}. Elsőrendű esetben a két literált előbb \emph{egyesíteni} kell
+(helyettesítés $\Theta$), és a rezolvensre is alkalmazzuk $\Theta$-t. A \textbf{Modus Ponens egyszerű rezolúció}:
+$P\Rightarrow Q\equiv\neg P\vee Q$, és $\neg P\vee Q,\ P\ \vdash\ Q$.
+\end{fontos}
+
+\begin{sajat}[klózforma és a rezolúció teljessége]
+\small A rezolúció csak \textbf{klózforma} (konjunktív normálforma, KNF) mondatokra alkalmazható. Átalakítás: (1) $\Leftrightarrow$
+és $\Rightarrow$ kiküszöbölése ($\alpha\Rightarrow\beta\equiv\neg\alpha\vee\beta$); (2) a negáció bevitele (De Morgan);
+(3) változók átnevezése, (4) $\exists$ kiküszöbölése (Skolem-konstans/-függvény), (5) $\forall$ elhagyása (minden
+változó univerzális), (6) $\vee$ kiemelése $\wedge$ fölé (disztributivitás) -- a TB ekkor klózok halmaza. A
+\textbf{rezolúciós cáfolat} igazságtartó és \textbf{cáfolat-teljes}: ha $TB\wedge\neg q$ kielégíthetetlen, véges sok
+lépésben levezeti az üres klózt (elsőrendű logikában ez félig eldönthető: ha $q$ nem következmény, nem biztos, hogy leáll).
+\end{sajat}
+
+\textbf{A rezolúció alkalmazása -- a kielégíthetetlenség kimutatása} (E7/50): (1) a bizonyítandó cél
+\textbf{tagadása}, (2) a tagadás hozzáadása az axiómákhoz, (3) az \textbf{ellentmondás} (üres klóz, $\square$)
+levezetése rezolúcióval. Ha sikerül, a cél következmény.
+
+\paragraph{Kidolgozott példa: megeszi Mir a halat?} (E7/50--52) Axiómák klózformában: (1) a macskák szeretik a halat:
+$\neg\mathit{macska}(x)\vee\mathit{szereti}(x,\mathit{hal})$; (2) a macskák megeszik, amit szeretnek:
+$\neg\mathit{macska}(y)\vee\neg\mathit{szereti}(y,z)\vee\mathit{megeszi}(y,z)$; (3) Mir macska:
+$\mathit{macska}(\mathit{Mir})$. Tétel: (4) $\mathit{megeszi}(\mathit{Mir},\mathit{hal})$. A tagadásból indulva
+négy rezolúciós lépés az üres klózhoz vezet:
+\begin{figure}[H]
+\centering
+\input{figs/t3_rez.tex}
+\caption{Rezolúciós cáfolati fa a ,,megeszi Mir a halat?'' példára (E7/52 alapján újrarajzolva). Piros: az egyesítő
+helyettesítés. Az üres klóz levezetése után $\neg(4)$ ellentmond az axiómáknak, tehát (4) következmény.}
+\label{fig:t3_rez}
+\end{figure}
+
+\paragraph{Rezolúciós stratégiák} (E7/53): szűkítő feltételek a rezolválandó párok kiválasztására (a keresés
+csökkentésére): \emph{szélességben-először} (minden $n$.\ szintű klóz az $n+1$.\ előtt); \emph{támogató halmaz}
+(az egyik szülő a cél tagadása vagy annak leszármazottja -- célirányos); \emph{lineáris} (az egyik szülő az
+alaphalmazból vagy a másik szülő elődei közül); \emph{input} (az egyik szülő az alaphalmazból -- nagyon hatékony, ha
+működik); \emph{egységrezolúció} (az egyik szülő egyliterálos klóz -- csökkenti a rezolvens méretét). A
+\textbf{PROLOG} logikai programozási nyelv Horn-klózokon, lineáris input rezolúcióval, mélységi kereséssel, balról
+jobbra rezolválja a literálokat (E7/54).
+
+\forras{E7 (Tudásreprezentáció, következtetés) 3--54.\ dia.}

@@ -1,0 +1,30 @@
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,
+  res/.style={draw=bmeblue,fill=bmeblue!8,ellipse,inner sep=1.5pt,minimum height=7mm},
+  cls/.style={draw=tealc,fill=tealc!15,ellipse,inner sep=1.5pt,minimum height=7mm},
+  lit/.style={draw=gray,fill=gray!8,rectangle,inner sep=3pt,minimum height=6mm},
+  pr/.style={font=\scriptsize\ttfamily,fill=white,inner sep=1pt},
+  inf/.style={->,dashed,thick,sajatc}]
+  \node[res] (p) at (0,0) {\texttt{:P1}};
+  \node[res] (f) at (4.2,0) {\texttt{:F1}};
+  \node[cls] (cF) at (4.2,2.0) {\texttt{:MfgFeature}};
+  \node[cls] (cP) at (0,2.0) {\texttt{:Part}};
+  \node[lit] (tol) at (7.9,0.9) {\texttt{"IT7"}};
+  \node[lit] (d) at (8.5,-0.9) {\texttt{"20.0"\^{}\^{}xsd:double}};
+  \node[res] (o) at (4.2,-2.4) {\texttt{:O3}};
+  \node[cls] (cO) at (0,-2.4) {\texttt{:FinishBoring}};
+  \node[res] (m) at (8.4,-2.4) {\texttt{:M1}};
+  \draw[->,thick] (p) -- node[pr,above]{:hasFeature} (f);
+  \draw[->] (p) -- node[pr,left]{rdf:type} (cP);
+  \draw[->] (f) -- node[pr,right]{rdf:type} (cF);
+  \draw[->,thick] (f) -- node[pr,above,sloped]{:hasTolerance} (tol);
+  \draw[->,thick] (f) -- node[pr,above,sloped,pos=0.45]{:hasDiameter} (d);
+  \draw[inf] (f) -- node[pr,right]{:processedBy} (o);
+  \draw[inf] (o) -- node[pr,above]{rdf:type} (cO);
+  \draw[inf] (o) -- node[pr,above,yshift=2pt]{:hasCandidateMachine} (m);
+  \node[font=\scriptsize,align=left,anchor=north west] at (-1.2,-3.0)
+   {\tikz\draw[->,thick](0,0)--(0.6,0); megadott (explicit) hármas \quad
+    \tikz\draw[inf](0,0)--(0.6,0); következtetéssel (reasoner + szabály) kapott hármas \qquad
+    \tikz\node[cls,minimum height=3mm,minimum width=6mm,inner sep=0pt]{}; osztály \quad
+    \tikz\node[res,minimum height=3mm,minimum width=6mm,inner sep=0pt]{}; egyed \quad
+    \tikz\node[lit,minimum height=3mm,minimum width=6mm,inner sep=0pt]{}; literál};
+\end{tikzpicture}

@@ -1,0 +1,202 @@
+% =====================================================================
+%  9. TÉTEL – Diszkrét idejű szabályozási kör, mintavételes állapottér modell, Shannon
+% =====================================================================
+\clearpage
+\section{A diszkrét idejű szabályozási kör és a mintavételes rendszer állapottér modellje}
+\label{sec:t9}
+\markboth{9.\ Diszkrét idejű kör, mintavételes modell}{}
+
+\begin{tetelszoveg}
+\textbf{9.} Ismertesse a diszkrét idejű szabályozási kör elvi felépítését, valamint vezesse le a mintavételes rendszer diszkrét idejű
+állapottér modelljét! Válaszában térjen ki a Shannon-féle mintavételezési törvényre!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Miért diszkrét? Digitális szabályozó: előnyök, hátrányok (mintavételezés, kvantálás). (1 perc)
+  \item \textbf{Elvi felépítés}: \(r[k]\to W_c(z)\to\) DAC (ZOH) \(\to W_p(s)\to y(t)\to\) ADC, rajz a jelalakokkal; jelölések. (4 perc)
+  \item \textbf{Levezetés}: \(\xd=\mat A\vec x+\mat Bu\) megoldása \(t_k\to t_{k+1}\) között ZOH-val \(\Rightarrow\)
+        \(\vec x[k+1]=\mat A_d\vec x[k]+\mat B_du[k]\), \(\mat A_d=e^{\mat AT}\), \(\mat B_d=(\mat A_d-\mat I)\mat A^{-1}\mat B\). (6 perc)
+  \item \textbf{Shannon}: \(\omega_s>2\omega_{\max}\), aliasing; járulékos holtidő; \(z=e^{sT}\). (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A diszkrét idejű szabályozási kör elvi felépítése}
+% ---------------------------------------------------------------------
+A szabályozót ma \textbf{digitális eszköz} valósítja meg (PC, \(\mu\)C, PLC): könnyen újratervezhető (csak a programot kell átírni),
+de digitális jelekkel dolgozik: \textbf{mintavételezés} (időben) és \textbf{kvantálás} (értékben; finom ADC-nél elhanyagolható) (EA12 1.\ o.).
+A \textbf{szabályozó diszkrét idejű, a szakasz folytonos idejű}: a kör \textbf{hibrid rendszer}.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,
+  minip/.style={line width=0.5pt},
+  stem/.style={plotB, line width=0.7pt},
+  ]
+  \node[sumn] (s) at (0,0) {};
+  \node[blk, fill=plotB!8] (c) at (1.9,0) {$W_c(z)$};
+  \node[blk] (dac) at (4.3,0) {DAC};
+  \node[blk, fill=plotC!10] (p) at (6.9,0) {$W_p(s)$};
+  \node[blk] (adc) at (5.6,-2.9) {ADC};
+  \draw[sig] (-1.1,0) node[left]{$r[k]$} -- (s);
+  \draw[sig] (s) -- node[above]{$e[k]$} (c);
+  \draw[sig] (c) -- node[above]{$u[k]$} (dac);
+  \draw[sig] (dac) -- node[above]{$u(t)$} (p);
+  \draw[sig] (p) -- (9.6,0) node[right]{$y(t)$};
+  \draw[sig] (8.8,0) node[pnt]{} |- (adc);
+  \draw[sig] (adc) -| node[above, pos=0.3]{$y[k]$} (s);
+  \node at (-0.3,-0.45) {$-$};
+  % pontozott keret: impulzusátviteli fv.
+  \draw[dashed, gray] (3.55,0.75) rectangle (9.15,-3.5);
+  \node[slbl, gray, anchor=north east] at (9.15,-3.5) {$P(z)=Y(z)/U(z)$};
+  % jelalak-vázlatok
+  \begin{scope}[shift={(0.45,-1.45)}, minip]
+    \draw[->] (0,0) -- (1.0,0); \draw[->] (0,0) -- (0,0.7);
+    \foreach \x/\y in {0.15/0.55,0.35/0.4,0.55/0.25,0.75/0.15} {\draw[stem] (\x,0) -- (\x,\y); \fill[plotB] (\x,\y) circle (1pt);}
+    \node[slbl, align=center, anchor=north] at (0.5,-0.05) {$e[k]$:\\diszkrét};
+  \end{scope}
+  \begin{scope}[shift={(2.3,-1.45)}, minip]
+    \draw[->] (0,0) -- (1.0,0); \draw[->] (0,0) -- (0,0.7);
+    \foreach \x/\y in {0.15/0.6,0.35/0.45,0.55/0.3,0.75/0.35} {\draw[stem] (\x,0) -- (\x,\y); \fill[plotB] (\x,\y) circle (1pt);}
+    \node[slbl, align=center, anchor=north] at (0.5,-0.05) {$u[k]$:\\diszkrét};
+  \end{scope}
+  \begin{scope}[shift={(5.05,-1.45)}, minip]
+    \draw[->] (0,0) -- (1.0,0); \draw[->] (0,0) -- (0,0.7);
+    \draw[plotA, thick] (0.15,0) -- (0.15,0.6) -- (0.35,0.6) -- (0.35,0.45) -- (0.55,0.45) -- (0.55,0.3) -- (0.75,0.3) -- (0.75,0.35) -- (0.95,0.35);
+    \node[slbl, align=center, anchor=north] at (0.5,-0.05) {$u(t)$:\\lépcsős};
+  \end{scope}
+  \begin{scope}[shift={(7.15,-1.45)}, minip]
+    \draw[->] (0,0) -- (1.0,0); \draw[->] (0,0) -- (0,0.7);
+    \draw[plotC, thick] plot[smooth] coordinates {(0.05,0.05) (0.3,0.45) (0.55,0.55) (0.8,0.48) (0.95,0.5)};
+    \node[slbl, align=center, anchor=north] at (0.5,-0.05) {$y(t)$:\\folytonos};
+  \end{scope}
+  \begin{scope}[shift={(1.4,-4.15)}, minip]
+    \draw[->] (0,0) -- (1.0,0); \draw[->] (0,0) -- (0,0.7);
+    \draw[gray!60] plot[smooth] coordinates {(0.05,0.05) (0.3,0.45) (0.55,0.55) (0.8,0.48) (0.95,0.5)};
+    \foreach \x/\y in {0.15/0.24,0.35/0.5,0.55/0.55,0.75/0.49} {\draw[stem] (\x,0) -- (\x,\y); \fill[plotB] (\x,\y) circle (1pt);}
+    \node[slbl, align=center, anchor=north] at (0.5,-0.05) {$y[k]$:\\mintavételezett};
+  \end{scope}
+\end{tikzpicture}
+\caption{A diszkrét idejű szabályozási kör elvi felépítése a jelalakokkal (EA12 1.\ o.; Labor 7). A szaggatott keretet
+(DAC + szakasz + ADC) a szabályozó egy diszkrét rendszernek ,,látja''.}
+\label{fig:t9_kor}
+\end{figure}
+\begin{fontos}[A kör elemei (EA12 1.\ o.)]
+\begin{itemize}[leftmargin=*]
+  \item \textbf{Szabályozó} \(W_c(z)\): algoritmus, \(e[k]\)-ból számolja \(u[k]\)-t.
+  \item \textbf{DAC = tartószerv}: a jelet két mintavétel között \textbf{tartja}; legegyszerűbb a \textbf{nulladrendű tartó (ZOH)}:
+        \(u(t)=u[k]\), \(t_k\le t<t_{k+1}\) (szakaszonként konstans).
+  \item \textbf{Szakasz} \(W_p(s)\): folytonos idejű. \quad\textbf{ADC = mintavételező}: \(y(t)\)-ből mintákat vesz.
+\end{itemize}
+Mintavételi idő \(T\); időpontok \(t_k=kT\); minta \(x[k]=x(kT)\).
+\end{fontos}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=1.2cm},
+  width=0.5\textwidth, height=4cm, xmin=0, xmax=6.2, ymin=-0.2, ymax=1.6,
+  xlabel={$t$}, xtick={0,1,2,3,4,5,6}, xticklabels={$0$,$T$,$2T$,$3T$,$4T$,$5T$,$6T$},
+  ytick=\empty, grid=major, grid style={gray!20}]
+\nextgroupplot[title={\small mintavételezés (ADC)}]
+  \addplot[plotC, thick, domain=0:6.2, samples=120] {1-exp(-0.7*x)+0.25*sin(deg(1.6*x))};
+  \addplot[plotB, ycomb, thick, mark=*, mark size=1.6pt, samples at={0,1,2,3,4,5,6}] {1-exp(-0.7*x)+0.25*sin(deg(1.6*x))};
+  \node[font=\scriptsize, anchor=west] at (axis cs:3.2,0.25) {$x[k]=x(kT)$};
+\nextgroupplot[title={\small nulladrendű tartás (ZOH, DAC)}]
+  \addplot[gray!60, thin, domain=0:6.2, samples=120] {1-exp(-0.7*x)+0.25*sin(deg(1.6*x))};
+  \addplot[plotA, very thick, const plot mark left, samples at={0,1,2,3,4,5,6,6.2}] {1-exp(-0.7*floor(x))+0.25*sin(deg(1.6*floor(x)))};
+  \addplot[plotB, only marks, mark=*, mark size=1.6pt, samples at={0,1,2,3,4,5,6}] {1-exp(-0.7*x)+0.25*sin(deg(1.6*x))};
+  \node[font=\scriptsize, anchor=west] at (axis cs:2.6,0.25) {$u(t)=u[k],\ t_k\le t<t_{k+1}$};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Mintavételezés és nulladrendű tartás (EA12 1.\ és 3.\ o.\ alapján, saját rajz). A ZOH két mintavétel között \textbf{szakaszonként konstans} gerjesztést ad, ezért lehet majd \(u[k]\)-t az integrálból kiemelni.}
+\label{fig:t9_zoh}
+\end{figure}
+\noindent Tervezni \(z\)-tartományban érdemes: a ZOH + szakasz + mintavételező együttesének diszkrét modelljéből indulunk ki.
+Állapot-visszacsatolásnál (\(u[k]=\tilde r[k]-\mat K_d\vec x[k]\)) ehhez a diszkrét idejű állapottér modell kell (EA12 2.\ o.).
+
+% ---------------------------------------------------------------------
+\subsection{A mintavételes rendszer diszkrét idejű állapottér modelljének levezetése}
+% ---------------------------------------------------------------------
+\textbf{Kiindulás}: \(\xd=\mat A\vec x+\mat Bu\), és két mintavétel között a beavatkozó jel állandó (ZOH).
+\begin{fontos}[Levezetés (EA12 2--3.\ o.)]
+\textbf{1.\ Szorzás \(e^{-\mat At}\)-vel balról:}
+\[
+e^{-\mat At}\xd(t)=e^{-\mat At}\mat A\vec x(t)+e^{-\mat At}\mat Bu(t)
+\ \Rightarrow\
+\underbrace{e^{-\mat At}\xd(t)-e^{-\mat At}\mat A\vec x(t)}_{\frac{\dd}{\dd t}\left(e^{-\mat At}\vec x(t)\right)}=e^{-\mat At}\mat Bu(t).
+\]
+\textbf{2.\ Integrálás \(t_0\)-tól \(t\)-ig:}\quad
+\(\displaystyle\Bigl[e^{-\mat A\theta}\vec x(\theta)\Bigr]_{t_0}^{t}=\int_{t_0}^{t}e^{-\mat A\theta}\mat Bu(\theta)\,\dd\theta .\)\\[1mm]
+\textbf{3.\ Nulladrendű tartó:} \(u(t)=u[k]\), \(t_k\le t<t_{k+1}\) -- szakaszonként konstans gerjesztés. A mintavételezési időpontokat figyelembe véve
+(\textbf{rekurzió}): \(t_0=t_k\), \(t=t_{k+1}\). Ezen az intervallumon \(u(\theta)=\text{áll.}\), így \textbf{kiemelhető az integrálból}
+(\(\mat Bu[k]\) nem időfüggő a \(t_k\le t<t_{k+1}\) intervallumon):
+\[
+\underbrace{e^{-\mat At_{k+1}}\vec x(t_{k+1})}_{\vec x(t_{k+1})=\vec x[k+1]}-\underbrace{e^{-\mat At_k}\vec x(t_k)}_{\vec x(t_k)=\vec x[k]}
+=\int_{t_k}^{t_{k+1}}e^{-\mat A\theta}\,\dd\theta\ \mat Bu[k].
+\]
+\textbf{4.\ Rendezés \(\vec x[k+1]\)-re} (szorzás \(e^{\mat At_{k+1}}\)-gyel):
+\[
+\vec x[k+1]=\underbrace{e^{\mat At_{k+1}}e^{-\mat At_k}}_{e^{\mat A(t_{k+1}-t_k)}=e^{\mat AT}=:\mat A_d}\vec x[k]
++\underbrace{e^{\mat At_{k+1}}\int_{t_k}^{t_{k+1}}e^{-\mat A\theta}\,\dd\theta\ \mat B}_{=:\mat B_d}\,u[k].
+\]
+\textbf{5.\ \(\mat B_d\) egyszerűsítése:} \(e^{\mat At_{k+1}}=e^{\mat A(t_k+T)}=e^{\mat At_k}e^{\mat AT}=\mat A_de^{\mat At_k}\) (\textbf{ilyenkor (!) felcserélhető} a szorzat).
+Ha \(\mat A\) \textbf{invertálható}:
+\(\displaystyle\int_{t_k}^{t_{k+1}}e^{-\mat A\theta}\dd\theta=\Bigl[-\mat A^{-1}e^{-\mat A\theta}\Bigr]_{t_k}^{t_{k+1}}=-\bigl(e^{-\mat At_{k+1}}-e^{-\mat At_k}\bigr)\mat A^{-1}\),
+ahol \(e^{-\mat A(t_k+T)}-e^{-\mat At_k}=e^{-\mat At_k}\bigl(e^{-\mat AT}-\mat I\bigr)=e^{-\mat At_k}\bigl(\mat A_d^{-1}-\mat I\bigr)\). Így
+\[
+\mat B_d=\mat A_d\underbrace{e^{\mat At_k}e^{-\mat At_k}}_{\mat I}\bigl(\mat I-\mat A_d^{-1}\bigr)\mat A^{-1}\mat B
+=\mat A_d\bigl(\mat I-\mat A_d^{-1}\bigr)\mat A^{-1}\mat B=\bigl(\mat A_d-\mat I\bigr)\mat A^{-1}\mat B .
+\]
+\textbf{Eredmény -- a diszkrét idejű modell} (\(\mat C_d=\mat C\), \(\mat D_d=\mat D\), mert a kimeneti egyenlet algebrai):
+\[
+\boxed{\begin{aligned}
+\vec x[k+1]&=\mat A_d\vec x[k]+\mat B_du[k]\\
+y[k]&=\mat C_d\vec x[k]+\mat D_du[k]
+\end{aligned}}\qquad
+\boxed{\mat A_d=e^{\mat AT},\quad \mat B_d=\mat A_d\bigl(\mat I-\mat A_d^{-1}\bigr)\mat A^{-1}\mat B=(\mat A_d-\mat I)\mat A^{-1}\mat B}
+\]
+\end{fontos}
+\noindent\textbf{Megjegyzések}\sajatjel:
+\begin{itemize}[leftmargin=*]
+  \item Nem invertálható \(\mat A\)-ra is érvényes alak: \(\mat B_d=\int_0^Te^{\mat A\tau}\dd\tau\,\mat B\).
+  \item A modell a mintavételi időpontokban \textbf{pontos} (nem közelítés), ha a bemenet valóban ZOH-ból jön.
+  \item \(\mat A_d\) sajátértékei \(z_i=e^{s_iT}\) (\(s_i\): \(\mat A\) sajátértékei) -- ez a \ref{sec:t10}.\ tétel stabilitási feltételének alapja.
+\end{itemize}
+\paragraph{Példa (Labor 7, 5.\ példa).} \(P(s)=\frac{1}{1+0{,}1s}\), \(T=0{,}1\): \(\dot x=-10x+10u\).
+\(A_d=e^{-1}=0{,}3679\), \(B_d=(A_d-1)A^{-1}B=0{,}6321\), tehát \(x[k+1]=0{,}3679\,x[k]+0{,}6321\,u[k]\), \(P_d(z)=\frac{0{,}6321}{z-0{,}3679}\)
+(egyezik a Labor 7 \texttt{c2d} eredményével).
+
+% ---------------------------------------------------------------------
+\subsection{A Shannon-féle mintavételezési törvény}
+% ---------------------------------------------------------------------
+\begin{fontos}[Shannon-féle mintavételezési törvény]
+Egy jel a mintáiból egyértelműen visszaállítható, ha a mintavételi frekvencia nagyobb a jelben előforduló legnagyobb frekvencia kétszeresénél:
+\[
+\boxed{\omega_s=\frac{2\pi}{T}>2\,\omega_{\max}}\qquad\Longleftrightarrow\qquad T<\frac{\pi}{\omega_{\max}} .
+\]
+\(\omega_N=\pi/T\) a \textbf{Nyquist-frekvencia}: e fölött \(\omega\) és \(\omega_s-\omega\) mintái azonosak, ez az \textbf{átlapolódás (aliasing)};
+ellene aluláteresztő (anti-aliasing) szűrő a mintavétel előtt.\sajatjel
+\end{fontos}
+\begin{itemize}
+  \item Labor 7: a diszkrét frekvenciafüggvény \(\omega=\pi/T\) fölött ,,a Shannon-féle mintavételezési tételnek megfelelően'' nagymértékben
+        eltér a folytonostól.
+  \item A ZOH kb.\ \(T/2\) \textbf{járulékos holtidőt} visz a körbe (fázisvesztés \(\omega T/2\)), ezért a gyakorlatban a sávszélességnél
+        jóval (5--10-szer) gyorsabban mintavételezünk.\sajatjel
+  \item Pólusok: \(z=e^{sT}\); a mintavételezés járulékos zérust is okoz.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.9\textwidth, height=3.8cm, xmin=0, xmax=10.2, ymin=-1.35, ymax=1.35,
+  xlabel={$t/T$}, grid=major, grid style={gray!25}, legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south}, legend columns=3,
+  xtick={0,1,...,10}]
+  \addplot[plotC, thick, domain=0:10.2, samples=400] {sin(deg(2*pi*0.9*x))};
+  \addplot[plotA, thick, dashed, domain=0:10.2, samples=200] {-sin(deg(2*pi*0.1*x))};
+  \addplot[plotB, only marks, mark=*, mark size=2pt, samples at={0,1,...,10}] {sin(deg(2*pi*0.9*x))};
+  \legend{{valódi jel: $f=0{,}9f_s$}, {látszólagos jel: $f_s-f=0{,}1f_s$}, {minták}}
+\end{axis}
+\end{tikzpicture}
+\caption{Átlapolódás (saját ábra): az \(f=0{,}9f_s\) jel mintái egybeesnek egy \(0{,}1f_s\) frekvenciájú jel mintáival.}
+\label{fig:t9_alias}
+\end{figure}
+\forras{EA12 1--3.\ o.; Labor 7 (bevezető, 2.\ és 5.\ példa); a Shannon-tétel kimondása saját kiegészítés.}

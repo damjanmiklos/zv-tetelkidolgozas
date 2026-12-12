@@ -1,0 +1,171 @@
+% =====================================================================
+%  8. TÉTEL – Síkbeli Euler–Bernoulli gerendaelem dinamikai egyenlete
+% =====================================================================
+\clearpage
+\section[A síkbeli Euler--Bernoulli gerendaelem végeselemes dinamikai egyenlete]{A síkbeli Euler--Bernoulli gerendaelem végeselemes\\ dinamikai egyenlete}
+\label{sec:t8}
+\markboth{8.\ Gerendaelem dinamikai egyenlete}{}
+
+\begin{tetelszoveg}
+\textbf{8.} Írja fel a síkbeli Euler-Bernoulli-féle gerendaelem végeselemes dinamikai egyenletét a konzisztens
+tömegmátrix alkalmazásával. Adja meg az egyes tagok származtatási módját.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Hajlítórezgés: feltételezések; analitikus modell \(\rho A\ddot v+IEv''''=0\) (összevetéshez). (2 perc)
+  \item Gerendaelem: 4 DoF, \(v(x,t)=\mx N\vc U\), Hermite-formafüggvények; \(\dot v=\mx N\dot{\vc U}\), \(\ddot v=\mx N\ddot{\vc U}\). (2 perc)
+  \item Dinamikai egyenlet \(\mx M\ddot{\vc U}+\mx K\vc U=\vc F(t)\) a TPEME-ből (d'Alembert). (2 perc)
+  \item Tagok: \(\mx M_m=\int\rho A\mx N\T\mx N\dd x\) (\(\frac{\rho AL}{420}[\dots]\)); koncentrált tömegek \(m,J\); lumped;
+        \(\mx K=\int I_zE\mx B\T\mx B\dd x\); \(\vc F_p=\int p\mx N\T\dd x\). (5 perc)
+  \item Példa: befogott konzol 1 elemmel -- frekvenciaegyenlet, sajátfrekvenciák, lengésképek vs analitikus. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Hajlítórezgés: feltételezések, analitikus modell}
+% ---------------------------------------------------------------------
+\textbf{Feltételezések} (EA11/6--7): transzverzális / hajlító rezgések \(\to\) rúdra merőleges elmozdulások; kis
+elmozdulások és kis alakváltozások; lineáris ,,kis'' rezgések; a ,,hullám'' terjedése rúdirányú marad, merőleges az
+elmozdulásra. Keresett: \(v(x,t)\) lehajlásfüggvény és \(\Theta(x,t)=v'(x,t)\) szögelfordulás (Euler--Bernoulli,
+kis alakváltozás). Anyag- és geometriai paraméterek: \(E\), \(\rho\), \(L\), \(A\), \(I\).
+
+\textbf{Analitikusan} (EA11/8) a leíró parciális differenciálegyenlet (levezetése MSc Mechanika):
+\(\rho A\ddot v(x,t)+IE\,v''''(x,t)=0\) + peremfeltételek -- negyedrendű PDE; változószétválasztással
+\(V(x)=C_1\cos\mu x+C_2\sin\mu x+C_3\cosh\mu x+C_4\sinh\mu x\), \(\mu=\sqrt[4]{\alpha^2\rho A/(IE)}\); a
+peremfeltételekből végtelen sok sajátfrekvencia és lengéskép adódik (kontinuum rezgés).
+
+% ---------------------------------------------------------------------
+\subsection{A kétcsomópontos gerendaelem és a dinamikai egyenlet}
+% ---------------------------------------------------------------------
+\textbf{Végeselemes diszkretizáció} (EA11/10--13): csak a rúdra merőleges elmozdulásokat és a szögelfordulásokat
+vesszük figyelembe \(\to\) kétcsomópontos lineáris gerendaelem (4 DoF), ugyanaz, mint a \ref{sec:t4}.\ tételben:
+\[
+\vc U(t)=[v_1\ \Theta_1\ v_2\ \Theta_2]\T,\qquad
+v(x,t)=N_1v_1+N_2\Theta_1+N_3v_2+N_4\Theta_2=\mx N(x)\vc U(t)\quad\text{(harmadfokú polinom)},
+\]
+\(N_1=1-3(\tfrac xL)^2+2(\tfrac xL)^3\), \(N_2=x-2x\tfrac xL+x(\tfrac xL)^2\), \(N_3=3(\tfrac xL)^2-2(\tfrac xL)^3\),
+\(N_4=-x\tfrac xL+x(\tfrac xL)^2\). Szögelfordulásmező \(v'(x)=\mx N'\vc U\); sebesség- és gyorsulásmező:
+\(\dot v(x,t)=\mx N\dot{\vc U}\), \(\ddot v(x,t)=\mx N\ddot{\vc U}\).
+
+\noindent A diszkretizált mozgásegyenlet (EA11/13), ugyanúgy a TPEME-ből, mint a rúdnál
+(\(\Pi=\frac12\vc U\T\mx K\vc U-\vc U\T\vc F+\ddot{\vc U}\T\mx M\vc U\), \(\partial\Pi/\partial\vc U=\vc0\), \ref{sec:t7}.\ tétel):
+\begin{fontos}[A gerendaelem végeselemes dinamikai egyenlete]
+\[
+\mx M\ddot{\vc U}+\mx K\vc U=\vc F(t),\qquad
+\vc U=[v_1\ \Theta_1\ v_2\ \Theta_2]\T,\quad \vc F=[F_1\ M_1\ F_2\ M_2]\T
+\]
+\(\mx M\): tömegmátrix (kinetikus energiából), \(\mx K\): merevségi mátrix (alakváltozási energiából), \(\vc F\):
+terhelésvektor (külső erők munkájából; modális vizsgálatnál \(\vc0\)). A mátrixokat elemenként állítjuk elő, majd
+összeállítjuk a globális mátrixokat.
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Az egyes tagok származtatása}
+% ---------------------------------------------------------------------
+\paragraph{Tömegmátrix -- kinetikus energiából} (EA11/14--15). Hasonlóan a rezgéstanhoz:
+\[
+T_m=\int_{(m)}\frac12\dot v^2\dd m=\int_0^L\frac12\dot v^2\rho A\dd x
+=\frac12\int_0^L\rho A(\mx N\dot{\vc U})\T(\mx N\dot{\vc U})\dd x
+\]
+\[
+=\frac12\dot{\vc U}\T\Bigl(\int_0^L\rho A\,\mx N\T\mx N\dd x\Bigr)\dot{\vc U}=\frac12\dot{\vc U}\T\mx M_m\dot{\vc U}.
+\]
+\(\mx N\T\mx N\) egy \(4\times4\)-es mátrix, elemei \(N_iN_j\); elemenként integrálva:
+\begin{fontos}[Konzisztens tömegmátrix (síkbeli Euler--Bernoulli gerendaelem)]
+\[
+\mx M_m=\int_0^L\rho A\,\mx N\T\mx N\dd x=\frac{\rho AL}{420}
+\begin{bmatrix}156&22L&54&-13L\\22L&4L^2&13L&-3L^2\\54&13L&156&-22L\\-13L&-3L^2&-22L&4L^2\end{bmatrix}
+\]
+Szimmetrikus; az elemek mértékegysége eltérő (kg, kgm, kgm\(^2\)).
+\end{fontos}
+\begin{sajat}[egy elem ellenőrzése]
+\(M_{11}=\rho A\int_0^LN_1^2\dd x=\rho AL\int_0^1(1-3s^2+2s^3)^2\dd s=\rho AL\cdot\frac{13}{35}=\frac{156}{420}\rho AL\) (\(s=x/L\)).
+A \(v\)-sorok/oszlopok (1., 3.) összege \(\frac{156+54+54+156}{420}\rho AL=\rho AL\): a teljes tömeg.
+\end{sajat}
+
+\noindent\begin{minipage}[c]{0.58\textwidth}
+\textbf{Koncentrált tömegek} (EA11/16--17): ha a csomópontokban koncentrált \(m_i\) tömegű és \(J_i\)
+tehetetlenségi nyomatékú testeket helyezünk el:
+\(T_k=\frac12(m_1\dot v_1^2+J_1\dot\Theta_1^2+m_2\dot v_2^2+J_2\dot\Theta_2^2)=\frac12\dot{\vc U}\T\mx M_k\dot{\vc U}\),
+\(\mx M_k=\operatorname{diag}(m_1,J_1,m_2,J_2)\). A teljes kinetikus energiából \(\mx M=\mx M_m+\mx M_k\).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.38\textwidth}\centering
+\includegraphics[width=0.9\linewidth]{img/ea11_konc.png}\\{\footnotesize EA11/16}
+\end{minipage}
+
+\smallskip
+\noindent\begin{minipage}[c]{0.6\textwidth}
+\textbf{,,Lumped mass matrix''} (EA11/18--19): a konzisztens tömegmátrix helyett a csomópontokba szétosztott
+tömegekkel és tehetetlenségekkel közelítünk: két darab \(L/2\) hosszú, \(m/2\) tömegű rúd,
+\(m_1=m_2=\frac{\rho AL}2\), \(J_1=J_2=\frac13\frac m2\bigl(\frac L2\bigr)^2=\frac{mL^2}{24}=\frac{\rho AL^3}{24}\);
+\(\tilde{\mx M}_m=\operatorname{diag}(m_1,J_1,m_2,J_2)\) (vagy csak a tömegekkel: \(\operatorname{diag}(m_1,0,m_2,0)\)).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.36\textwidth}\centering
+\includegraphics[width=0.85\linewidth]{img/ea11_lumped.png}\\{\footnotesize EA11/18}
+\end{minipage}
+
+\paragraph{Merevségi mátrix -- alakváltozási energiából} (EA11/20), ugyanúgy, mint statikában (\ref{sec:t4}.\ tétel):
+\(v''=\mx N''\vc U=\mx B\vc U\),
+\[
+U=\int_0^L\frac12I_zE\,(v'')^2\dd x=\frac12\vc U\T\Bigl(\int_0^LI_zE\,\mx B\T\mx B\dd x\Bigr)\vc U=\frac12\vc U\T\mx K\vc U,
+\]
+\[
+\mx K=\frac{I_zE}{L^3}\begin{bmatrix}12&6L&-12&6L\\6L&4L^2&-6L&2L^2\\-12&-6L&12&-6L\\6L&2L^2&-6L&4L^2\end{bmatrix}.
+\]
+
+\paragraph{Terhelésvektor -- a külső erők munkájából} (EA06/24--27): \(W=\vc U\T\vc F\) (csomóponti erők és
+nyomatékok); megoszló \(p(x)\) terhelésnél \(\vc F_p=\int_0^Lp(x)\,\mx N\T\dd x\), pl.\ állandó \(p_0\)-ra
+\(\frac{p_0L}2[1\ \ L/6\ \ 1\ \ -L/6]\T\).
+
+% ---------------------------------------------------------------------
+\subsection{Megoldás és példa: befogott konzol 1 elemmel}
+% ---------------------------------------------------------------------
+\textbf{Lépések} (EA11/21): elemi \(\mx K\), \(\mx M\) \(\to\) globális mátrixok \(\to\) peremfeltételek (csak
+kinematikai) \(\to\) kondenzáció: \(\tilde{\mx M}\ddot{\tilde{\vc U}}+\tilde{\mx K}\tilde{\vc U}=\vc0\) \(\to\)
+frekvenciaegyenlet \(\det(-\alpha^2\tilde{\mx M}+\tilde{\mx K})=0\) (\(\alpha_i\) sajátkörfrekvenciák) és
+\((-\alpha_i^2\tilde{\mx M}+\tilde{\mx K})\vc A_i=\vc0\) (\(\vc A_i\) lengésképek).
+
+\noindent\begin{minipage}[c]{0.4\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea11_pelda.png}\\{\footnotesize EA11/22}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.56\textwidth}
+\textbf{Adatok} (EA11/22--25): \(\rho=700\) kg/m\(^3\), \(E=9\) GPa, \(L=2\) m, négyzet km.\ \(a=20\) mm
+\(\Rightarrow A=4\cdot10^{-4}\) m\(^2\), \(I=a^4/12=13{,}33\cdot10^{-9}\) m\(^4\), \(m=\rho AL=0{,}56\) kg.
+\(\frac{\rho AL}{420}=1{,}333\cdot10^{-3}\) kg, \(\frac{IE}{L^3}=15\) N/m. Befogás: \(v_1=\Theta_1=0\)
+(\(\ddot v_1=\ddot\Theta_1=0\)) \(\to\) az 1--2.\ sor/oszlop törlése; két DoF marad \(\to\) 2 sajátfrekvencia.
+\end{minipage}
+\[
+\underbrace{\begin{bmatrix}0{,}208&-0{,}0587\\-0{,}0587&0{,}0213\end{bmatrix}}_{\tilde{\mx M}=\frac{\rho AL}{420}\left[\begin{smallmatrix}156&-22L\\-22L&4L^2\end{smallmatrix}\right]}
+\begin{bmatrix}\ddot v_2\\ \ddot\Theta_2\end{bmatrix}+
+\underbrace{\begin{bmatrix}180&-180\\-180&240\end{bmatrix}}_{\tilde{\mx K}=\frac{IE}{L^3}\left[\begin{smallmatrix}12&-6L\\-6L&4L^2\end{smallmatrix}\right]}
+\begin{bmatrix}v_2\\ \Theta_2\end{bmatrix}=\begin{bmatrix}0\\0\end{bmatrix}
+\]
+\textbf{Frekvenciaegyenlet} (EA11/29): \(\det(-\alpha^2\tilde{\mx M}+\tilde{\mx K})=0\Rightarrow
+35\alpha^4-102\lambda\alpha^2+3\lambda^2=0\), \(\lambda=\frac{420IE}{\rho AL^4}\), számokkal
+\(0{,}000995556\,\alpha^4-32{,}64\,\alpha^2+10800=0\):
+\[
+\alpha_1=3{,}533\sqrt{\tfrac{IE}{\rho AL^4}}=18{,}28\ \tfrac{\text{rad}}{\text s}=2{,}91\text{ Hz}\ \ (\text{analitikus: }2{,}896\text{ Hz}),
+\]
+\[
+\alpha_2=34{,}81\sqrt{\tfrac{IE}{\rho AL^4}}=180{,}1\ \tfrac{\text{rad}}{\text s}=28{,}67\text{ Hz}\ \ (\text{analitikus: }18{,}15\text{ Hz}).
+\]
+\noindent\begin{minipage}[c]{0.5\textwidth}
+\textbf{Lengésképek} (EA11/30--34): a lengésképhez a kondenzált elmozdulásvektor egy elemét szabadon
+választhatjuk (csak arányokat fejez ki), pl.\ \(v_2=0{,}1\) m. Visszaírva \((-\alpha_i^2\tilde{\mx M}+\tilde{\mx K})\tilde{\vc A}_i=\vc0\)-ba:
+\(\Theta_2^{I}=0{,}0689\) rad, \(\Theta_2^{II}=0{,}3811\) rad; az interpolációval
+\(v_I(x)=-0{,}00778x^3+0{,}04056x^2\), \(v_{II}(x)=0{,}07028x^3-0{,}11556x^2\).
+Az első sajátfrekvencia jó (\(+0{,}5\%\)), a második erősen hibás -- több elem kell (Példa 2, EA11/62: acél tengely,
+1 elemmel \(f_1=7{,}119\), 4 elemmel \(7{,}084\) Hz, egzakt \(7{,}08\) Hz).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}\centering
+\includegraphics[width=\linewidth]{img/ea11_leng.png}\\{\footnotesize Lengésképek, 1 elem (EA11/34); a 2.\ lengéskép
+csomópontja \(x=1{,}644\) m (pontos: \(1{,}567\) m).}
+\end{minipage}
+
+\smallskip
+\noindent Lumped mass mátrixszal (\(m_i=\frac{\rho AL}2\), \(J_i=\frac{\rho AL^3}{24}\), EA11/48--60) ugyanerre:
+\(f_1=1{,}84\) Hz, \(f_2=8{,}83\) Hz -- jóval pontatlanabb; tömeg a szabad végen (\(m_2=0{,}152\) kg) pedig
+\(f_1\)-et 2 Hz-re csökkenti (EA11/37--47).
+
+\forras{EA11/6--8 (analitikus), EA11/10--21 (VEM megoldás, tömegmátrixok), EA11/22--60 (példa), EA11/62.}

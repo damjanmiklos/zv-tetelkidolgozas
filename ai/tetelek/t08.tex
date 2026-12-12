@@ -1,0 +1,320 @@
+% =====================================================================
+%  8. TÉTEL – A gépi tanulás alapjai
+% =====================================================================
+\clearpage
+\section{A gépi tanulás alapjai, tanulási típusok, osztályozás és regresszió}
+\label{sec:t8}
+\markboth{8.\ Gépi tanulás alapjai}{}
+
+\begin{tetelszoveg}
+\textbf{8.} Ismertesse a gép tanulás alapjait és fő kihívásait! Ismertesse a felügyelt tanulás, az ön-felügyelt
+tanulás és a megerősítéses tanulás sajátosságait! Mutassa be hogyan használható a gépi tanulás osztályozási,
+illetve regressziós feladatokhoz!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció (nem tudjuk leírni a szabályokat), a tanulás fogalma, tanuló ágens, jól definiált tanulási
+        feladat (F, K, T) + példa; a gépi tanulás helye az MI-ben. (3 perc)
+  \item Fő kihívások: véges minta $\to$ általánosítás (indukció), hipotézistér, konzisztens vs.\ legjobban
+        illeszkedő hipotézis, alul-/túltanulás, torzítás--variancia, Ockham; költségfüggvény,
+        keresztvalidáció. (3 perc)
+  \item Felügyelt (címkézett párok) és felügyelet nélküli/önfelügyelt tanulás (címke nélkül, autoenkóder,
+        LLM-előtanítás). (2 perc)
+  \item Megerősítéses tanulás: MDP, Bellman-egyenlet ($U$, $Q$), passzív (TD) és aktív tanulás
+        (felfedezés--kihasználás, Q-tanulás), függvényapproximáció. (4 perc)
+  \item Osztályozás vs.\ regresszió; lineáris regresszió (gradiens módszer), lineáris osztályozó, k-NN, SVM;
+        példa: legkisebb négyzetes egyenes. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A gépi tanulás alapjai}
+% ---------------------------------------------------------------------
+\textbf{Motiváció} (E9/3--4): a keresőalgoritmusok és a tudásalapú rendszerek előre megadott szabályokkal vagy
+modellekkel dolgoznak -- de mi van, ha \emph{nem tudjuk pontosan leírni a szabályokat} (pl.\ kézírásos számjegy
+felismerése)? Cél még az emberi tanulás modellezése, általános tanulási modellek, valamint a tudásalapú
+rendszerek tudásbeszerzésének támogatása és törékenységük kiküszöbölése.
+
+\textbf{Tanulás} (E9/5): tudásgyűjtési és/vagy -manipulálási folyamat, amelynek eredménye \emph{jobb működés} a
+feladat végrehajtása közben szerzett és/vagy korábbi tapasztalatok alapján. Eredményessége a feladathoz és a
+teljesítmény értékeléséhez kötődik: nem puszta ,,magolás'', \textbf{az általánosítási képesség a lényeg}.
+A \textbf{tanuló ágens} a tapasztalatai birtokában módosítja előzetes tudását a sikeresebb működés érdekében;
+ez adja az \emph{autonómiáját} (E9/8, vö.\ \ref{sec:t1}.\ tétel).
+
+
+
+\noindent\begin{minipage}[c]{0.27\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e9_d07_helye.png}
+\captionof{figure}{A gépi tanulás helye az MI-n belül: MI $\supset$ ML $\supset$ neurális hálók $\supset$
+mélytanulás (E9/7).}
+\label{fig:t8helye}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.7\linewidth}
+\textbf{A gépi tanulás fő kategóriái} (E9/14):
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{felügyelt}: tanulás adott bemenet--kimenet mintákból, cél: új bemenetre jó kimenet; tipikus
+        feladat: \emph{klasszifikáció, regresszió};
+  \item \textbf{felügyelet nélküli}: tanulás célértékek nélkül, cél: struktúrák, mintázatok, csoportok
+        felismerése; feladat: klaszterezés, anomáliadetektálás;
+  \item \textbf{megerősítéses}: tanulás dinamikus rendszerben interakcióval, jutalom/büntetés alapján; cél:
+        hatékony stratégia; feladat: autonóm eszközök vezérlése, késleltetett visszajelzés kezelése.
+\end{itemize}
+\smallskip
+\textbf{Formalizálás} (E9/18): adott $N$ ismert pár $(\bar x_1,\bar y_1),\dots,(\bar x_N,\bar y_N)$, ahol
+$\bar y_i=f(\bar x_i)+\varepsilon_i$ egy ismeretlen $f$ és zaj eredménye. Keressük az $f$-et közelítő
+$h$ \textbf{hipotézist} a $H$ \textbf{hipotézistérben}.
+\end{minipage}
+
+
+\begin{fontos}[Jól definiált tanulási feladat (E9/9)]
+Adott a feladatok egy osztálya (\textbf{F}), a működés kiértékelésének kritériuma (\textbf{K}) és a működés során
+nyert eddigi tapasztalatok (\textbf{T}). Cél: a T alapján úgy változtatni a rendszer működését, hogy az F-be eső
+feladatokat a K szerint \emph{jobban} oldja meg.\\
+\emph{Példa (E9/10):} F: ismerd fel az irányítószámot kézzel címzett leveleken; K: helyesen felismert
+irányítószámok aránya; T: 100\,000 kézzel írott cím ismert irányítószámmal. (További példák: önvezető autó,
+sakkgép, ,,mikor menjünk teniszezni'', E9/10--11.)
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A gépi tanulás fő kihívásai}
+% ---------------------------------------------------------------------
+\begin{itemize}[nosep]
+  \item \textbf{Alapkérdések} (E9/12): mit kell tanulni, miből lehet kiindulni, hogyan reprezentáljuk a
+        tanulandót, javítható-e a reprezentáció tanulás közben, és honnan tudjuk, hogy hasznos-e a tanulás
+        (főleg késleltetett visszajelzésnél)?
+  \item \textbf{Miért nehéz?} \emph{Véges számú} megfigyelésből kell általánosítható összefüggést
+        (függvényt) felismerni, de \emph{végtelen sok} lehetőség van (E9/12). Ez \textbf{induktív} tanulás:
+        csak véges teszt lehetséges, és kérdés, mi jogosít fel az általánosításra, hogyan értékelhető, akár
+        vethető el az eredmény (E9/13).
+  \item \textbf{Konzisztens vs.\ legjobban illeszkedő hipotézis} (E9/19): a konzisztens $h$ minden tanítópontra
+        pontos ($h(\bar x_i)=\bar y_i\ \forall i$) -- folytonos esetben ritkán biztosítható és ritkán kívánatos,
+        az általánosítást nem garantálja, és zajérzékeny. A legjobban illeszkedő $h$ jól, de nem tökéletesen
+        közelít; a hibát \textbf{költségfüggvény} (loss) méri.
+  \item \textbf{Alul- és túltanulás} (\ref{fig:t8fit}.\ ábra), \textbf{torzítás és variancia} (E9/23): a
+        \emph{torzítás} (bias) az átlagos előrejelzés eltérése a valódi várható értéktől -- a hipotézistér
+        szűkítése növeli, \emph{nagy torzítás $\to$ alultanulás}; a \emph{variancia} azt méri, mennyire változik a
+        modell a tanítóadatok változásával -- \emph{nagy variancia $\to$ túltanulás}. A kompromisszumhoz (E9/24):
+        \textbf{Ockham borotvája} -- több kielégítő magyarázatból az egyszerűbbet válasszuk (Einstein: ,,a
+        lehető legegyszerűbben, de nem egyszerűbben'').
+  \item \textbf{A teljesítmény becslése} (E9/25): \emph{alultanulás} ellenőrzése a tanítópontokon számolt
+        költséggel (osztályozás: hibás besorolások száma, 0--1 loss; regresszió: L1/MAE vagy L2/MSE);
+        \emph{túltanulás} ellenőrzése tanító-, validációs és teszthalmazra bontással, illetve
+        \textbf{$k$-szoros keresztvalidációval} (a példák $k$ részéből egymás után mindig egy a validációs
+        halmaz). Túltanulásnál a teszthalmazon gyenge az eredmény.
+  \item További nehézségek: zajos (mérési hibás) és idővel bővülő adathalmaz (E9/20); a felügyelt tanulás nem
+        kap közvetlen információt a végső célról és a cselekvések hosszú távú következményeiről (E12/3--4).
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{img/e9_d22_fit.png}
+\caption{Alultanulás, jó modell és túltanulás regressziónál (fent) és klasszifikációnál (lent) (E9/22). A túl
+egyszerű modell nem ragadja meg az összefüggést, a túl bonyolult a zajt is megtanulja.}
+\label{fig:t8fit}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Felügyelt, önfelügyelt és megerősítéses tanulás}
+% ---------------------------------------------------------------------
+A neurális hálókkal mindhárom fő típus hatékonyan megvalósítható (E10/20, \ref{fig:t8tipus}.\ ábra).
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d21_felugy.png}\\[-1mm]{\small (a) felügyelt}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d22_autoenc.png}\\[-1mm]{\small (b) önfelügyelt (autoenkóder)}
+\end{minipage}\\[3mm]
+\begin{minipage}[b]{0.48\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e10_d23_rl.png}\\[-1mm]{\small (c) megerősítéses}
+\end{minipage}
+\caption{A három tanulási típus (E10/21--23). (a) a háló kimenetét a címkével vetjük össze, a hibával a súlyokat
+frissítjük; (b) a kódoló tömörít, a dekódoló helyreállít, a hiba az eredeti és a visszanyert adat különbsége;
+(c) a háló az állapotból akciót becsül, a környezet új állapotot és jutalmat ad.}
+\label{fig:t8tipus}
+\end{figure}
+
+\paragraph{Felügyelt tanulás} (E9/14, E10/21): ismert bemenet--kimenet párokból (\emph{címkézett adat}) tanul; a
+betanított modell ismeretlen bemenethez rendeli a várható kimenetet; a paramétereket (súlyokat) a hiba
+minimalizálásával optimalizáljuk. Feltétele sok jó minőségű címke -- ennek előállítása drága, és a modell csak
+a tanítóadatokhoz hasonló esetekben megbízható (sakk: $\sim\!10^8$ tanítóállás vs.\ $\sim\!10^{40}$ lehetséges
+állás, E12/3).
+
+\paragraph{Felügyelet nélküli / önfelügyelt tanulás} (E10/22): mintákat, hasonlóságokat, szabályszerűségeket
+fedez fel \emph{előre megadott címkék és célértékek nélkül}. Példa az \textbf{autoenkóder}: a bemenet a kódolón át
+alacsonyabb dimenzióba kerül, majd a dekódoló helyreállítja; a tanulás a visszanyert és az eredeti adat közötti
+hibát csökkenti. A nagy nyelvi modelleket (LLM) hatalmas szövegeken \textbf{önfelügyelt} tanulással tanítják
+(E13/9); a GPT tanítása: önfelügyelt nyelvimodell-tanítás $\to$ felügyelt finomhangolás $\to$ emberi
+visszajelzésen alapuló megerősítéses tanulás (E13/38).
+\begin{sajat}[Az önfelügyelt tanulás lényege]
+A diák a felügyelet nélküli és az önfelügyelt tanulást együtt tárgyalják. Pontosabban: az önfelügyelt tanulás a
+\emph{címkét magából az adatból állítja elő} (pretext feladat), így formailag felügyelt tanulás, de emberi
+címkézés nélkül. Példák: a következő szó (token) jóslása (GPT), kitakart szavak kitalálása (BERT), a bemenet
+rekonstrukciója (autoenkóder), ugyanazon kép két torzított változatának összerendelése (kontrasztív tanulás).
+Előny: óriási címkézetlen adat használható \emph{előtanításra}, utána kevés címkével finomhangolható.
+\end{sajat}
+
+\paragraph{Megerősítéses tanulás} (E12/3--5, E10/23): az ágens a környezettel való \emph{interakció} során szerzett
+tapasztalatokból tanul, \emph{jutalmak és büntetések} révén. Jutalomfüggvényt megadni sok feladatnál sokkal
+könnyebb, mint bemenet--kimenet párokat, és nem kell szakértő, aki minden helyzetben tudja a helyes cselekvést.
+Cél: optimális (vagy közel optimális) stratégia tanulása úgy, hogy a környezet modellje és a jutalomfüggvény
+előre nem (teljesen) ismert (E12/21).
+
+\noindent\begin{minipage}[c]{0.55\linewidth}
+\textbf{Formális keret: Markov döntési folyamat} (MDP, E12/11--13): teljesen megfigyelhető környezetben, Markov
+állapotátmenet-modellel (a következő állapot csak a jelenlegitől függ) és additív jutalmakkal megadott
+szekvenciális döntési probléma. Összetevői: $s_0$ kezdőállapot és $s$ állapotok, állapotonkénti akciók $a(s)$,
+állapotátmenet-modell $T(s,a,s')=P(s'\,|\,s,a)$, jutalomfüggvény $R(s,a,s')$, diszkonttényező $\gamma$.
+\textbf{Eljárásmód} (policy) $\pi$: az $s$ állapotban a $\pi(s)$ cselekvést javasolja; az \textbf{optimális}
+\[\pi^*_s=\arg\max_\pi E\Big[\textstyle\sum_{t=0}^{\infty}\gamma^t R(S_t,\pi(S_t),S_{t+1})\Big]\quad\text{(E12/15).}\]
+\emph{Példa} (E12/14--16): $4\times3$-as rácsvilág; az akció 0,8 valószínűséggel a szándékolt irányba, 0,1--0,1
+valószínűséggel arra merőlegesen visz, falnál helyben marad; a két végállapot jutalma $+1$ és $-1$, minden más
+lépésé $r=-0{,}04$. A jutalmak megváltoztatása más optimális eljárásmódot ad (pl.\ $r>0$ esetén az ágens sosem
+lép ki), ezért a jutalom megválasztása alapos megfontolást igényel (E12/16--17).
+\end{minipage}\hfill
+\begin{minipage}[c]{0.42\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e12_d16_racs.png}
+\captionof{figure}{A $4\times3$-as rácsvilág optimális eljárásmódja $r=-0{,}04$ mellett és a sztochasztikus
+akciómodell (E12/16, 14).}
+\label{fig:t8racs}
+\end{minipage}
+
+\needspace{8\baselineskip}
+\begin{fontos}[Bellman-egyenletek (E12/18--20, 37)]
+\textbf{Hasznosságfüggvény} $U(s)$: az azonnali jutalom és a következő állapot diszkontált hasznossága összegének
+maximális várható értéke, feltéve, hogy az ágens az optimális akciót választja (Bellman, 1957):
+\[U(s)=\max_{a\in A(s)}\sum_{s'}P(s'\,|\,s,a)\big[R(s,a,s')+\gamma\,U(s')\big].\]
+\textbf{Cselekvésérték-függvény} (Q-függvény) $Q(s,a)$: az $s$ állapotban az $a$ akció végrehajtásának várható
+hasznossága:
+\[Q(s,a)=\sum_{s'}P(s'\,|\,s,a)\big[R(s,a,s')+\gamma\max_{a'}Q(s',a')\big],\qquad U(s)=\max_a Q(s,a).\]
+Az $U$ iterációval határozható meg minden állapotra; ismeretében az ágens a maximális várható hasznosság elve
+szerint választ (E12/19).
+\end{fontos}
+
+\textbf{Ágenstípusok} (E12/22): \emph{modellalapú} hasznosságalapú ágens ($U(s)$-t tanul, a modell segítségével
+választ); \emph{modell nélküli} \textbf{Q-tanuló} ágens ($Q(s,a)$-t tanul) és \emph{reflexszerű} ágens (közvetlenül
+az állapot $\to$ cselekvés stratégiát tanulja).
+
+\textbf{Passzív megerősítéses tanulás} (E12/23--29): rögzített $\pi$ stratégia mellett az $U^\pi(s)$ hasznosság
+megtanulása, $T$ és $R$ ismerete nélkül.
+\begin{itemize}[nosep]
+  \item \emph{Közvetlen hasznosságbecslés} (Monte Carlo): minden kísérlet végén az összes bejárt állapotra a
+        megfigyelt hátralevő jutalom egy minta; ezek átlaga végtelen sok kísérletnél a valódi értékhez tart --
+        de figyelmen kívül hagyja, hogy az állapotok hasznossága egymástól függ (lassú).
+  \item \emph{Adaptív dinamikus programozás} (ADP): megtanulja az állapotátmenet-modellt, és dinamikus
+        programozással megoldja a rögzített stratégiához tartozó Bellman-egyenleteket; kihasználja a szomszédos
+        állapotok közötti kényszereket, de nagy állapottérnél kezelhetetlen (backgammon: $\sim\!10^{20}$ egyenlet).
+  \item \emph{Időbeli különbség (TD) tanulás}: minden megfigyelt $s\to s'$ átmenet után a becslést a követő
+        állapot becsléséhez igazítja:
+        \[U^\pi(s)\leftarrow U^\pi(s)+\alpha\big[\underbrace{R(s,\pi(s),s')+\gamma\,U^\pi(s')}_{\text{új becslés}}-U^\pi(s)\big]\]
+        ($\alpha$: tanulási ráta). Lassabban tanul, mint az ADP, de lépésenként sokkal egyszerűbb, és
+        \emph{nem kell hozzá az állapotátmenet-modell}.
+\end{itemize}
+
+\textbf{Aktív megerősítéses tanulás} (E12/30--38): az ágensnek a stratégiát is meg kell tanulnia, maga választ
+cselekvést, ezért kompromisszumot kell kötnie a \textbf{felfedezés} (exploration, új információ) és a
+\textbf{kihasználás} (exploitation, a jelenleg legjobbnak becsült akció; mohó ágens) között: csak kihasználva
+beragadhat egy szuboptimális megoldásba (a megtanult modell nem azonos a valódival), csak felfedezve sosem
+használja a tudását. A \emph{GLIE} stratégia minden állapotban minden cselekvést korlátlanul sokszor kipróbál, de
+határértékben mohóvá válik; a \emph{felfedezési függvény} pl.\ $f(u,n)=R^+$, ha $n<N_e$, egyébként $u$ (a ritkán
+kipróbált akciókat optimistán értékeli, E12/34).
+\begin{fontos}[Q-tanulás (E12/36--38)]
+Állapotérték helyett \textbf{állapot--cselekvés értéket} tanul; \textbf{modellmentes}: sem a Q-értékek
+frissítéséhez, sem a cselekvés kiválasztásához nem kell az állapotátmenet-modell. A megfigyelt
+$(s,a,R,s')$ átmenet után a TD-tanulással azonos módon:
+\[Q(s,a)\leftarrow Q(s,a)+\alpha\Big[R(s,a,s')+\gamma\max_{a'}Q(s',a')-Q(s,a)\Big].\]
+\end{fontos}
+
+\textbf{Általánosítás és hatékonyság} (E12/39--45): táblázatos $U$/$Q$ csak kis állapottérre működik (sakk,
+backgammon: $10^{20}$--$10^{50}$ állapot), ezért \textbf{függvényapproximáció}: pl.\ $\hat U_\theta(s)=\theta_1
+f_1(s)+\dots+\theta_n f_n(s)$, ahol csak a $\theta_i$ paramétereket kell tanulni, így a bejárt állapotokról a nem
+bejártakra is általánosít; neurális hálóval ez a \emph{mély megerősítéses tanulás}. A paramétereket online, a
+TD-hibával gradiens módon frissítjük (Widrow--Hoff/delta szabály). \emph{Jutalomalakítás}: köztes
+,,haladásért'' adott pszeudojutalom gyorsít, de az ágens a pszeudojutalmat kezdheti maximalizálni (pl.\
+labdatartás focisimulátorban). \emph{Stratégiakeresés}: a paraméterezett (pl.\ softmax) $\pi_\theta$ stratégiát
+közvetlenül javítjuk, amíg javul. Alkalmazások: játékok (Atari 2015, RoboCup), robotika (inverz inga,
+mobilrobotok), önvezetés, drónmanőverezés (E12/46--58).
+
+% ---------------------------------------------------------------------
+\subsection{Gépi tanulás osztályozási és regressziós feladatokhoz}
+% ---------------------------------------------------------------------
+\noindent\begin{minipage}[c]{0.5\linewidth}
+\textbf{Klasszifikáció} (E9/15): olyan döntési függvény tanulása, amely a bemenethez \emph{diszkrét
+osztálycímkét} rendel; a modell a tanítóadatokból az \emph{osztályok közötti határokat} közelíti.\\
+\textbf{Regresszió}: a bemenet alapján \emph{folytonos (valós) kimenet} becslése; a függvény a tanítómintákra
+illeszkedik és ismeretlen adatra is kis hibával jósol.\\
+\emph{Példa (E9/16):} ,,hány fok lesz holnap?'' -- regresszió; ,,hideg vagy meleg lesz holnap?'' --
+klasszifikáció.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.47\linewidth}\centering
+\includegraphics[width=\linewidth]{img/e9_d17_clreg.png}
+\captionof{figure}{Klasszifikáció (döntési határ) és regresszió (illesztett függvény) (E9/17).}
+\label{fig:t8clreg}
+\end{minipage}
+
+\par\smallskip\noindent
+\textbf{Módszerek a diák alapján:}
+\begin{itemize}[nosep]
+  \item \textbf{Többváltozós lineáris regresszió} (E9/26--27): $h_{\mathbf w}(\mathbf x_j)=\mathbf w\cdot\mathbf
+        x_j=\sum_i w_i x_{j,i}$ (az $\mathbf x_j$ elemei nemlineáris függvényei is lehetnek a változóknak); keresett
+        $\mathbf w^*=\arg\min_{\mathbf w}\sum_j L_2\big(y_j,\mathbf w\cdot\mathbf x_j\big)$. Minimalizálás
+        \textbf{gradiens módszerrel}: $w_i\leftarrow w_i-\alpha\,\partial \mathrm{Loss}(\mathbf w)/\partial w_i$
+        ($\alpha$: tanulási ráta). Egy--két változónál egyenes/sík, többnél hipersík.
+  \item \textbf{Lineáris klasszifikáció} (E9/28--30): döntési határ $h_{\mathbf w}(\mathbf x)=
+        \mathrm{Threshold}(\mathbf w\cdot\mathbf x)$; éles küszöb helyett lágy (logisztikus) küszöb fejezi ki a
+        határ közeli bizonytalanságot. Csak \emph{lineárisan szeparálható} adatnál tökéletes. Perceptron
+        tanulási szabály: $w_i\leftarrow w_i+\alpha\,(y-h_{\mathbf w}(\mathbf x))\,x_i$; a tanulási görbe nem
+        feltétlenül monoton.
+  \item \textbf{$k$ legközelebbi szomszéd} (k-NN, nemparaméteres, E9/31--32): osztályozásnál a $k$ legközelebbi
+        tanítóminta \emph{többségi szavazása}, regressziónál a $k$ szomszéd (súlyozott) \emph{átlaga}. Kis $k$
+        $\to$ túltanulás, nagyobb $k$ simább határ (\ref{fig:t8nonpar}.\ ábra).
+  \item \textbf{SVM} (E9/33--35): osztályozásra; a \emph{legnagyobb margójú} elválasztó hipersíkot keresi
+        (a tanítópontoktól mért legkisebb távolságot maximalizálja), jól általánosít; \emph{kernelfüggvényekkel}
+        magasabb dimenziós térben lineárisan szeparál nem lineárisan szeparálható adatot is.
+  \item Döntési fák (\ref{sec:t9}.\ tétel) és neurális hálók (\ref{sec:t10}.\ tétel) mindkét feladatra
+        használhatók.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\linewidth]{img/e9_d31_knn.png}\hfill
+\includegraphics[width=0.48\linewidth]{img/e9_d34_svm.png}
+\caption{Balra: k-NN osztályozás $k=1$ (túltanul) és $k=5$ esetén (E9/31). Jobbra: SVM kernellel -- a síkban
+körrel elválasztható adat az $(x_1^2,x_2^2,\sqrt2x_1x_2)$ térben síkkal elválasztható (E9/34).}
+\label{fig:t8nonpar}
+\end{figure}
+
+\smallskip\noindent
+\begin{minipage}[c]{0.6\linewidth}
+\textbf{Kidolgozott példa: legkisebb négyzetes egyenes \sajatjel.}
+Tanítóadat: $(1;2),\ (2;3),\ (3;5),\ (4;6)$; hipotézis $h(x)=w_0+w_1x$, költség az MSE. Az $L_2$ minimum zárt
+alakban: $\bar x=2{,}5$, $\bar y=4$,
+\[
+w_1=\frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}=\frac{7}{5}=1{,}4,\qquad
+w_0=\bar y-w_1\bar x=0{,}5 .
+\]
+Reziduálisok: $0{,}1;\ -0{,}3;\ 0{,}3;\ -0{,}1$, így $\mathrm{MSE}=0{,}05$, $\mathrm{MAE}=0{,}2$. Előrejelzés:
+$h(5)=7{,}5$ (\emph{regresszió}). Gradiens módszerrel $\mathbf w=(0;0)$-ból, $\alpha=0{,}05$-tel az első lépés:
+$\partial\mathrm{MSE}/\partial w_0=-8$, $\partial\mathrm{MSE}/\partial w_1=-23{,}5$, tehát
+$\mathbf w=(0{,}4;\,1{,}175)$ -- az iteráció ugyanide konvergál. \emph{Osztályozássá} alakítva (pl.\
+,,meleg'', ha $y>4$) ugyanez a lineáris modell küszöbbel döntési határt ad: $x>2{,}5$.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.4cm,height=4.2cm,xmin=0,xmax=5,ymin=0,ymax=8,xlabel={$x$},ylabel={$y$},
+  grid=major,grid style={gray!20},tick label style={font=\scriptsize},label style={font=\small}]
+  \addplot[domain=0:5,thick,plotA] {0.5+1.4*x};
+  \foreach \xx/\yy in {1/2,2/3,3/5,4/6}{
+    \edef\tmp{\noexpand\draw[plotC,thick] (axis cs:\xx,\yy) -- (axis cs:\xx,{0.5+1.4*\xx});}\tmp}
+  \addplot[only marks,mark=*,mark size=2pt,plotB] coordinates {(1,2)(2,3)(3,5)(4,6)};
+  \node[font=\scriptsize,plotA,fill=white,inner sep=1pt] at (axis cs:3.4,1.6) {$h(x)=0{,}5+1{,}4x$};
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{A példa: illesztett egyenes és reziduálisok.}
+\label{fig:t8pelda}
+\end{minipage}
+
+\forras{E9/3--35; E10/20--23; E12/3--58; E13/9, 38. Az önfelügyelt tanulás pontosítása és a
+számpélda saját.}

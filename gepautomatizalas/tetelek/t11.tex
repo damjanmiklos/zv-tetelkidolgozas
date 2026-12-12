@@ -1,0 +1,122 @@
+% =====================================================================
+%  11. TÉTEL – Fő- és mellékáramkörű hidraulikus áttételváltoztatás
+% =====================================================================
+\clearpage
+\section{Fő- és mellékáramkörű hidraulikus áttételváltoztatás}
+\label{sec:t11}
+\markboth{11.\ Fojtásos áttételváltoztatás}{}
+
+\begin{tetelszoveg}
+\textbf{11.} Fő és mellékáramkörű hidraulikus áttétel változtatás (áramkör, magyarázat).
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Hidraulikus áttétel (\(i=n_m/n_{sz}\)); állítása munkatérfogattal vagy fojtással. (2 perc)
+  \item Mellékáramkörű (párhuzamos) fojtás: kapcsolás, egyenletek, viselkedés. (4 perc)
+  \item Főáramkörű befolyóági és kifolyóági fojtás: kapcsolás, egyenletek, különbségük. (5 perc)
+  \item Összehasonlítás: hatásfok, terhelésfüggés, nyomáshatároló szerepe; áramlásállandósító. (4 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A hidraulikus áttétel és állítása}
+% ---------------------------------------------------------------------
+Szivattyú és hidromotor között veszteségmentesen \(q=V_{sz}n_{sz}=V_mn_m\) (\(V\): munkatérfogat, \(n\): fordulatszám),
+így a \textbf{fordulatszám-áttétel} \(i=n_m/n_{sz}=V_{sz}/V_m\), a nyomatékáttétel \(w=M_m/M_{sz}=1/i\)
+(dia 227). Az áttétel kétféleképp változtatható:
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{munkatérfogat-változtatással} (dia 245): \emph{primer} állítás (csak a szivattyú állítható --
+        nagy indulási nyomaték), \emph{szekunder} (csak a motor -- nagyobb állítási tartomány),
+        \emph{primer-szekunder} (mindkettő -- ideális); gyakorlatilag veszteségmentes, de drága;
+  \item \textbf{fojtással} (dia 246--248): állandó munkatérfogatú szivattyú és motor mellett a motorra jutó
+        \(q_m\)-et egy állítható fojtás (\ref{sec:t10}.\ tétel) osztja el -- egyszerű, olcsó, de
+        \emph{veszteséges}. Ennek két alapesete a \textbf{mellékáramkörű} és a \textbf{főáramkörű} kapcsolás.
+\end{itemize}
+Mindhárom kapcsolásban: \(V_{sz},n_{sz},q_{sz}\) = \textbf{állandó}, \(V_m\) = állandó, míg \(q_m\), \(n_m=q_m/V_m\)
+és \(M_m\) \textbf{változó}. Jelölések: \(q_{ny}\), \(p_{ny}\) -- a nyomáshatárolón, \(q_f\), \(p_f\) -- a
+fojtáson átfolyó áram ill.\ eső nyomás.
+
+% ---------------------------------------------------------------------
+\subsection{Mellékáramkörű (párhuzamos) elrendezés}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.5\textwidth}\centering
+\includegraphics[width=\linewidth]{img/d246_mellek.png}\\
+{\footnotesize Mellékáramkörű fojtás (dia 246)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\begin{fontos}[Egyenletek (dia 246)]
+\[ q_{sz}=q_f+q_m,\qquad q_{ny}=0 \]
+\[ p_{sz}=p_{ny}=p_f=p_m \]
+\end{fontos}
+\end{minipage}
+
+\smallskip
+A fojtás a motorral \textbf{párhuzamosan}, a szivattyú nyomóága és a tartály közé van kötve: a szivattyú
+áramának egy részét (\(q_f\)) \emph{elvezeti} a tartályba, a motor a maradékot kapja:
+\(n_m=(q_{sz}-q_f)/V_m\). Nyitottabb fojtás \(\to\) több elfolyó áram \(\to\) lassabb motor.
+\begin{itemize}[itemsep=1pt]
+  \item Minden pont \textbf{ugyanazon a nyomáson} van, ezt a \textbf{terhelés} határozza meg (\(p_{sz}=p_m\)): a
+        szivattyú csak akkora nyomást állít elő, amekkora kell \(\to\) \textbf{jó hatásfok}.
+  \item A nyomáshatároló normál üzemben \textbf{zárt} (\(q_{ny}=0\)), csak \emph{biztonsági szelep}.
+  \item Hátrány: \(q_f\) a terhelési nyomástól függ (\(p_f=p_m\)); nagyobb terhelés \(\to\) több folyik el a
+        fojtáson \(\to\) a motor jobban lassul: \textbf{erősen terhelésfüggő}, kis fordulatszámon pontatlan
+        sebességállítás; húzó terhelést nem tud fékezni.\sajatjel{}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Főáramkörű (soros) elrendezések}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.44\textwidth}\centering\includegraphics[width=\linewidth]{img/d247_befoly.png}
+\caption{befolyóági (primer) -- fojtás a motor előtt}\end{subfigure}\hfill
+\begin{subfigure}[b]{0.44\textwidth}\centering\includegraphics[width=\linewidth]{img/d248_kifoly.png}
+\caption{kifolyóági (szekunder) -- fojtás a motor után}\end{subfigure}
+\caption{Soros (főáramkörű) fojtásos áttételváltoztatás (dia 247--248).}
+\label{fig:t11_fo}
+\end{figure}
+\begin{fontos}[Egyenletek (dia 247--248) -- mindkét esetre]
+\[ q_{sz}=q_{ny}+q_m,\qquad q_m=q_f,\qquad p_{sz}=p_{ny}=p_f+p_m \]
+\end{fontos}
+A fojtás a motorral \textbf{sorosan}, a főáramkörben van: a motoron \emph{ugyanaz} az áram folyik át, mint a
+fojtáson (\(q_m=q_f\)). A szivattyú fölös árama (\(q_{ny}=q_{sz}-q_m\)) a \textbf{folyamatosan nyitott
+nyomáshatárolón} át a tartályba folyik, ezért a szivattyú mindig a beállított \(p_{ny}\) nyomáson dolgozik
+(\ref{sec:t10}.\ tétel); ez oszlik meg a fojtás és a motor között. A motorsebesség
+\(n_m=q_f/V_m\), ahol \(q_f\) a fojtáson eső \(p_f=p_{ny}-p_m\)-től függ.
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Befolyóági (primer)}: a fojtás a motor \emph{elé} kerül. A fojtáson felmelegedett olaj a
+        motorba jut; húzó (negatív) terhelésnél a motor kifolyóága nyomásmentes, ezért a terhelés
+        ,,elhúzhatja'' (nincs ellentartás).\sajatjel{}
+  \item \textbf{Kifolyóági (szekunder)}: a fojtás a motor \emph{után}, a visszafolyó ágban van. A motor
+        mindkét oldala nyomás alatt áll (\textbf{ellentartás}) \(\to\) egyenletesebb, húzó terhelésnél is
+        stabil mozgás; a felmelegedett olaj közvetlenül a tartályba megy. Hátrány: a motor (különösen
+        differenciálhengernél a rúdoldal) nagyobb nyomást kaphat, nagyobb a súrlódás.\sajatjel{}
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Összehasonlítás}
+% ---------------------------------------------------------------------
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+ & \textbf{Mellékáramkörű (párhuzamos)} & \textbf{Főáramkörű (soros, be- / kifolyóági)}\\ \midrule
+fojtás helye & motorral párhuzamosan, a tartály felé & motorral sorosan (előtte / utána)\\
+áramok & \(q_{sz}=q_f+q_m\), \(q_{ny}=0\) & \(q_{sz}=q_{ny}+q_m\), \(q_m=q_f\)\\
+nyomás & \(p_{sz}=p_m\) (terhelés szabja meg) & \(p_{sz}=p_{ny}=p_f+p_m\) (mindig maximális)\\
+nyomáshatároló & biztonsági szelep (zárt) & folyamatosan nyit, nyomást tart\\
+hatásfok\sajatjel{} & jobb: \(\eta=\dfrac{p_mq_m}{p_mq_{sz}}=\dfrac{q_m}{q_{sz}}\) &
+rosszabb: \(\eta=\dfrac{p_mq_m}{p_{ny}q_{sz}}\) (veszteség \(p_{ny}q_{ny}+p_fq_m\) \(\to\) hő)\\
+sebességtartás & erősen terhelésfüggő & pontosabb (kifolyóági: ellentartás is)\\ \bottomrule
+\end{tabularx}
+\end{center}
+\begin{megj}[Terhelésfüggetlen sebesség]
+Mivel \(q_f\) mindhárom esetben a fojtáson eső nyomáskülönbségtől függ, a sebesség terheléssel változik.
+Ha a fojtót \textbf{kétutas áramlásállandósítóra} cseréljük (dia 243--244, \ref{sec:t10}.\ tétel), amely a
+mérőfojtáson állandó \(\Delta p\)-t tart, \(q_m\) és így \(n_m\) a terheléstől független lesz.
+\end{megj}
+
+\forras{dia 226--227 (rotációs áttétel), 243--248 (áramlásállandósító, áttételváltoztatás munkatérfogattal és
+fojtással: párhuzamos, soros befolyóági és kifolyóági elrendezés).}

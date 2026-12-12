@@ -1,0 +1,144 @@
+% =====================================================================
+%  6. TÉTEL – Alapjelkompenzáció: állapot-visszacsatolástól FÜGGŐ
+% =====================================================================
+\clearpage
+\section{Állapot-visszacsatolás alapjelkompenzációval -- visszacsatolástól függő alapjelkompenzáció}
+\label{sec:t6}
+\markboth{6.\ Visszacsatolástól függő alapjelkompenzáció}{}
+
+\begin{tetelszoveg}
+\textbf{6.} Folytonos idejű, lineáris, időinvariáns (LTI) rendszerek esetén ismertesse az alapjelkompenzációval kiegészített
+állapot-visszacsatolás tervezésének lépéseit! Vezesse le az állapot-visszacsatolástól függő alapjelkompenzáció meghatározására
+szolgáló összefüggéseket!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Kiindulás: \(u=\tilde r-\mat K\vec x\), \(\tilde{\mat A}=\mat A-\mat B\mat K\); a pólusok jók, de \(y(\infty)\ne r_0\). (2 perc)
+  \item Az állapotegyenlet megoldása, \textbf{állandósult állapot}: \(y(\infty)=-\mat C\tilde{\mat A}^{-1}\mat B\tilde r_0\). (4 perc)
+  \item \textbf{Tervezés lépései}: irányíthatóság, pólusok, \(\mat K\), alapjelkompenzáció. (3 perc)
+  \item \textbf{Levezetés}: \(\tilde r=\mat K_rr\Rightarrow\mat K_r=-\bigl(\mat C(\mat A-\mat B\mat K)^{-1}\mat B\bigr)^{-1}\); miért ,,függő''; példa. (6 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A probléma: maradó hiba állapot-visszacsatolásnál}
+% ---------------------------------------------------------------------
+Állapot-visszacsatolásnál (\ref{sec:t5}.\ tétel) \(u=\tilde r-\mat K\vec x\Rightarrow\xd=\tilde{\mat A}\vec x+\mat B\tilde r\), \(\tilde{\mat A}=\mat A-\mat B\mat K\).
+A \(\mat K\) csak a \textbf{pólusokat} (dinamikát) írja elő, az \textbf{állandósult értékről} nem mond semmit: \(\tilde r=r\) mellett
+általában \(y(\infty)\ne r_0\), maradó hiba lesz (EA9 4.\ o.).
+\textbf{Cél}: konstans \(r(t)=r_0\varepsilon(t)\) alapjelre \(y(\infty)=r_0\) legyen (zh2 dia 20.).
+
+% ---------------------------------------------------------------------
+\subsection{Az állapotegyenlet megoldása és az állandósult állapot}
+% ---------------------------------------------------------------------
+Az \(\xd=\mat A\vec x+\mat Bu\) egyenletet balról \(e^{-\mat At}\)-vel szorozzuk, így a bal oldal teljes derivált lesz:
+\[
+e^{-\mat At}\xd-e^{-\mat At}\mat A\vec x=\frac{\dd}{\dd t}\bigl(e^{-\mat At}\vec x(t)\bigr)=e^{-\mat At}\mat Bu(t).
+\]
+\(0\)-tól \(t\)-ig integrálva \(e^{-\mat At}\vec x(t)-\vec x(0)=\int_0^te^{-\mat A\tau}\mat Bu(\tau)\,\dd\tau\), majd \(e^{\mat At}\)-vel szorozva:
+\begin{fontos}[Az állapotegyenlet megoldása (zh2 dia 18.)]
+\[
+\vec x(t)=\underbrace{e^{\mat At}\vec x(0)}_{\text{homogén (kezdeti feltétel)}}+\underbrace{\int_0^te^{\mat A(t-\tau)}\mat Bu(\tau)\,\dd\tau}_{\text{partikuláris (gerjesztés)}},
+\qquad e^{\mat At}=\Lap^{-1}\bigl\{(s\mat I-\mat A)^{-1}\bigr\}.
+\]
+\end{fontos}
+A szabályozott rendszerre ugyanez \(\tilde{\mat A}\)-val és \(\tilde r\)-rel igaz. \textbf{Konstans} \(\tilde r_0\) mellett \(\mat B\tilde r_0\) kiemelhető az integrálból, és
+\(\int_0^te^{-\tilde{\mat A}\tau}\dd\tau=\bigl(\mat I-e^{-\tilde{\mat A}t}\bigr)\tilde{\mat A}^{-1}\) (\(\tilde{\mat A}\) a saját mátrix exponensével felcserélhető, EA9 3.\ o.), tehát
+\[
+\vec x(t)=e^{\tilde{\mat A}t}\vec x_0+e^{\tilde{\mat A}t}\bigl(\mat I-e^{-\tilde{\mat A}t}\bigr)\tilde{\mat A}^{-1}\mat B\tilde r_0
+=e^{\tilde{\mat A}t}\vec x_0+\bigl(e^{\tilde{\mat A}t}-\mat I\bigr)\tilde{\mat A}^{-1}\mat B\tilde r_0 .
+\]
+\begin{fontos}[Állandósult állapot (zh2 dia 19.)]
+Ha \(\tilde{\mat A}\) stabilis, \(e^{\tilde{\mat A}t}\to\mat0\), így
+\[
+\vec x(\infty)=-\tilde{\mat A}^{-1}\mat B\tilde r_0,\qquad y(\infty)=\boxed{-\mat C\tilde{\mat A}^{-1}\mat B\,\tilde r_0}.
+\]
+Általában \(-\mat C\tilde{\mat A}^{-1}\mat B\ne\mat I\Rightarrow\) maradó hiba.
+\end{fontos}
+\noindent\textbf{Ugyanez rövidebben}\sajatjel: állandósult állapotban az állapotok nem változnak, \(\mat0=\tilde{\mat A}\vec x(\infty)+\mat B\tilde r_0\), amiből
+\(\vec x(\infty)\) azonnal kifejezhető. A végértéktétellel is ez jön ki: \(\Wcl(s)=\mat C(s\mat I-\tilde{\mat A})^{-1}\mat B\), tehát
+\(\Wcl(0)=-\mat C\tilde{\mat A}^{-1}\mat B\) a zárt kör \textbf{statikus erősítése}. Az alapjelkompenzáció ezt az erősítést állítja 1-re.
+
+% ---------------------------------------------------------------------
+\subsection{A tervezés lépései}
+% ---------------------------------------------------------------------
+\begin{fontos}[Alapjelkompenzációval kiegészített állapot-visszacsatolás (EA9; GY10)]
+\begin{enumerate}[leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \textbf{Irányíthatóság}: \(\rank\Mc=n\) (SISO: \(\det\Mc\ne0\)).
+  \item \textbf{Pólusok} a minőségi jellemzőkből \(\to\tilde p(s)\).
+  \item \textbf{\(\mat K\)}: kanonikus alak és hasonlósági transzformáció (\(\mat K=\tilde{\mat K}\mat T\)) vagy Ackermann-formula (\ref{sec:t5}.\ tétel).
+  \item \textbf{Alapjelkompenzáció} az \(y(\infty)=r_0\) követelményből: visszacsatolástól \textbf{függő} \(\mat K_r\) (ez a tétel)
+        vagy \textbf{független} \(\mat K_{rx},\mat K_{ru}\) (\ref{sec:t7}.\ tétel).
+\end{enumerate}
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A visszacsatolástól függő alapjelkompenzáció levezetése}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[blk, fill=plotC!15] (kr) at (0,0) {$\mat K_r$};
+  \node[sumn] (s) at (1.6,0) {};
+  \node[blk, minimum width=26mm] (p) at (3.9,0) {$\xd=\mat A\vec x+\mat B u$};
+  \node[blk] (c) at (6.9,0) {$\mat C$};
+  \node[blk, fill=plotB!8] (k) at (3.9,-1.4) {$\mat K$};
+  \draw[sig] (-1.2,0) node[left]{$r$} -- (kr);
+  \draw[sig] (kr) -- node[above]{$\tilde r$} (s);
+  \draw[sig] (s) -- node[above]{$u$} (p);
+  \draw[sig] (p) -- node[above]{$\vec x$} (c);
+  \draw[sig] (c) -- (8.1,0) node[right]{$y$};
+  \draw[sig, plotB] (5.8,0) node[pnt, black]{} |- (k);
+  \draw[sig, plotB] (k) -| (s);
+  \node at (1.35,-0.42) {$-$};
+  \begin{scope}[on background layer]
+    \fill[plotA!7] (2.2,-2.25) rectangle (7.6,0.75);
+  \end{scope}
+  \node[slbl] at (4.9,-2.0) {szabályozott rendszer: $\tilde{\mat A}=\mat A-\mat B\mat K$};
+\end{tikzpicture}
+\caption{Visszacsatolástól függő alapjelkompenzáció (zh2 dia 20.): \(u=\mat K_rr-\mat K\vec x\).}
+\label{fig:t6_kr}
+\end{figure}
+\begin{fontos}[Levezetés (zh2 dia 20., EA9 4.\ o.)]
+Az alapjel elé statikus erősítést teszünk: \(\tilde r=\mat K_rr\), azaz \(u=\mat K_rr-\mat K\vec x\). Az állandósult állapot képletébe:
+\[
+y(\infty)=-\mat C\tilde{\mat A}^{-1}\mat B\,\mat K_r\,r_0\stackrel{!}{=}r_0
+\ \Rightarrow\ -\mat C\tilde{\mat A}^{-1}\mat B\,\mat K_r=\mat I
+\ \Rightarrow\ \boxed{\mat K_r=-\Bigl(\mat C(\mat A-\mat B\mat K)^{-1}\mat B\Bigr)^{-1}} .
+\]
+\textbf{Dimenziók}: \(\mat K_r\in\mathbb R^{m\times p}\); az inverzhez \(\mat C\tilde{\mat A}^{-1}\mat B\in\mathbb R^{p\times m}\) négyzetes kell legyen:
+\textbf{annyi bemenet, ahány kimenet} (\(m=p\), SISO-nál skalár).\\[1mm]
+\textbf{Miért ,,visszacsatolástól függő''?} A képletben \(\tilde{\mat A}=\mat A-\mat B\mat K\) szerepel, így \(\mat K_r\) az eredeti
+állapottérben számolt \(\mat K\)-tól függ: ha \(\mat K\)-t áttervezzük, \(\mat K_r\)-t is újra kell számolni.
+\end{fontos}
+
+\paragraph{Példa (GY10 1.).} \(\mat A=\begin{bmatrix}0&1\\-8&-6\end{bmatrix}\), \(\mat B=\begin{bmatrix}0\\1\end{bmatrix}\), \(\mat C=[1\ \ 1]\);
+előírt pólusok \(-1,-2\). \(\det\Mc=-1\ne0\); \(\tilde p(s)=s^2+3s+2\); az alak már kanonikus, így
+\(-2=-8-\tilde k_1\), \(-3=-6-\tilde k_2\Rightarrow\mat K=[-6\ \ -3]\) (lassítunk, ezért negatív).
+\[
+\tilde{\mat A}=\begin{bmatrix}0&1\\-2&-3\end{bmatrix},\quad \tilde{\mat A}^{-1}=\frac12\begin{bmatrix}-3&-1\\2&0\end{bmatrix},\quad
+\mat C\tilde{\mat A}^{-1}\mat B=[1\ \ 1]\,\frac12\begin{bmatrix}-1\\0\end{bmatrix}=-\frac12\ \Rightarrow\ \boxed{\mat K_r=2}.
+\]
+\noindent\begin{minipage}[c]{0.42\textwidth}
+\textbf{Ellenőrzés}\sajatjel: \(\Wcl(s)=\frac{s+1}{s^2+3s+2}=\frac{1}{s+2}\), \(\Wcl(0)=\frac12\) \checkmark.
+Kompenzáció nélkül tehát \(y(\infty)=0{,}5\), \(\mat K_r=2\)-vel \(y(\infty)=1\); a tranziens gyorsasága (a pólusok) nem változik.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.55\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.72\textwidth, height=3.3cm, xmin=0, xmax=4, ymin=0, ymax=1.15,
+  xlabel={$t$ [s]}, ylabel={$y(t)$}, grid=major, grid style={gray!25}, tick label style={font=\scriptsize},
+  xlabel style={yshift=2pt}, legend style={font=\scriptsize, at={(1.03,0.5)}, anchor=west}]
+  \addplot[plotA, thick, domain=0:4, samples=120] {0.5*(1-exp(-2*x))};
+  \addplot[plotB, thick, domain=0:4, samples=120] {1-exp(-2*x)};
+  \addplot[black, dashed, domain=0:4] {1};
+  \legend{{$\mat K_r=1$}, {$\mat K_r=2$}, {$r_0=1$}}
+\end{axis}
+\end{tikzpicture}
+\captionof{figure}{A példa egységugrás-válasza. (Saját ábra.)}
+\label{fig:t6_ugras}
+\end{minipage}
+
+\forras{zh2 diák 18--23.; EA9 1--4.\ o.; GY10 1--4.\ o.; Labor 5.}

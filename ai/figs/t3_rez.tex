@@ -1,0 +1,23 @@
+\begin{tikzpicture}[font=\small, node distance=4mm,
+  kl/.style={draw, rounded corners=2pt, inner sep=3pt, fill=bmeblue!6},
+  ax/.style={draw, rounded corners=2pt, inner sep=3pt, fill=fontosc!10},
+  sub/.style={font=\scriptsize, text=plotB}]
+  % 1. szint
+  \node[kl] (g)  at (0,0)     {$\neg\,\mathit{megeszi}(\mathit{Mir},\mathit{hal})$\quad $\neg$(4)};
+  \node[ax] (a2) at (7.2,0)   {$\neg\mathit{macska}(y)\vee\neg\mathit{szereti}(y,z)\vee\mathit{megeszi}(y,z)$\quad (2)};
+  \node[kl] (r1) at (3.2,-1.5) {$\neg\mathit{macska}(\mathit{Mir})\vee\neg\mathit{szereti}(\mathit{Mir},\mathit{hal})$};
+  \node[ax] (a3) at (9.0,-1.5) {$\mathit{macska}(\mathit{Mir})$\quad (3)};
+  \node[kl] (r2) at (5.6,-3.0) {$\neg\mathit{szereti}(\mathit{Mir},\mathit{hal})$};
+  \node[ax] (a1) at (0.6,-3.0) {$\neg\mathit{macska}(x)\vee\mathit{szereti}(x,\mathit{hal})$\quad (1)};
+  \node[kl] (r3) at (3.0,-4.5) {$\neg\mathit{macska}(\mathit{Mir})$};
+  \node[ax] (a3b) at (7.6,-4.5) {$\mathit{macska}(\mathit{Mir})$\quad (3)};
+  \node[draw, thick, fill=plotB!10, inner sep=3pt] (r4) at (5.3,-6.0) {$\square$ \ (üres klóz = ellentmondás)};
+  \draw[->] (g.south) -- (r1.north west);
+  \draw[->] (a2.south) -- (r1.north east) node[sub, midway, right=2pt] {$\Theta=\{y/\mathit{Mir},\,z/\mathit{hal}\}$};
+  \draw[->] (r1.south) -- (r2.north west);
+  \draw[->] (a3.south) -- (r2.north east) node[sub, midway, right=2pt] {$\Theta=\{\}$};
+  \draw[->] (a1.south) -- (r3.north west) node[sub, midway, left=2pt] {$\Theta=\{x/\mathit{Mir}\}$};
+  \draw[->] (r2.south) -- (r3.north east);
+  \draw[->] (r3.south) -- ($(r4.north)+(-1.2,0)$);
+  \draw[->] (a3b.south) -- ($(r4.north)+(1.2,0)$) node[sub, midway, right=2pt] {$\Theta=\{\}$};
+\end{tikzpicture}

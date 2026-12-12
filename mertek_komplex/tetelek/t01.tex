@@ -1,0 +1,267 @@
+% =====================================================================
+%  1. TÉTEL – Mérhető tér, mérték, mértéktér, Lebesgue- és Lebesgue–Stieltjes-mérték
+% =====================================================================
+\clearpage
+\section{Mérhető tér, mérték, Lebesgue- és Lebesgue--Stieltjes-mérték}
+\label{sec:t1}
+\markboth{1.\ Mérhető tér, mérték, Lebesgue-mérték}{}
+
+\begin{tetelszoveg}
+\textbf{1.} Definiálja a mérhető tér és a mérhető halmazok fogalmát! Mutassa be a legfontosabb
+tulajdonságokat, példákkal illusztrálva! Definiálja a mérték és a mértéktér fogalmát (példákkal!)
+Mutassa be a mértékek legfontosabb tulajdonságait! Mutassa be a Lebesgue mértéket tulajdonságaival
+együtt, adjon példát Lebesgue mérhető halmazra! Ismertesse a Lebesgue-Stieltjes mérték fogalmát és
+tulajdonságait!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció: a Jordan-mérték csak \emph{véges} additív, nem lehet minden halmazt mérni
+        \(\Rightarrow\) mérhető halmazok rendszere + \(\sigma\)-additivitás. (1 perc)
+  \item \(\sigma\)-algebra, mérhető tér, mérhető halmazok; tulajdonságok (\(\emptyset\), metszet, különbség)
+        rövid indoklással; példák (\(\Pow(X)\), \(X=\{a,b,c,d\}\), megszámlálható/ko-megszámlálható, Borel). (3 perc)
+  \item Mérték, mértéktér; véges, valószínűségi, \(\sigma\)-véges; példák: Dirac, számláló, hossz. (2 perc)
+  \item A mérték tulajdonságai (additív, monoton, kivonás, szubadditív, folytonos alulról/felülről)
+        + négyzetrácsos példa. (3 perc)
+  \item Lebesgue-mérték: külső mérték \(\to\) Carathéodory-mérhetőség \(\to\) teljes mértéktér; intervallum
+        mértéke = hossza, Borel \(\subset\Lc\), eltolás-invariancia, \(\lambda(g(A))=|a|\lambda(A)\),
+        megszámlálható halmaz nullmértékű; \textbf{példa: Cantor-halmaz} (\(\lambda=0\), kontinuum); Vitali nem mérhető. (4 perc)
+  \item Lebesgue--Stieltjes-mérték: \(g\) monoton növő, \(\nu_g=g(b)-g(a)\); az intervallumok mértéke
+        egyoldali határértékekkel; \(g(x)=x\Rightarrow\lambda\). (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Bevezetés: miért kell mértékelmélet?}
+% ---------------------------------------------------------------------
+\begin{itemize}[itemsep=1pt]
+  \item Nem lehet \(\R^d\) \emph{minden} részhalmazához értelmes ,,méretet'' rendelni: pl.\ \([0,1]\) és \([0,2]\)
+        pontjai bijekcióban állnak (\(x\mapsto2x\)), a \textbf{Banach--Tarski-paradoxon} szerint pedig az
+        egységgömb véges sok (5) darabra vágható, amelyekből forgatással és eltolással \emph{két} egységgömb
+        rakható össze. Ezért csak a ,,nem kóros'' halmazok egy osztályát mérjük: ezek a \textbf{mérhető halmazok}.
+  \item \textbf{Jordan-mérték}: a halmazt lefedő ill.\ benne fekvő \emph{véges sok} sokszög területének
+        infimuma és szupremuma; ha egyenlők, a halmaz Jordan-mérhető. Szoros kapcsolatban van a Riemann-integrállal,
+        de \textbf{csak véges sok} diszjunkt halmazra additív. A \textbf{Lebesgue-mérték} ezt terjeszti ki úgy,
+        hogy \emph{megszámlálhatóan végtelen} sok halmazra is additív legyen.
+  \item A mérték a \textbf{bővített valós számok} \(\Rb=\R\cup\{-\infty,\infty\}\) halmazába képez; itt pl.\
+        \(c+\infty=\infty\) (\(c>-\infty\)), \(c\cdot\infty=\infty\) (\(c>0\)), és megállapodás szerint
+        \(\boxed{0\cdot\infty=0}\); az \(\infty-\infty\) és \(\infty/\infty\) nem értelmezett.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Mérhető tér és mérhető halmazok}
+% ---------------------------------------------------------------------
+\begin{defi}[\(\sigma\)-algebra, mérhető tér]
+Legyen \(X\) egy halmaz. Az \(\A\subset\Pow(X)\) halmazrendszer \textbf{\(\sigma\)-algebra}, ha
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item \(X\in\A\),
+  \item ha \(A\in\A\), akkor \(\overline{A}=X\setminus A\in\A\) (komplementerre zárt),
+  \item ha \(A_i\in\A\) \((i\in\N)\), akkor \(\bigcup_{i=1}^\infty A_i\in\A\) (megszámlálható unióra zárt).
+\end{enumerate}
+Ekkor az \((X,\A)\) rendezett pár \textbf{mérhető tér}, \(\A\) elemei a \textbf{mérhető halmazok}.
+\end{defi}
+
+\begin{tet}[a mérhető halmazok tulajdonságai]
+Ha \((X,\A)\) mérhető tér, akkor
+(1) \(\emptyset\in\A\);\quad
+(2) \(A_i\in\A\) \((i\in I\subset\N)\) esetén \(\bigcup_{i\in I}A_i\in\A\) és \(\bigcap_{i\in I}A_i\in\A\)
+(véges és megszámlálható unió \emph{és metszet} is);\quad
+(3) \(A,B\in\A\Rightarrow A\setminus B\in\A\).
+\end{tet}
+\biz (1) \(\emptyset=\overline{X}\). (2) Véges \(I\)-nél a sorozatot \(\emptyset\)-okkal egészítjük ki; a metszet
+a De Morgan-azonosságból: \(\bigcap A_i=\overline{\bigcup\overline{A_i}}\). (3) \(A\setminus B=A\cap\overline{B}\).
+
+\paragraph{Példák \(\sigma\)-algebrára (EA1, 14.\ dia)}
+\begin{itemize}[itemsep=1pt]
+  \item \(X\) összes részhalmazának rendszere, \(\Pow(X)\) (a legbővebb); \(\{\emptyset,X\}\) (a legszűkebb)\sajatjel.
+  \item \(X=\{a,b,c,d\}\): \(\A=\{\emptyset,\{a,b\},\{c\},\{d\},\{c,d\},\{a,b,c\},\{a,b,d\},X\}\) -- ez az
+        \(\{a,b\},\{c\},\{d\}\) ,,atomokból'' összerakható összes halmaz; pl.\ \(\{a\}\) \emph{nem} mérhető benne.
+        (A dián \(\{c\},\{d\}\) zárójel nélkül szerepel.)
+  \item \(X=[0,1]\): \(\A=\{A\subset[0,1]: A \text{ megszámlálható vagy } A^c \text{ megszámlálható}\}\).
+  \item \textbf{Generált \(\sigma\)-algebra}: tetszőleges \(\mathcal{H}\subset\Pow(X)\)-hoz a \(\mathcal{H}\)-t tartalmazó
+        összes \(\sigma\)-algebra metszete is \(\sigma\)-algebra -- ez a \(\mathcal{H}\)-t tartalmazó
+        \emph{legszűkebb}. Pl.\ \(\R^d\) nyílt halmazai által generált \(\sigma\)-algebra a \textbf{Borel-féle
+        \(\sigma\)-algebra} \(\B\), elemei a \textbf{Borel-halmazok}. (A nyílt halmazok rendszere maga
+        \emph{nem} \(\sigma\)-algebra, mert pl.\ a komplementerre nem zárt.)
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Mérték és mértéktér}
+% ---------------------------------------------------------------------
+\begin{defi}[mérték, mértéktér]
+A \(\mu:\A\to[0,\infty]\) függvény \textbf{mérték} az \((X,\A)\) mérhető téren, ha
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item \(\mu(\emptyset)=0\),
+  \item \textbf{\(\sigma\)-additív}: \(\displaystyle\mu\Bigl(\bigcup_{i=1}^\infty A_i\Bigr)=\sum_{i=1}^\infty\mu(A_i)\)
+        minden \emph{páronként diszjunkt} \(A_i\in\A\) \((i\in\N)\) rendszerre.
+\end{enumerate}
+Ekkor \((X,\A,\mu)\) a \textbf{mértéktér}, \(\mu(A)\) az \(A\) mértéke, \(\A\) elemei a \(\mu\)-mérhető halmazok.
+\end{defi}
+\begin{itemize}[itemsep=1pt]
+  \item \(\mu\) értéke lehet \(\infty\) is. \(\mu(X)<\infty\): \textbf{véges} mérték; \(\mu(X)=1\):
+        \textbf{valószínűségi mérték} (valószínűségi mező).
+  \item \(\mu\) \textbf{\(\sigma\)-véges}, ha \(X\) előáll megszámlálhatóan sok \emph{véges mértékű} (diszjunkt) halmaz uniójaként.
+\end{itemize}
+
+\paragraph{Példák mértékre (EA1, 16.\ dia)}
+\begin{itemize}[itemsep=1pt]
+  \item \textbf{Dirac-mérték} az \(x\in X\) pontra koncentrálva, \(\A=\Pow(X)\):
+        \(\delta_x(A)=1\), ha \(x\in A\), és \(0\), ha \(x\notin A\).
+  \item \textbf{Számláló mérték}: \(\mu(A)=\) az \(A\) elemeinek száma (\(\infty\), ha végtelen), \(\A=\Pow(X)\).
+        A dia szerint nem \(\sigma\)-véges: egy megszámlálható felbontásban kell végtelen elemszámú (tehát
+        végtelen mértékű) halmaznak lennie -- ez akkor igaz, ha \(X\) \emph{megszámlálhatatlan} (pl.\ \(\R\));
+        \(X=\N\)-en a számláló mérték \(\sigma\)-véges (\(\N=\bigcup\{n\}\))\sajatjel.
+  \item \textbf{Hosszmérték} \(\R\)-en: \(\sigma\)-véges, mert
+        \(\R=\dots\cup[-2,-1)\cup[-1,0)\cup[0,1)\cup\dots\), minden tag hossza 1.
+\end{itemize}
+
+\begin{tet}[a mérték tulajdonságai]
+Legyen \((X,\A,\mu)\) mértéktér. Ekkor
+\begin{enumerate}[nosep,label=(\arabic*)]
+  \item \textbf{additivitás}: diszjunkt \(A_i\in\A\) \((i\in I\subset\N)\) esetén
+        \(\mu(\bigcup_{i\in I}A_i)=\sum_{i\in I}\mu(A_i)\) (véges \(I\)-re is);
+  \item \textbf{monotonitás}: \(A\subset B\Rightarrow\mu(A)\le\mu(B)\);
+  \item ha \(A\subset B\) és \(\mu(A)<\infty\), akkor \(\mu(B\setminus A)=\mu(B)-\mu(A)\);
+  \item \textbf{szubadditivitás}: \(\mu(\bigcup_{i\in I}A_i)\le\sum_{i\in I}\mu(A_i)\) (tetszőleges, nem
+        feltétlenül diszjunkt \(A_i\)-kre);
+  \item \textbf{folytonosság alulról}: \(A_1\subset A_2\subset\dots\Rightarrow
+        \mu(\bigcup_{i=1}^\infty A_i)=\lim_{n\to\infty}\mu(A_n)\);
+  \item \textbf{folytonosság felülről}: \(A_1\supset A_2\supset\dots\), \(\mu(A_i)<\infty\Rightarrow
+        \mu(\bigcap_{i=1}^\infty A_i)=\lim_{n\to\infty}\mu(A_n)\).
+\end{enumerate}
+\end{tet}
+\biz (az órai jegyzeted alapján)
+(1) \(A_i=\emptyset\) (\(i\notin I\)), és \(\sigma\)-additivitás.
+(2)--(3) \(B=(B\setminus A)\cup A\) diszjunkt \(\Rightarrow\mu(B)=\mu(B\setminus A)+\mu(A)\ge\mu(A)\); ha
+\(\mu(A)<\infty\), átrendezhető.
+(4) \emph{Diszjunktizálás}: \(B_1=A_1\), \(B_2=A_2\setminus A_1\), \(B_3=A_3\setminus(A_1\cup A_2)\),\,\dots; a \(B_i\)
+diszjunktak, \(B_i\subset A_i\), \(\bigcup B_i=\bigcup A_i\), így
+\(\mu(\bigcup A_i)=\sum\mu(B_i)\le\sum\mu(A_i)\).
+(5) \(B_1=A_1\), \(B_n=A_n\setminus A_{n-1}\) diszjunktak, \(\bigcup_{i=1}^nB_i=A_n\):
+\(\mu(\bigcup A_i)=\sum_{i=1}^\infty\mu(B_i)=\lim_n\sum_{i=1}^n\mu(B_i)=\lim_n\mu(A_n)\).
+(6) Komplementálással (5)-re vezethető \(A_1\)-en belül: \(A_1\setminus A_n\) növő sorozat, és (3) miatt kell a
+végesség. \sajatjel{} Ellenpélda a végesség nélkül: \(A_n=[n,\infty)\), \(\lambda(A_n)=\infty\), de
+\(\bigcap A_n=\emptyset\).
+
+\begin{megj}[A folytonosság szemléletesen (EA1, 19.\ dia) -- ,,monoton konvergencia'']
+Egy \(S\subset\R^2\) síkidom területét belülről négyzetrácsokkal közelítjük: \(A_1\): az \(S\)-ben fekvő
+1 oldalú, \(A_2\): \(\tfrac12\) oldalú, \(A_3\): \(\tfrac14\) oldalú négyzetek uniója stb. Ekkor
+\(A_1\subset A_2\subset\dots\), \(S=\bigcup A_i\) (nyílt \(S\)-re), így \(\lambda(S)=\lim_n\lambda(A_n)\): a terület a
+közelítő négyzetes alakzatok területének határértéke.
+\end{megj}
+
+% ---------------------------------------------------------------------
+\subsection{A Lebesgue-mérték}
+% ---------------------------------------------------------------------
+\paragraph{Konstrukció külső mértékkel (EA1 20--22., EA2 2--3.\ dia).}
+\begin{defi}[külső mérték]
+A \(\nu:\mathcal H\to[0,\infty]\) halmazfüggvény \textbf{szubadditív}, ha \(A\subset\bigcup_{i\in I}A_i\)
+(\(I\subset\N\)) esetén \(\nu(A)\le\sum_{i\in I}\nu(A_i)\). Egy szubadditív \(\mu^*:\Pow(X)\to[0,\infty]\)
+függvény az \(X\) \textbf{külső mértéke} (ebből \(\mu^*(\emptyset)=0\) és a monotonitás következik). Az \(A\subset X\)
+halmaz \textbf{\(\mu^*\)-mérhető} (Carathéodory), ha minden \(T\subset X\) ,,teszthalmazra''
+\[\mu^*(T)=\mu^*(T\cap A)+\mu^*(T\setminus A).\]
+\end{defi}
+\begin{tet}[a külső mérték által generált teljes mértéktér]
+Ha \(\A\) a \(\mu^*\)-mérhető halmazok rendszere és \(\mu=\mu^*|_{\A}\), akkor \((X,\A,\mu)\) \textbf{teljes}
+mértéktér (minden nullmértékű halmaz minden részhalmaza mérhető).
+\end{tet}
+\textbf{Külső mérték készítése:} tetszőleges \(\nu\ge0\) halmazfüggvényből: egy \(B\) halmazt fedjünk le
+megszámlálhatóan sok halmazzal, adjuk össze a fedő halmazok \(\nu\)-értékeit, és vegyük az összes lehetséges
+fedésre ezek \textbf{infimumát}: \(\mu^*(B)=\inf\{\sum_i\nu(H_i): B\subset\bigcup_iH_i\}\). (Síkon: sokszögek
+területével -- majdnem a Jordan-mérték, de \emph{megszámlálhatóan} sok sokszöggel és nem csak korlátos \(B\)-re.)
+\(\mu^*=\nu\) (a kiinduló halmazokon) pontosan akkor, ha \(\nu\) szubadditív.
+
+\begin{defi}[Lebesgue-mérték]
+\(\nu\) rendelje \(\R\) minden korlátos intervallumához a hosszát, \(|b-a|\)-t. A hozzá tartozó külső mérték
+\(\lambda^*\), az általa generált teljes mértéktér \((\R,\Lc,\lambda)\) a \textbf{Lebesgue-mértéktér}, \(\Lc\) elemei a
+\textbf{Lebesgue-mérhető halmazok}, \(\lambda\) a \textbf{Lebesgue-mérték}.
+\end{defi}
+
+\begin{fontos}[A Lebesgue-mérték tulajdonságai (EA2, 4--5.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \(\R\) korlátos intervallumai mérhetők, mértékük a \textbf{hosszuk} (nyílt, zárt, félig nyílt egyaránt).
+  \item Minden nyílt és zárt halmaz, és ezek megszámlálható uniói/metszetei is mérhetők \(\Rightarrow\)
+        \textbf{minden Borel-halmaz Lebesgue-mérhető}, de nem minden Lebesgue-mérhető halmaz Borel
+        (\(\B\subsetneq\Lc\)); és \textbf{van nem mérhető} halmaz is (Vitali).
+  \item \(g(x)=ax+b\) esetén \(\boxed{\lambda(g(A))=|a|\,\lambda(A)}\), és \(A\) mérhető \(\Rightarrow g(A)\) is
+        mérhető. Speciálisan (\(a=1\)) \textbf{eltolás-invariáns}.
+  \item Egyelemű halmaz: \(\lambda(\{x\})=\lambda([x,x])=0\) \(\Rightarrow\) \(\sigma\)-additivitás miatt
+        \textbf{minden megszámlálható halmaz nullmértékű}, pl.\ \(\lambda(\Q)=0\).
+  \item Teljes és \(\sigma\)-véges mérték (a konstrukcióból, ill.\ \(\R=\bigcup[n,n+1)\)).
+\end{itemize}
+\end{fontos}
+
+\begin{pelda}[Lebesgue-mérhető halmaz: a Cantor-féle triadikus halmaz]
+Van-e \emph{kontinuum} számosságú nullmértékű halmaz? \(C_0=[0,1]\); \(C_1=C_0\setminus(\tfrac13,\tfrac23)\);
+\(C_2=C_1\setminus(\tfrac19,\tfrac29)\setminus(\tfrac79,\tfrac89)\); és így tovább, minden lépésben minden megmaradt
+intervallum középső harmadát (nyílt) elhagyjuk. A Cantor-halmaz: \(C=\bigcap_{n=1}^\infty C_n\).
+
+\begin{center}\resizebox{0.62\linewidth}{!}{\input{figs/t1_cantor.tex}}\end{center}
+
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Mérhető}: \(C_n\) \(2^n\) db zárt intervallum uniója (Borel), \(C\) ezek megszámlálható metszete.
+  \item \textbf{Mértéke 0}: \(C_n\) \(2^n\) db \(3^{-n}\) hosszú intervallumból áll, \(\lambda(C_n)=(\tfrac23)^n\).
+        Mivel \(C\subset C_n\) minden \(n\)-re, monotonitás miatt \(\lambda(C)\le(\tfrac23)^n\to0\), tehát
+        \(\boxed{\lambda(C)=0}\). (Ugyanez a kivett részekből: \(\sum_{n\ge1}2^{n-1}/3^n=\tfrac13\cdot\frac{1}{1-2/3}=1\).)
+  \item \textbf{Kontinuum számosságú}\sajatjel: \(C\) pontjai pontosan azok, amelyeknek van csak 0 és 2 jegyből álló
+        hármas számrendszerbeli alakja; a 2-esek 1-esre cserélésével ez \([0,1]\) kettes számrendszerbeli
+        alakjaira képez szürjektíven \(\Rightarrow|C|=|[0,1]|\).
+\end{itemize}
+Tehát a nullmértékű halmazok nem feltétlenül ,,kicsik'' számosság szerint.
+\end{pelda}
+
+\begin{defi}[Vitali-féle halmaz]
+\([-1,1]\)-ben soroljunk egy osztályba két számot, ha különbségük racionális (\(x-y\in\Q\)). A \(V\) halmaz minden
+osztályból \textbf{pontosan egy} elemet tartalmazzon. \(V\) \textbf{nem Lebesgue-mérhető.}
+\end{defi}
+\begin{sajat}[miért nem mérhető -- ötlet]
+A \(V+q\) (\(q\in\Q\cap[-2,2]\)) eltoltak páronként diszjunktak, uniójuk \([-1,1]\)-et tartalmazza és \([-3,3]\)-ban
+van. Ha \(V\) mérhető lenne, az eltolás-invariancia és a \(\sigma\)-additivitás miatt
+\(2\le\sum_q\lambda(V)\le6\) -- de ez a végtelen összeg \(\lambda(V)=0\) esetén 0, \(\lambda(V)>0\) esetén \(\infty\). Ellentmondás.
+\end{sajat}
+
+% ---------------------------------------------------------------------
+\subsection{A Lebesgue--Stieltjes-mérték}
+% ---------------------------------------------------------------------
+\begin{defi}[Lebesgue--Stieltjes-mérték]
+Legyen \(g:\R\to\R\) \textbf{monoton növő} függvény. Tekintsük azokat az intervallumokat, amelyek \(a,b\)
+végpontjai \(g\) folytonossági pontjai, és legyen \(\nu_g\) az a halmazfüggvény, amely egy ilyen intervallumhoz a
+\(g(b)-g(a)\) számot rendeli. A \(\nu_g\)-hez tartozó külső mérték \(\lambda_g\) a \(g\)-hez tartozó
+\textbf{Lebesgue--Stieltjes külső mérték}, ennek megszorítása a \(\lambda_g\)-mérhető halmazok \(\Lc_g\)
+osztályára a \textbf{Lebesgue--Stieltjes-mérték} (szintén \(\lambda_g\)).
+Speciálisan \(g(x)=x\) esetén visszakapjuk a Lebesgue-mértéket.
+\end{defi}
+
+\begin{figure}[H]
+\vspace{-4pt}
+\centering
+\resizebox{0.42\textwidth}{!}{\input{figs/t1_ls.tex}}
+\vspace{-4pt}
+\caption{A Lebesgue--Stieltjes-mérték: \(g\) ugrása az \(a\) pontban az \(\{a\}\) egypontú halmaz mértéke
+(\(\lambda_g(\{a\})=g(a+)-g(a-)\)), ezért számít, hogy a végpont benne van-e az intervallumban.\sajatjel}
+\label{fig:t1_ls}
+\end{figure}
+\vspace{-6pt}
+\begin{tet}[intervallumok \(\lambda_g\)-mértéke]
+\(a,b\in\R\) esetén az intervallumok \(\lambda_g\)-mérhetők, és
+\(\lambda_g(a,b)=g(b-)-g(a+)\), \(\lambda_g(a,b]=g(b+)-g(a+)\),
+\(\lambda_g[a,b)=g(b-)-g(a-)\), \(\lambda_g[a,b]=g(b+)-g(a-)\).
+\end{tet}
+
+\biz (dia) Legyen \(a_n\searrow a\), \(b_n\nearrow b\) úgy, hogy \(a_n,b_n\) \(g\) folytonossági pontjai (a monoton \(g\)-nek
+legfeljebb megszámlálhatóan sok szakadása van\sajatjel, így ilyenek választhatók). \((a_n,b_n)\) növő sorozat, uniója
+\((a,b)\), így a mérték alulról folytonossága miatt
+\(\lambda_g(a,b)=\lim_n\lambda_g(a_n,b_n)=\lim_n(g(b_n)-g(a_n))=g(b-)-g(a+)\). A többi hasonló.
+
+\enlargethispage{1.5\baselineskip}
+\begin{fontos}[A Lebesgue--Stieltjes-mérték tulajdonságai -- összefoglalva]
+\begin{itemize}[nosep,leftmargin=*]
+  \item Mérték (a külső mértékes konstrukció miatt teljes); korlátos intervallumon véges, ezért \(\sigma\)-véges.
+  \item Egy pont mértéke \(\lambda_g(\{a\})=g(a+)-g(a-)\): \(g\) \textbf{folytonossági pontjában 0}, ugráspontban
+        az ugrás nagysága\sajatjel. \(g\) folytonos \(\Rightarrow\) a négy intervallum mértéke egyaránt \(g(b)-g(a)\).
+  \item \(g(x)=x\): Lebesgue-mérték; \(g=\) egységugrás 0-ban: \(\lambda_g=\delta_0\) Dirac-mérték; \(g=F\)
+        eloszlásfüggvény: \(\lambda_F(a,b]=P(a<X\le b)\), az eloszlás\sajatjel.
+\end{itemize}
+\end{fontos}
+
+\forras{Mértékelmélet EA1 (3--22.\ dia), EA2 (2--10.\ dia); bizonyítás-vázlatok: saját órai jegyzet (13.\ o.; Cantor).}

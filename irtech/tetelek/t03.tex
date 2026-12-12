@@ -1,0 +1,163 @@
+% =====================================================================
+%  3. TÉTEL – Kanonikus kör: alapjel, zavarás, zaj hatása y, e, u-ra
+% =====================================================================
+\clearpage
+\section{Kanonikus kör: az alapjel, a zavarás és a zaj hatása a kimenetre, a hibára és a beavatkozó jelre}
+\label{sec:t3}
+\markboth{3.\ Kanonikus kör: alapjel, zavarás és zaj hatása}{}
+
+\begin{tetelszoveg}
+\textbf{3.} Ismertesse a kanonikus szabályozási kör elvi felépítését, mutassa be az alapjel, a zavarás és a zaj
+hatását, mint a rendszer bemenetei a kimenő jelre, a hibajelre és a beavatkozó jelre, mint a rendszer kimenetei!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item A kör felépítése; \textbf{bemenetek} (\(R,D_i,D_o,N\)) és \textbf{kimenetek} (\(Y,E,U\)): mit jelentenek,
+        miért ezeket nézzük. (2 perc)
+  \item \textbf{Levezetés}: \(Y\) a hatásvázlatból, majd \(E\) és \(U\); közös nevező \(1+\Wo\). (5 perc)
+  \item \(\Wv=1\), \(D_o=0\): mátrixos alak, \textbf{gang of four}. (2 perc)
+  \item Értelmezés bemenetenként: alapjel (\(e(\infty)\), \(u(0)\)), zavarás (\(\frac{\Wp}{1+\Wo}\), I tag),
+        zaj (\(-\Wcl\): a sávszélességen belüli zaj átjut); példák. (4 perc)
+  \item Konfliktus (\(S+T=1\)), összefoglaló táblázat. (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Felépítés, bemenetek és kimenetek}
+% ---------------------------------------------------------------------
+\(\Wc\) a \textbf{szabályozó}, \(\Wp\) a \textbf{szakasz} (a beavatkozó szervvel), \(\Wv\) az \textbf{érzékelő}.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small, inp/.style={sajatc, thick}, outp/.style={plotA, font=\small\bfseries}]
+  \node[sumn] (s1) at (0,0) {};
+  \node[blkc] (C) at (1.8,0) {$\Wc(s)$};
+  \node[sumn] (s2) at (3.6,0) {};
+  \node[blkc] (P) at (5.3,0) {$\Wp(s)$};
+  \node[sumn] (s3) at (7.0,0) {};
+  \coordinate (yp) at (7.9,0);
+  \node[blkc] (V) at (5.3,-1.8) {$\Wv(s)$};
+  \node[sumn] (s4) at (0,-1.8) {};
+  \draw[sig, inp] (-1.2,0) node[left]{$R(s)$} -- (s1);
+  \draw[sig] (s1) -- node[above, outp]{$E(s)$} (C);
+  \draw[sig] (C) -- node[above, outp]{$U(s)$} (s2);
+  \draw[sig] (s2) -- node[above]{$V(s)$} (P);
+  \draw[sig] (P) -- (s3);
+  \draw[sig] (s3) -- (9.0,0) node[right, outp]{$Y(s)$};
+  \fill (yp) circle (1.3pt);
+  \draw[sig, inp] (3.6,1.2) node[above]{$D_i(s)$} -- (s2);
+  \draw[sig, inp] (7.0,1.2) node[above]{$D_o(s)$} -- (s3);
+  \draw[sig] (yp) |- (V);
+  \draw[sig] (V) -- (s4);
+  \draw[sig, inp] (-1.2,-1.8) node[left]{$N(s)$} -- (s4);
+  \draw[sig] (s4) -- node[pos=0.8,left]{$-$} (s1);
+  \node[slbl, below=1mm of C] {szabályozó};
+  \node[slbl, below=1mm of P] {szakasz};
+  \node[slbl, below=1mm of V] {érzékelő};
+  \node[slbl, align=center, sajatc] at (4.6,0.95) {módosított\\bemenet};
+\end{tikzpicture}
+\caption{A kanonikus kör (EA1, zh1 diák 7.). \textcolor{sajatc}{Narancs}: bemenetek; \textcolor{plotA}{\textbf{kék}}: vizsgált kimenetek.}
+\label{fig:t3_kanon}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\textbf{Bemenetek (külső jelek)} & \textbf{Kimenetek (vizsgált jelek)}\\
+\(R\) alapjel \(\to\) \emph{alapjelkövetés} & \(Y\) szabályozott jellemző: teljesül-e a cél?\\
+\(D_i\) bemeneti zavarás (pl.\ terhelőnyomaték), \(D_o\) kimeneti zavarás (pl.\ kezdeti feltétel) \(\to\) \emph{zavarkompenzáció}
+ & \(E\) hibajel: van-e (maradó) hiba?\\
+\(N\) mérési zaj \(\to\) \emph{zajelnyomás} & \(U\) beavatkozó jel: mekkora kell, megvalósítható-e (telítés)?
+\end{tabular}
+\end{center}
+
+% ---------------------------------------------------------------------
+\subsection{Levezetés: a kimenetek a bemenetek függvényében}
+% ---------------------------------------------------------------------
+A rendszer lineáris, a bemenetek hatása \textbf{szuperponálható}. A hatásvázlatról:
+\(Y=D_o+\Wp(D_i+U)\), \(U=\Wc E\), \(E=R-(N+\Wv Y)\).
+\[
+Y=D_o+\Wp D_i+\Wp\Wc R-\Wp\Wc N-\Wp\Wc\Wv Y\ \Rightarrow\ (1+\Wo)\,Y=\Wp\Wc R+\Wp D_i+D_o-\Wp\Wc N .
+\]
+Ugyanígy \(E\)-re (az \(E=R-N-\Wv Y\) egyenletbe \(Y=D_o+\Wp D_i+\Wp\Wc E\)-t írva), majd \(U=\Wc E\)-re:
+\[
+E=R-N-\Wv D_o-\Wv\Wp D_i-\Wo E\ \Rightarrow\ (1+\Wo)\,E=R-N-\Wv D_o-\Wv\Wp D_i,\qquad U=\Wc E .
+\]
+\begin{fontos}[A három kimenet (\(\Wo=\Wc\Wp\Wv\))]
+\begin{align*}
+Y&=\frac{\Wc\Wp}{1+\Wo}R+\frac{\Wp}{1+\Wo}D_i+\frac{1}{1+\Wo}D_o-\frac{\Wc\Wp}{1+\Wo}N,\\
+E&=\frac{1}{1+\Wo}R-\frac{\Wv\Wp}{1+\Wo}D_i-\frac{\Wv}{1+\Wo}D_o-\frac{1}{1+\Wo}N,\\
+U&=\frac{\Wc}{1+\Wo}R-\frac{\Wc\Wv\Wp}{1+\Wo}D_i-\frac{\Wc\Wv}{1+\Wo}D_o-\frac{\Wc}{1+\Wo}N .
+\end{align*}
+Minden átvitel nevezője \textbf{ugyanaz}: \(1+\Wo\) (a stabilitás minden átvitelre közös).
+\end{fontos}
+Egy bemenet--kimenet pár gyorsan is felírható: előremenő ág \(W_1\), visszacsatoló ág \(W_2\) \(\Rightarrow\)
+\(W_e=\frac{W_1}{1+W_1W_2}\) (GY2 átrajzolási módszere).
+
+\paragraph{Egyszerűsítés: a ,,négyek csoportja''.} \(\Wv=1\), \(D_o\equiv0\), \(D_i:=D\):
+\begin{fontos}[Gang of four alak]
+\[
+\begin{bmatrix}Y\\E\\U\end{bmatrix}=\frac{1}{1+\Wo}
+\begin{bmatrix}\Wo&\Wp&-\Wo\\1&-\Wp&-1\\\Wc&-\Wo&-\Wc\end{bmatrix}
+\begin{bmatrix}R\\D\\N\end{bmatrix}
+\]
+Négy különböző átviteli függvény jellemzi a kört: \(\frac{\Wo}{1+\Wo}\), \(\frac{\Wp}{1+\Wo}\), \(\frac{\Wc}{1+\Wo}\), \(\frac{1}{1+\Wo}\).
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{Értelmezés bemenetenként}
+% ---------------------------------------------------------------------
+\paragraph{a) Alapjel -- alapjelkövetés.} \(\frac YR=\frac{\Wo}{1+\Wo}\approx1\), ha \(|\Wo|\gg1\).
+Ugrásra \(e(\infty)=\lim_{s\to0}\frac{r_0}{1+\Wo(s)}\): nulla, ha a hurokban integrátor van;
+\(u(0)=\lim_{s\to\infty}\frac{\Wc}{1+\Wo}r_0=\Wc(\infty)r_0\) (P-nél \(Pr_0\), ideális D-nél végtelen).\\
+\emph{Példa (GY2)}, \(\Wp=\frac1{2s+1}\), \(\Wc=5\): \(y(t)=\frac56(1-e^{-3t})\), \(e(\infty)=\frac16\), \(u(0)=5\).
+
+\paragraph{b) Zavarás -- zavarkompenzáció.} \(\frac YD=\frac{\Wp}{1+\Wo}\): a nyílt körhöz képest
+\(\frac1{1+\Wo}\)-szoros, tehát nagy hurokerősítés jó zavarelhárítást ad. \(\frac UD=-\frac{\Wo}{1+\Wo}\to-1\):
+a beavatkozó jel ,,ellennyomja'' a zavarást. Ugrásszerű zavarás maradó hatása akkor nulla, ha \(\Wc\)-ben integrátor van.\\
+\emph{Példa (GY2)}: \(\Wc=5\)-nél egységugrás zavarás \(y_D(\infty)=\frac16\) eltérést hagy; PI-vel (\(5+\frac4s\)) nullát
+(\ref{fig:t1_P_vs_PI}.\ ábra). Mérhető zavarás előrecsatolással is kompenzálható (Labor 3).
+
+\paragraph{c) Zaj -- zajelnyomás.} \(\frac YN=-\frac{\Wo}{1+\Wo}=-\Wcl\): a zaj \textbf{ugyanazzal az átvitellel}
+jut a kimenetre, mint az alapjel. A zárt kör \emph{sávszélességén belüli} zaj átjut, a nagyfrekvenciás zajt a kör
+elnyomja. \(\frac UN=-\frac{\Wc}{1+\Wo}\to-\Wc\) nagy frekvencián: erős (főleg D tagos) szabályozó a zajt
+felerősítve adja a beavatkozó szervre.\sajatjel{}\\
+\emph{Példa (Gyakorló feladat 2)}: \(\Wp=\frac1{1+2s}\), \(\Wc=5\), \(n=\sin\omega t\): \(W_{NY}=-\frac{5}{2s+6}\), az
+állandósult zajamplitúdó \(\frac{5}{2\sqrt{\omega^2+9}}\): \(\omega=10\): \(0{,}24\); \(\omega=100\): \(0{,}025\);
+\(\omega=1000\): \(0{,}0025\).
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.92\textwidth, height=5cm, xmin=0, xmax=3, ymin=-0.05, ymax=1.15,
+  xlabel={$t$ [s]}, ylabel={$y(t)$ [rad/s]}, grid=major, grid style={gray!25},
+  legend style={font=\scriptsize, at={(0.98,0.03)}, anchor=south east}, legend columns=3]
+  \addplot[plotA, thin, domain=0:3, samples=500]
+     {5/6 - 695/654*exp(-3*x) + 25/109*cos(deg(10*x)) - 15/218*sin(deg(10*x))};
+  \addplot[plotB, thin, domain=0:3, samples=1500]
+     {5/6 - 51545/60054*exp(-3*x) + 250/10009*cos(deg(100*x)) - 15/20018*sin(deg(100*x))};
+  \addplot[black, thick, dashed, domain=0:3, samples=100] {5/6*(1-exp(-3*x))};
+  \legend{$\omega=10$ rad/s, $\omega=100$ rad/s, zajmentes}
+\end{axis}
+\end{tikzpicture}
+\caption{A zaj hatása a kimenetre (Gyakorló feladat 2): a zárt kör sávszélessége \(\approx3\) rad/s, így a
+10 rad/s-os zaj jól látszik, a 100 rad/s-os alig.}
+\label{fig:t3_zaj}
+\end{figure}
+
+\paragraph{d) Konfliktus.}\sajatjel{} \(S=\frac1{1+\Wo}\) és \(T=\frac{\Wo}{1+\Wo}\) mellett \(\boxed{S+T=1}\).
+Követéshez és zavarelhárításhoz \(|S|\) kicsi (\(|\Wo|\gg1\)), zajelnyomáshoz \(|T|\) kicsi (\(|\Wo|\ll1\)) kell --
+ugyanazon a frekvencián nem lehet mindkettő. Megoldás: \textbf{frekvenciabeli szétválasztás} (alapjel, zavarás
+kisfrekvenciás, zaj nagyfrekvenciás); a váltás az \(\omega_c\) környékén van.
+
+\paragraph{Összefoglaló táblázat} (\(\Wv=1\), \(D_o=0\)):
+\begin{center}
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}l|ccc|l@{}}
+\toprule
+bemenet \(\downarrow\) / kimenet \(\to\) & \(Y\) & \(E\) & \(U\) & cél \\ \midrule
+\(R\) alapjel & \(\dfrac{\Wo}{1+\Wo}\) & \(\dfrac{1}{1+\Wo}\) & \(\dfrac{\Wc}{1+\Wo}\) & \(Y\approx R\), \(e(\infty)=0\), \(u(0)\) korlátos\\
+\(D\) bemeneti zavarás & \(\dfrac{\Wp}{1+\Wo}\) & \(-\dfrac{\Wp}{1+\Wo}\) & \(-\dfrac{\Wo}{1+\Wo}\) & hatása kicsi / tűnjön el\\
+\(N\) zaj & \(-\dfrac{\Wo}{1+\Wo}\) & \(-\dfrac{1}{1+\Wo}\) & \(-\dfrac{\Wc}{1+\Wo}\) & ne jusson a kimenetre\\ \bottomrule
+\end{tabular}
+\end{center}
+\forras{EA1 5--9.\ o.; zh1 diák 6--12.; GY2; Gyakorló feladat 2; Labor 3.}

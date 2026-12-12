@@ -1,0 +1,55 @@
+% =====================================================================
+%  Közös stílusok: a fődokumentum ÉS az egyedi ábra-tesztek is ezt használják
+% =====================================================================
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+  decorations.pathreplacing,fit,backgrounds,babel,patterns,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\pgfplotsset{/pgf/number format/use comma}
+
+% ---------- Színek (mint az irtech / gépauto jegyzetben) ----------
+\definecolor{bmeblue}{RGB}{0,62,120}
+\definecolor{tealc}{RGB}{0,128,128}
+\definecolor{sajatc}{RGB}{205,95,0}
+\definecolor{fontosc}{RGB}{0,120,60}
+\definecolor{megjc}{RGB}{110,110,110}
+\definecolor{plotA}{RGB}{0,90,181}
+\definecolor{plotB}{RGB}{220,50,32}
+\definecolor{plotC}{RGB}{0,150,70}
+\definecolor{plotD}{RGB}{160,80,200}
+
+% ---------- Jelölések (az előadás jelöléseit követve) ----------
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Dsz}{D^2}                       % szórásnégyzet D^2(X)
+\newcommand{\cov}{\operatorname{cov}}
+\newcommand{\corr}{\operatorname{corr}}
+\newcommand{\Xbar}{\overline{X}}
+\newcommand{\Ybar}{\overline{Y}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Ind}{\mathbb{I}}               % indikátor
+\newcommand{\sn}{s_n^{*}}                    % korrigált tapasztalati szórás
+\newcommand{\eloszl}{\sim}
+\newcommand{\nem}[1]{\overline{#1}}
+
+% ---------- TikZ / pgfplots stílusok ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  blk/.style={draw, thick, rectangle, minimum height=7mm, minimum width=12mm,
+              align=center, fill=white, rounded corners=2pt},
+  pnt/.style={circle, fill, inner sep=1.1pt},
+  lbl/.style={font=\small},
+  slbl/.style={font=\scriptsize},
+}
+\pgfplotsset{
+  vsz/.style={axis lines=left, width=7cm, height=4.6cm, tick label style={font=\scriptsize},
+    label style={font=\small}, legend style={font=\scriptsize, draw=none, fill=white}, samples=150, clip=false},
+}
+% Kivágott dia-kép keretben: \dia[szélesség]{fájl}
+\newcommand{\dia}[2][0.45\textwidth]{\fbox{\includegraphics[width=#1]{#2}}}

@@ -1,0 +1,165 @@
+% =====================================================================
+%  3. TÉTEL – Mértékterek szorzata, többes integrál, mértékek deriváltja
+% =====================================================================
+\clearpage
+\section{Mértékterek szorzata, többes integrál, mértékek deriváltja}
+\label{sec:t3}
+\markboth{3.\ Szorzattér, többes integrál, Radon--Nikodym}{}
+
+\begin{tetelszoveg}
+\textbf{3.} Mértékterek szorzata, többes integrál, mértékek deriváltja.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Motiváció: téglalap területe = két intervallum hosszának szorzata \(\Rightarrow\) két mértékből szorzatmérték;
+        definíció külső mértékkel, \((\mu\otimes\nu)(A\times B)=\mu(A)\nu(B)\). (3 perc)
+  \item Kétszeres integrál definíciója; \textbf{Fubini-tétel}. (3 perc)
+  \item Speciális eset: szeletek mértékének integrálja (háromszög-ábra); szubgráf szorzatmértéke = integrál;
+        kockadobás-példa \(\to\) várható érték 3,5. (4 perc)
+  \item Mértékek deriváltja: Newton--Leibniz-analógia, \(\nu(A)=\int_Af\dd\mu\) mérték; abszolút folytonosság (példák);
+        \textbf{Radon--Nikodym-tétel}; sűrűségfüggvény, fizikai sűrűségek; láncszabály. (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Mértékterek szorzata}
+% ---------------------------------------------------------------------
+A Lebesgue-mérték az intervallumok hosszát terjeszti ki. Síkon hasonlóan a \textbf{téglalapok területét}
+terjesztjük ki teljes mértékké (kétdimenziós Lebesgue-mérték): a téglalap két intervallum (Lebesgue-mérhető
+halmaz) Descartes-szorzata, területe a két mérték szorzata. Térben: téglatest = téglalap \(\times\) szakasz \(\to\)
+térfogat. Általánosítva: két mértékből készítünk egy harmadikat.
+
+\begin{defi}[szorzattér, szorzatmérték]
+Legyenek \((X,\A,\mu)\) és \((Y,\B,\nu)\) mértékterek, és
+\[\varphi:\{A\times B: A\in\A,\ B\in\B\}\to[0,\infty],\qquad \varphi(A\times B):=\mu(A)\cdot\nu(B).\]
+A \(\varphi\)-hez tartozó külső mérték által generált teljes mértéktér \((X\times Y,\A\otimes\B,\mu\otimes\nu)\) a két
+mértéktér \textbf{szorzattere}, \(\mu\otimes\nu\) a \textbf{szorzatmérték} (\(\varphi\) kiterjesztése teljes mértékké).
+\end{defi}
+\begin{tet}
+\(A\in\A\), \(B\in\B\) esetén \(A\times B\in\A\otimes\B\) és \((\mu\otimes\nu)(A\times B)=\mu(A)\cdot\nu(B)\).
+\end{tet}
+Kettőnél több mértéktér szorzata rekurzióval készíthető. Pl.\ \(\lambda\otimes\lambda=\lambda_2\) (terület),
+\(\lambda_2\otimes\lambda=\lambda_3\) (térfogat)\sajatjel. (A \(0\cdot\infty=0\) konvenció itt kell: egy egyenes
+\(\{0\}\times\R\) területe \(0\cdot\infty=0\).)\sajatjel
+
+% ---------------------------------------------------------------------
+\subsection{Többes (kétszeres) integrál, Fubini-tétel}
+% ---------------------------------------------------------------------
+\begin{defi}[kétszeres integrál]
+Legyen \(f:X\times Y\to\Rb\). Tegyük fel, hogy \(\nu\)-m.m.\ \(y\in Y\) esetén a \(g_y(x):=f(x,y)\) ,,szelet''-függvénynek
+létezik a \(\mu\) szerinti integrálja, és a
+\[h(y)=\begin{cases}\int g_y\dd\mu, & \text{ha létezik},\\ 0, & \text{egyébként}\end{cases}\]
+függvénynek létezik a \(\nu\) szerinti integrálja. Ekkor \(f\)-nek létezik a
+\(\displaystyle\iint f\dd\mu\dd\nu:=\int h\dd\nu\) \textbf{kétszeres integrálja} (belül \(x\), kívül \(y\) szerint).
+Hasonlóan \(\iint f\dd\nu\dd\mu\).
+\end{defi}
+
+\begin{tet}[Fubini-tétel]
+Legyenek \((X,\A,\mu)\), \((Y,\B,\nu)\) \textbf{teljes} mértékterek, és \(f:X\times Y\to\Rb\) \textbf{egy \(\sigma\)-véges
+halmazon kívül eltűnik} (van \(H\in\A\otimes\B\) \(\sigma\)-véges halmaz, hogy \(f=0\) a \(\overline H\)-n). Ha
+\(f\)-nek létezik az integrálja \(\mu\otimes\nu\) szerint, akkor léteznek a kétszeres integráljai is, és
+\[\boxed{\int f\dd(\mu\otimes\nu)=\iint f\dd\mu\dd\nu=\iint f\dd\nu\dd\mu.}\]
+\end{tet}
+Azaz a szorzatmérték szerinti (,,többes'') integrál \textbf{visszavezethető egymás utáni egyváltozós integrálokra},
+és az integrálás \textbf{sorrendje felcserélhető}.
+\begin{sajat}
+A szokásos analízisbeli használat: \(\iint_{[0,1]\times[0,2]}xy\dd\lambda_2=\int_0^2\!\bigl(\int_0^1xy\dd x\bigr)\dd y
+=\int_0^2\tfrac y2\dd y=1\). A feltétel nem formalitás: ha \(\int f\dd(\mu\otimes\nu)\) nem létezik (pl.\ \(f^+\) és \(f^-\)
+integrálja is \(\infty\)), a két kétszeres integrál különbözhet. Nemnegatív \(f\)-re mindig felcserélhető (Tonelli).
+\end{sajat}
+
+\paragraph{Speciális eset: halmaz mértéke a szeletekből (Cavalieri-elv).}
+Legyenek \(\mu_1,\mu_2\) \(\sigma\)-véges mértékek, \(B\in\A_1\otimes\A_2\), és a \textbf{szeletek}
+\[B_x=\{y\in X_2:(x,y)\in B\},\qquad B_y=\{x\in X_1:(x,y)\in B\}.\]
+\begin{tet}
+Tetszőleges \(B\in\A_1\otimes\A_2\) halmazra
+\(\displaystyle(\mu_1\otimes\mu_2)(B)=\int_{X_1}\mu_2(B_x)\dd\mu_1=\int_{X_2}\mu_1(B_y)\dd\mu_2.\)
+\end{tet}
+\begin{figure}[H]
+\begin{minipage}[c]{0.50\textwidth}\centering
+\dia[0.97\linewidth]{img/ea4_06_szelet.png}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.46\textwidth}
+\caption{(EA4, 6--7.\ dia) A háromszög területe a \textcolor{plotA}{kék} (függőleges) szakaszok hosszának integrálja
+az összes \(x\) szerint, ami ugyanannyi, mint a \textcolor{plotB}{piros} (vízszintes) szakaszok hosszának integrálja
+az összes \(y\) szerint. \(B_x\) az \(x\)-nél vett függőleges szelet (az \(y\)-tengelyre vetítve), \(B_y\) az
+\(y\)-nál vett vízszintes szelet.}
+\label{fig:t3_szelet}
+\end{minipage}
+\end{figure}
+
+\paragraph{Szubgráf.} Legyen \((X_2,\A_2,\mu_2)=(\R_0^+,\B,\lambda)\), \(f:X_1\to[0,\infty)\) mérhető, és
+\(B_f=\{(x,y):x\in D_f,\ 0\le y<f(x)\}\) az \(f\) \textbf{szubgráfja} (,,görbe alatti terület''). Ekkor
+\((B_f)_x=[0,f(x))\), \((B_f)_y=\{x:f(x)>y\}\), és az előző tételből
+\[\boxed{(\mu_1\otimes\lambda)(B_f)=\int_{X_1}\lambda([0,f(x)))\dd\mu_1=\int_{X_1}f\dd\mu_1
+=\int_0^\infty\mu_1(\{x:f(x)>y\})\dd\lambda(y).}\]
+Az első egyenlőség: \textbf{a szubgráf szorzatmértéke éppen az integrál} (a ,,görbe alatti terület'' tetszőleges
+\(\mu_1\)-re). A harmadik alak az integrál definíciójának (értékkészlet-felosztás, 2.\ tétel) folytonos változata.
+
+\begin{pelda}[kockadobás (EA4, 9--11.\ dia)]
+\((\R^+,\B,\mu)\) és \((\R,\B,\lambda)\), ahol \(\mu(\{1\})=\dots=\mu(\{6\})=\tfrac16\), \(\mu(\R\setminus\{1,\dots,6\})=0\).
+Számítsuk ki \(\int_{\R^+}x\dd\mu\)-t, azaz az \(f(x)=x\) szubgráfjának szorzatmértékét!
+\begin{center}\input{figs/t3_kocka.tex}\end{center}
+Két részre bontjuk: az \(1,\dots,6\) feletti függőleges szakaszokra és a maradékra.
+\[(\mu\otimes\lambda)(\{k\}\times[0,k])=\mu(\{k\})\cdot\lambda([0,k])=\tfrac16\cdot k\quad(k=1,\dots,6),\]
+ezek összege \(\tfrac16(1+2+\dots+6)=3{,}5\). A maradék szubgráf-rész \(\int_{\R^+\setminus\{1,\dots,6\}}x\dd\mu=0\), mert
+\(\mu\) szerint nullmértékű halmazon integrálunk. Az eredmény \(\boxed{3{,}5}\) -- \emph{,,Mi ez?''}: a szabályos
+\textbf{kockadobás várható értéke}; \(\mu\) a dobott szám eloszlása, a várható érték az eloszlás szerinti integrál.
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{Mértékek deriváltja}
+% ---------------------------------------------------------------------
+\textbf{Motiváció}: a Newton--Leibniz-tétel szerint \(\int_a^bf(x)\dd x=F(b)-F(a)\), ahol \(F'=f\). Analógia: ha
+\(\mu\) és \(\nu\) mértékek ugyanazon a mérhető téren, és van olyan \(f\), hogy minden \(A\in\A\)-ra
+\(\int_Af\dd\mu=\nu(A)\), akkor \(f\)-et nevezhetnénk \textbf{\(\nu\) \(\mu\) szerinti deriváltjának}.
+
+\begin{tet}[integrállal megadott mérték]
+Ha \((X,\A,\mu)\) mértéktér, \(f:X\to[0,\infty]\) \(\mu\)-mérhető, akkor \(\nu(A):=\int_Af\dd\mu\) mérték, azaz
+\((X,\A,\nu)\) mértéktér.
+\end{tet}
+(\(\nu(\emptyset)=0\), és a \(\sigma\)-additivitás éppen az integrál halmazok feletti \(\sigma\)-additivitása -- 2.\ tétel.)
+Ez még ,,fordított irány'' (\(\mu\)-ből és \(f\)-ből \(\nu\)); a megfordításhoz kell:
+
+\begin{defi}[abszolút folytonosság]
+\(\nu\) \textbf{abszolút folytonos} \(\mu\)-re nézve, \(\nu\ll\mu\), ha minden \(A\in\A\)-ra \(\mu(A)=0\Rightarrow\nu(A)=0\)
+(minden \(\mu\)-nullmértékű halmaz \(\nu\)-nullmértékű is).
+\end{defi}
+\begin{itemize}[itemsep=1pt]
+  \item Ha \(\mu=2\nu\), akkor \(\mu(H)=2\nu(H)\), így \(\nu(H)=0\Rightarrow\mu(H)=0\): \(\mu\ll\nu\) (és fordítva is).
+  \item \((\R,\B)\)-n \(\lambda\) és \(\delta_0\): \(\lambda(\{0\})=0\), de \(\delta_0(\{0\})=1\) \(\Rightarrow\delta_0\not\ll\lambda\);
+        \(\delta_0([4,5])=0\), de \(\lambda([4,5])=1\) \(\Rightarrow\lambda\not\ll\delta_0\). Az abszolút folytonosság tehát
+        \textbf{nem teljes rendezés} a mértékek között.
+\end{itemize}
+
+\begin{tet}[Radon--Nikodym-tétel]
+Legyenek \(\mu\) és \(\nu\) \textbf{\(\sigma\)-véges} mértékek az \((X,\A)\) mérhető téren. Ha \(\nu\ll\mu\), akkor létezik
+\(f:X\to[0,\infty]\) \(\mu\)-mérhető függvény, amelyre
+\[\nu(A)=\int_Af\dd\mu\qquad\text{minden }A\in\A\text{ esetén}.\]
+\(f\) \(\mu\)-m.m.\ egyértelmű (ha \(g\) is ilyen, \(f=g\) \(\mu\)-m.m.). \(f\) a \(\nu\) \(\mu\)-re vonatkozó
+\textbf{Radon--Nikodym-deriváltja}: \(\boxed{f=\dfrac{\mathrm d\nu}{\mathrm d\mu}}\).
+\end{tet}
+\noindent\sajatjel{} A \(\sigma\)-végesség kell: \(\R\)-en a számláló mértékre (\(\kappa\)) \(\lambda\ll\kappa\) (\(\kappa\)-nullmértékű csak
+\(\emptyset\)), de \(\lambda(A)=\int_Af\dd\kappa=\sum_{x\in A}f(x)\) lehetetlen (\(\lambda(\{x\})=0\Rightarrow f\equiv0\)); \(\kappa\)
+nem \(\sigma\)-véges.
+
+\begin{fontos}[Példák a Radon--Nikodym-deriváltra (EA4, 17.\ dia)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Valószínűségszámítás}: egy abszolút folytonos valószínűségi változó \textbf{sűrűségfüggvénye} éppen
+        eloszlásának Radon--Nikodym-deriváltja a Lebesgue-mértékre: \(P(X\in A)=\int_Af_X\dd\lambda\),
+        \(f_X=\frac{\mathrm dP_X}{\mathrm d\lambda}\). (Pl.\ exponenciális eloszlás: \(f_X(x)=\alpha e^{-\alpha x}\), \(x\ge0\).\sajatjel)
+  \item \textbf{Fizika}: ha \(\mu=\lambda_2\) vagy \(\lambda_3\), és \(\nu\) egy területhez/térfogathoz az ottani
+        össz-mennyiséget rendeli (tömeg, töltésmennyiség, belső energia), akkor \(f=\frac{\mathrm d\nu}{\mathrm d\mu}\) a
+        mennyiség \textbf{sűrűségfüggvénye} (sűrűség, töltéssűrűség, energiasűrűség). A fizikai törvények nagy részét
+        korrekt módon ezekkel kell felírni.
+\end{itemize}
+\end{fontos}
+
+\begin{tet}[láncszabály]
+Ha \(\mu,\nu,\kappa\) \(\sigma\)-véges mértékek, \(\mu\ll\nu\) és \(\nu\ll\kappa\), akkor \(\mu\ll\kappa\) és
+\(\displaystyle\frac{\mathrm d\mu}{\mathrm d\kappa}=\frac{\mathrm d\mu}{\mathrm d\nu}\cdot\frac{\mathrm d\nu}{\mathrm d\kappa}\)
+\(\kappa\)-m.m.\ -- az összetett függvény deriválási szabályának analógiája, ez mutatja a ,,derivált'' jelleget.
+\end{tet}
+
+\forras{Mértékelmélet EA4 (2--18.\ dia).}

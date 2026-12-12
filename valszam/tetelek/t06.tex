@@ -1,0 +1,170 @@
+% =====================================================================
+%  6. TÉTEL – Becslések tulajdonságai, ML-becslés, Poisson ML
+% =====================================================================
+\clearpage
+\section{A statisztikai becslések tulajdonságai; maximum-likelihood becslés}
+\label{sec:t6}
+\markboth{6.\ Becslések, ML-becslés}{}
+
+\begin{tetelszoveg}
+\textbf{6.} Mutassa be a statisztikai becslések legfontosabb tulajdonságait! Definiálja a maximum-likelihood
+becslést, és vezesse le a Poisson eloszlás paraméterének ML-becslését!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item Keret: (paraméteres) statisztikai mező, minta, statisztika, becslés. (1,5 perc)
+  \item Torzítatlanság (torzítás), hatásosság, konzisztencia (+ elégséges feltétel); példák: átlag,
+        \(s_n^{*2}\) (bizonyítás), egyenletes eloszlás két becslése (ábra). (6 perc)
+  \item Likelihood-függvény (diszkrét/folytonos), ML-becslés definíciója, motiváló példa (töltő). (3 perc)
+  \item \textbf{Levezetés:} Poisson-eloszlás \(\hat\lambda=\Xbar\) (log-likelihood, deriválás, maximum). (3 perc)
+  \item ML-becslés tulajdonságai, nevezetes ML-becslések. (1,5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Statisztikai mező, minta, statisztika}
+% ---------------------------------------------------------------------
+Az \((\Omega,\mathcal A,\mathcal P)\) hármas \textbf{statisztikai mező}, ha minden \(\PP\in\mathcal P\)-re
+\((\Omega,\mathcal A,\PP)\) valószínűségi mező; \textbf{paraméteres}, ha \(\mathcal P=\{\PP_\theta:\theta\in\Theta\}\), ahol
+\(\theta\) az ismeretlen paraméter egy ismert \(\Theta\subseteq\R^q\) halmazból (pl.\ Poisson\((\lambda)\);
+\(N(m,\sigma)\), \(\theta=(m,\sigma)\)) (S2/2). \textbf{Minta}: \(\mathbf X=(X_1,\dots,X_n)\) vektorváltozó;
+\textbf{statisztika}: a minta egy \(T(X_1,\dots,X_n)\) függvénye (pl.\ \(\Xbar\), \(s_n^{*2}\)) (S2/4). A cél olyan
+\(T\), amelyre \(T(\mathbf X)\) és a becsülendő \(g(\theta)\) ,,közel esnek'' (S2/9).
+
+% ---------------------------------------------------------------------
+\subsection{A becslések legfontosabb tulajdonságai}
+% ---------------------------------------------------------------------
+\begin{fontos}[Torzítatlanság, hatásosság, konzisztencia (S2/9, S2/13, S2/15)]
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{Torzítatlan} a \(T\) becslés \(g(\theta)\)-ra, ha \(\E_\theta\big(T(X_1,\dots,X_n)\big)=g(\theta)\)
+        \emph{minden} \(\theta\in\Theta\)-ra. \textbf{Torzítás:} \(b_T(\theta)=\E_\theta(T)-g(\theta)\).
+        (\emph{Aszimptotikusan torzítatlan:} \(\E_\theta(T_n)\to g(\theta)\).)
+  \item \textbf{Hatásosság:} \(T_1,T_2\) torzítatlanok; \(T_1\) \emph{hatásosabb}, ha
+        \(\Dsz_\theta(T_1)\le\Dsz_\theta(T_2)\) minden \(\theta\)-ra. \(T_1\) \textbf{hatásos}, ha minden
+        torzítatlan becslésnél hatásosabb. (Nem mindig létezik; két becslés lehet összehasonlíthatatlan.)
+  \item \textbf{Konzisztens} a \(T_n\) becsléssorozat, ha \(T_n\to g(\theta)\) \emph{sztochasztikusan}:
+        \(\PP_\theta(|T_n-g(\theta)|>\varepsilon)\to0\) minden \(\theta\)-ra és \(\varepsilon>0\)-ra.\\
+        \emph{Elégséges feltétel:} \(\E_\theta(T_n)\to g(\theta)\) és \(D_\theta(T_n)\to0\) (Csebisevből).
+\end{itemize}
+\end{fontos}
+\textbf{Példák} (S2/10, S2/13, S2/16):
+\begin{itemize}[itemsep=1pt]
+  \item \(\Xbar\) torzítatlan a várható értékre (\(\E\Xbar=\E X_1\)), és konzisztens (gyenge NSZT); speciálisan a
+        relatív gyakoriság torzítatlan, konzisztens becslés a valószínűségre. A \(\sum c_jX_j\)
+        (\(\sum c_j=1\)) alakú becslések közül \(\Xbar\) a leghatásosabb.
+  \item \(s_n^{*2}\) torzítatlan a szórásnégyzetre, \(s_n^2\) \emph{nem} (csak aszimptotikusan); \(s_n\) és
+        \(s_n^*\) konzisztens a szórásra (normális eloszlásnál).
+  \item Exponenciális: \(1/\Xbar\) konzisztens \(\lambda\)-ra, de nem torzítatlan; \((n+1)\min_j X_j\) torzítatlan a
+        várható értékre, de nem konzisztens.
+  \item Egyenletes \([0,\theta]\): \(T_1=2\Xbar\) és \(T_2=\frac{n+1}{n}X_n^*\) (a maximum) is torzítatlan, de
+        \(D(T_1)=\frac{\theta}{\sqrt{3n}}\), \(D(T_2)=\frac{\theta}{\sqrt{n(n+2)}}\) \(\Rightarrow\) \(T_2\)
+        \textbf{hatásosabb} (\ref{fig:t6_egyenl}.\ ábra) -- a várható értékre itt van az átlagnál jobb becslés.
+\end{itemize}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s2_07_egyenl_atlag.png}
+\caption{\(T_1=2\Xbar\): átlag 4,9999, szórás 0,086.}
+\end{subfigure}\hspace{6mm}
+\begin{subfigure}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s2_08_egyenl_max.png}
+\caption{\(T_2=\frac{n+1}{n}X^*_n\): átlag 4,9999, szórás 0,0049.}
+\end{subfigure}
+\caption{A \([0,\theta]\)-n egyenletes eloszlás \(\theta=5\) paraméterének két torzítatlan becslése, \(n=1000\),
+100 ismétlés (S2/7--8): mindkettő a valódi érték (piros) körül van, de a maximumon alapuló sokkal kisebb
+szórású (figyelj a vízszintes skálára!).}
+\label{fig:t6_egyenl}
+\end{figure}
+
+\begin{pelda}[Bizonyítás-példa: \(s_n^{*2}=\frac1{n-1}\sum_k(X_k-\Xbar)^2\) torzítatlan a szórásnégyzetre (S2/11--12)]
+\(\sum_k(X_k-\Xbar)^2=\sum_k X_k^2-2\Xbar\cdot n\Xbar+n\Xbar^2=\sum_kX_k^2-n\Xbar^2\), így
+\(s_n^{*2}=\frac{1}{n-1}\sum_kX_k^2-\frac{n}{n-1}\Xbar^2\). Felhasználva \(\E(Y^2)=\Dsz(Y)+\E^2(Y)\)-t:
+\[
+\E\Big(\sum_kX_k^2\Big)=n\big[\Dsz(X_1)+\E^2(X_1)\big],\qquad
+\E(\Xbar^2)=\Dsz(\Xbar)+\E^2(\Xbar)=\tfrac1n\Dsz(X_1)+\E^2(X_1),
+\]
+\[
+\E(s_n^{*2})=\tfrac{n}{n-1}\big[\Dsz(X_1)+\E^2(X_1)\big]-\tfrac{n}{n-1}\big[\tfrac1n\Dsz(X_1)+\E^2(X_1)\big]
+=\tfrac{n}{n-1}\cdot\tfrac{n-1}{n}\Dsz(X_1)=\Dsz(X_1).\qquad\square
+\]
+(Az \(s_n^2\) várható értéke ezért \(\frac{n-1}{n}\Dsz(X_1)\): kicsit alábecsül, mert \(\Xbar\) ,,közelebb van'' a
+mintához, mint a valódi \(m\).)
+\end{pelda}
+
+% ---------------------------------------------------------------------
+\subsection{A maximum-likelihood módszer}
+% ---------------------------------------------------------------------
+\textbf{Motiváció} (S2/18--20): egy töltő minden próbánál függetlenül \(p\) valószínűséggel működik; 10 próbából
+8-szor működött. A megfigyelés valószínűsége \(p\) függvényében \(\binom{10}{8}p^8(1-p)^2\); azt a \(p\)-t választjuk,
+amely mellett a \emph{megfigyelt} esemény a legvalószínűbb: \(\hat p=0{,}8\).
+
+\begin{fontos}[Likelihood-függvény és ML-becslés (S2/21--22)]
+Független \((Y_1,\dots,Y_n)\) minta \textbf{likelihood-függvénye}:
+\[
+\text{diszkrét: } L_{n,\theta}(k_1,\dots,k_n)=\prod_{j=1}^{n}\PP_{\theta}(Y_j=k_j),\qquad
+\text{abszolút folytonos: } L_{n,\theta}(t_1,\dots,t_n)=\prod_{j=1}^{n}f_{j,\theta}(t_j).
+\]
+A \(\theta\) \textbf{maximum-likelihood becslése} \(\hat\theta\), ha \(\hat\theta\) maximalizálja a
+\(\theta\mapsto L_{n,\theta}(X_1,\dots,X_n)\) függvényt:
+\(L_{n,\hat\theta}(X_1,\dots,X_n)\ge L_{n,\theta}(X_1,\dots,X_n)\) minden \(\theta\in\Theta\)-ra.\\
+A gyakorlatban a \(\log L\)-et maximalizáljuk (a log szigorúan monoton, és szorzatból összeg lesz);
+\textbf{ML-egyenlet:} \(\frac{\partial}{\partial\theta}\log L_{n,\theta}(X_1,\dots,X_n)=0\) (S2/31).
+\end{fontos}
+
+\begin{fontos}[Levezetés: a Poisson-eloszlás \(\lambda\) paraméterének ML-becslése (S2/26)]
+\(X_1,\dots,X_n\) független Poisson\((\lambda)\), \(\PP(X_j=k)=\frac{\lambda^k}{k!}e^{-\lambda}\). A likelihood:
+\[
+L_{n,\lambda}=\prod_{j=1}^{n}\frac{\lambda^{X_j}}{X_j!}e^{-\lambda}
+=\lambda^{\sum_j X_j}\,e^{-n\lambda}\prod_{j=1}^{n}\frac1{X_j!},\qquad
+\log L_{n,\lambda}=\Big(\sum_{j=1}^{n}X_j\Big)\log\lambda-n\lambda+\log\prod_{j=1}^{n}\frac{1}{X_j!}.
+\]
+Deriválva \(\lambda\) szerint (az utolsó tag nem függ \(\lambda\)-tól):
+\[
+\frac{\partial}{\partial\lambda}\log L_{n,\lambda}=\frac{\sum_jX_j}{\lambda}-n\ \ \begin{cases}>0, & \lambda<\Xbar\\ <0, & \lambda>\Xbar\end{cases}
+\qquad\Longrightarrow\qquad \boxed{\hat\lambda=\Xbar}
+\]
+(a log-likelihood \(\Xbar\)-ig nő, utána csökken \(\Rightarrow\) ott globális maximum; a log monotonitása miatt
+\(L\)-nek is). Ha minden \(X_j=0\), \(L=e^{-n\lambda}\) monoton csökken, ekkor nincs maximum \(\lambda>0\)-ban.\sajatjel
+\end{fontos}
+\noindent\textbf{Számpélda} (S2/23--25): gólok száma \(n=95\) mérkőzésen, \(\sum X_j=131\):
+\(L_{95,\lambda}=\frac{\lambda^{131}}{3!\,0!\cdots2!}e^{-95\lambda}\), maximuma \(\hat\lambda=131/95=1{,}379\).
+Ugyanez a momentum-módszerből is kijön, és \(\Xbar\) itt torzítatlan, konzisztens, sőt hatásos (\ref{sec:t7}.\ tétel).
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s2_24_poi_lik.png}
+\caption{Likelihood-függvény.}
+\end{subfigure}\hspace{6mm}
+\begin{subfigure}[b]{0.43\textwidth}\centering
+\includegraphics[width=\linewidth]{img/s2_25_poi_loglik.png}
+\caption{Log-likelihood-függvény.}
+\end{subfigure}
+\caption{A gólszám-minta Poisson-likelihoodja \(\lambda\) függvényében (S2/24--25): mindkettő maximuma a
+mintaátlagnál, \(\hat\lambda=1{,}379\)-nél van (a likelihood értékei \(10^{-39}\) nagyságrendűek, ezért is
+kényelmesebb a log).}
+\label{fig:t6_poi}
+\end{figure}
+
+\paragraph{Az ML-becslés tulajdonságai} (S2/31): nem mindig létezik, nem feltétlenül egyértelmű, nem
+feltétlenül torzítatlan (pl.\ normálisnál \(\hat\sigma=s_n\)). Erős regularitási feltételek mellett viszont
+\textbf{aszimptotikusan torzítatlan}, \textbf{aszimptotikusan hatásos} és \textbf{aszimptotikusan normális}
+(\(\sqrt n(\hat\theta_n-\theta)\) eloszlásban normálishoz tart) -- erre épül az aszimptotikus konfidenciaintervallum
+(\ref{sec:t7}.\ tétel). Nem mindig kapható deriválással: \([a,b]\)-n egyenletesnél
+\(L=(b-a)^{-n}\Ind(a\le\min X_j,\ \max X_j\le b)\Rightarrow\hat a=\min X_j,\ \hat b=\max X_j\) (S2/32).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+eloszlás & Bin\((k,p)\), \(k\) ismert & Poisson & geometriai & normális & exponenciális & egyenletes \([a,b]\) \\
+\midrule
+ML-becslés & \(\hat p=\Xbar/k\) & \(\hat\lambda=\Xbar\) & \(\hat p=1/\Xbar\) & \(\hat m=\Xbar,\ \hat\sigma=s_n\) &
+\(\hat\lambda=1/\Xbar\) & \(\min X_j,\ \max X_j\) \\
+\bottomrule
+\end{tabular}
+\caption{Nevezetes ML-becslések (S2/33).}
+\end{table}
+
+\forras{S2/2--33 (statisztikai mező, torzítatlanság, hatásosság, konzisztencia, \(s_n^{*2}\), ML-módszer;
+Poisson-, normális, exponenciális és egyenletes ML-becslés).}

@@ -1,0 +1,260 @@
+% =====================================================================
+%  7. TÉTEL – Szemantikus web, ontológia
+% =====================================================================
+\clearpage
+\section{A szemantikus web és a számítógépes ontológia}
+\label{sec:t7}
+\markboth{7.\ Szemantikus web, ontológia}{}
+
+\begin{tetelszoveg}
+\textbf{7.} Mutassa be a szemantikus web működését! Ismertesse a számítógépes ontológia fogalmát és fő
+jellemzőit!
+\end{tetelszoveg}
+
+\begin{megj}
+A diákon ez a téma csak röviden szerepel: definíciók (E8/7--8), az ontológia mint ,,közös fogalomkészlet''
+(E2/28) és egy gyártási alkalmazási példa (ontológia alapú folyamattervezés, E8/18--29). Ehhez jön a tárgy
+kitekintő olvasmánya az ontológiafejlesztésről (\emph{V40}, \ref{sec:t7onteng}.\ alfejezet). A szemantikus web
+működésének technikai részletei (RDF, RDFS/OWL, SPARQL, rétegmodell) ezért nagyrészt \textbf{saját kiegészítések}
+\sajatjel.
+\end{megj}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Tudásreprezentációs formák a diák alapján: szemantikus háló, ontológia, szemantikus web, tudásgráf
+        (definíciók, E8/7--8). (2 perc)
+  \item A szemantikus web működése: dokumentumok webje $\to$ adatok webje; URI, RDF-hármas, gráf;
+        RDFS/OWL szókészlet; SPARQL; következtető; rétegmodell. (5 perc)
+  \item Ontológia fogalma (,,formális, explicit, közös fogalomrendszer''; gyakorlatban DL-tudásbázis), elemei:
+        osztályok, hierarchia, tulajdonságok, egyedek, axiómák/szabályok; TBox/ABox. (3 perc)
+  \item Ontológiafejlesztés (V40): szakértők + vizuális modell (UML/EER/ORM) $\to$ DL-axiómák $\to$ következtető
+        ellenőrzi (kielégíthetőség, implicit tudás) $\to$ publikálás URI-kkal, RDF. (2 perc)
+  \item Fő jellemzők: formális, géppel értelmezhető, megosztott, következtetést enged, újrafelhasználható;
+        nyitott világ. (1 perc)
+  \item Példa: ontológia alapú gyártási folyamattervezés (osztályok, következtető, tűrésosztály-szabály). (2 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{A tudásreprezentációs formák a diák alapján}
+% ---------------------------------------------------------------------
+A tudásalapú rendszerek tudásreprezentációs formái közül ide tartoznak (E8/7--8):
+\begin{itemize}[nosep]
+  \item \textbf{fogalmi vagy szemantikus háló} (semantic network): a tudást \emph{csomópontok} (fogalmak) és
+        \emph{élek} (kapcsolatok) formájában ábrázolja; lehetőség van \emph{hierarchikus kapcsolatokra} és
+        \emph{tulajdonságöröklésre};
+  \item \textbf{ontológia}: egy adott szakterület \emph{fogalmainak, kapcsolatainak és szabályainak formális
+        leírása}; \emph{géppel értelmezhető} tudás és \emph{következtetési lehetőségek};
+  \item \textbf{szemantikus web}: webes adatok \emph{szabványos, géppel feldolgozható összekapcsolását}
+        lehetővé tevő keretrendszer, amely \emph{ontológiákra és formális tudásreprezentációs technológiákra}
+        épül;
+  \item \textbf{tudásgráf} (knowledge graph): \emph{egyedeket, tulajdonságokat és kapcsolatokat gráfként}
+        reprezentáló tudásbázis; heterogén adatok \emph{integrálására, lekérdezésére} és kapcsolatok
+        feltárására alkalmas.
+\end{itemize}
+A diák további említései: a többágenses rendszerekben az ágenseknek \textbf{közös fogalomkészletre (ontológiákra)}
+és nyelvekre van szükségük (E2/28); a nagyméretű, általános célú tudásbázisok, ontológiák, tudásgráfok a
+szimbolikus MI eszközei, ahol a következtetés átlátható és magyarázható (E2/27, 30, 32); hibrid irány pl.\ a
+Microsoft GraphRAG, amely LLM-mel generál tudásgráfot (E7/3). Egy reprezentáció jóságának első kritériuma is az
+,,ontológia'': a világ minden számunkra érdekes eleme jelenjen meg benne (E7/5).
+
+% ---------------------------------------------------------------------
+\subsection{A szemantikus web működése \sajatjel}
+% ---------------------------------------------------------------------
+\begin{sajat}[A szemantikus web lényege és építőkövei]
+\textbf{Alapgondolat} (T.~Berners-Lee, 2001): a hagyományos web \emph{dokumentumok} hálója, amelyeket ember
+olvas; a gép csak szövegként látja őket. A szemantikus web az \textbf{adatok hálója}: az adatok jelentését
+(szemantikáját) formálisan, közös szókészlettel (ontológiával) írjuk le, így programok (ágensek) is
+értelmezni, összekapcsolni és következtetni tudnak rajtuk. A szemantikus web \emph{nem külön web}, hanem a
+meglévő kiterjesztése (W3C-szabványokkal).
+
+\smallskip
+\textbf{1.\ Azonosítás -- URI/IRI.} Minden dolog (dokumentum, ember, alkatrész, fogalom, kapcsolat) globálisan
+egyedi azonosítót kap, pl.\ \texttt{http://pelda.hu/gyartas\#F1}. Így különböző forrásokban szereplő adatok
+ugyanarra a dologra hivatkozhatnak.
+
+\textbf{2.\ Adatmodell -- RDF} (Resource Description Framework). Minden állítás egy
+\textbf{hármas} (triple): \emph{(alany, állítmány, tárgy)}, pl.\ \texttt{(:F1, :hasTolerance, "IT7")}. Az alany és
+az állítmány URI, a tárgy URI vagy literál (szám, szöveg). A hármasok halmaza \textbf{irányított, címkézett gráf}
+-- ez a tudásgráf (\ref{fig:t7rdf}.\ ábra). Szintaxisai: RDF/XML, Turtle, JSON-LD.
+
+\textbf{3.\ Szókészlet, ontológia -- RDFS és OWL.} Az RDFS osztályokat (\texttt{rdfs:Class}),
+osztályhierarchiát (\texttt{rdfs:subClassOf}), tulajdonságok értelmezési tartományát/értékkészletét
+(\texttt{rdfs:domain}, \texttt{rdfs:range}) ad. Az \textbf{OWL} (Web Ontology Language, leíró logikán alapul)
+ennél kifejezőbb: diszjunkt osztályok, kardinalitás-korlátok, inverz/tranzitív/funkcionális tulajdonságok,
+osztálydefiníciók feltételekkel. Szabályok: SWRL (pl.\ a diák példájában, E8/28).
+
+\textbf{4.\ Lekérdezés -- SPARQL.} Gráfminta-illesztés a hármasokra (SQL-szerű nyelv), pl.
+\texttt{SELECT ?f WHERE \{ ?f :hasTolerance "IT7" . \}}; távoli adatforrások (\emph{végpontok}) is
+lekérdezhetők.
+
+\textbf{5.\ Következtetés -- reasoner} (pl.\ Pellet, HermiT): az explicit hármasokból és az ontológia
+axiómáiból \emph{új, implicit hármasokat} vezet le (pl.\ ha \texttt{:FinishBoring rdfs:subClassOf
+:MfgOperation} és \texttt{:O3 rdf:type :FinishBoring}, akkor \texttt{:O3 rdf:type :MfgOperation}), és
+ellenőrzi az ellentmondásmentességet.
+
+\textbf{6.\ Linked Data}: HTTP-n feloldható URI-k, amelyek RDF-leírást adnak vissza és más adathalmazok URI-jaira
+hivatkoznak (pl.\ DBpedia, Wikidata, schema.org).
+\end{sajat}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[c]{0.6\linewidth}\centering
+\scalebox{0.7}{\input{figs/t7_layer.tex}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}
+\caption{A szemantikus web rétegmodellje (,,layer cake'', egyszerűsítve) \sajatjel. Minden réteg az alatta
+lévőkre épül: azonosítás $\to$ szintaxis $\to$ adatmodell $\to$ szókészlet/ontológia, szabályok, lekérdezés
+$\to$ következtetés $\to$ bizalom $\to$ alkalmazás.}
+\label{fig:t7layer}
+\end{minipage}
+\end{figure}
+
+\paragraph{A működés egy mondatban.} Az adatgazdák URI-kkal azonosított erőforrásokról RDF-hármasokat
+publikálnak, a hármasok jelentését közös (OWL/RDFS) ontológia rögzíti, a különböző források a közös URI-k mentén
+egyetlen gráffá kapcsolódnak, amelyet SPARQL-lel lehet lekérdezni, és amelyből a következtető gép új tudást vezet
+le \sajatjel.
+
+% ---------------------------------------------------------------------
+\subsection{A számítógépes ontológia fogalma}
+% ---------------------------------------------------------------------
+A diák szerint az ontológia egy adott szakterület \textbf{fogalmainak, kapcsolatainak és szabályainak formális
+leírása}, amely géppel értelmezhető tudást és következtetési lehetőségeket ad (E8/7).
+
+\begin{sajat}[Klasszikus definíciók és az ontológia elemei]
+\textbf{Gruber (1993):} ,,az ontológia egy fogalomrendszer (konceptualizáció) explicit specifikációja''.
+\textbf{Studer et al.\ (1998):} ,,egy \emph{közösen elfogadott} fogalomrendszer \emph{formális, explicit}
+specifikációja''. (A filozófiában az ontológia a ,,létezés tana'' -- az MI-ben a szó egy szakterület
+fogalmi modelljét jelenti.)
+
+\smallskip
+\textbf{Elemei:}
+\begin{itemize}[nosep,leftmargin=*]
+  \item \textbf{osztályok (fogalmak)}, pl.\ \texttt{Part}, \texttt{MfgFeature}, \texttt{MachineTool};
+  \item \textbf{osztályhierarchia (taxonómia)}: \emph{is-a} / \texttt{subClassOf} kapcsolatok, a
+        tulajdonságok \emph{öröklődnek} (vö.\ szemantikus háló, keretek: \ref{sec:t5}.\ tétel);
+  \item \textbf{tulajdonságok}: \emph{objektum-tulajdonság} (két egyed között, pl.\ \texttt{hasFeature}) és
+        \emph{adat-tulajdonság} (egyed és érték között, pl.\ \texttt{hasDiameter: xsd:double}); tartomány,
+        értékkészlet, kardinalitás (pl.\ 1:n);
+  \item \textbf{egyedek (példányok, individuals)}, pl.\ \texttt{F1} egy konkrét furat;
+  \item \textbf{axiómák és szabályok}: megszorítások (diszjunkt osztályok, kardinalitás), definíciók és
+        \textsc{ha}--\textsc{akkor} szabályok (SWRL).
+\end{itemize}
+\textbf{TBox -- ABox:} a \emph{TBox} (terminológia) az osztályok, tulajdonságok és axiómák sémája, az
+\emph{ABox} (állítások) az egyedekre vonatkozó tények. A diák példájában a tudásbázis TBox + ABox +
+szabálybázis (E8/27, \ref{fig:t7reas}.\ ábra).
+\end{sajat}
+
+\subsubsection*{Az ontológia fő jellemzői}
+\begin{itemize}[nosep]
+  \item \textbf{Formális} és \textbf{géppel értelmezhető} (E8/7): logikai alapú (leíró logika), ezért a gép
+        nemcsak tárolja, hanem \textbf{következtetni} is tud vele.
+  \item \textbf{Explicit}: a fogalmak és megszorítások kimondottan le vannak írva, nem a programkódban
+        rejtőznek \sajatjel.
+  \item \textbf{Megosztott (közös)}: egy közösség által elfogadott fogalomkészlet; ezért alkalmas
+        rendszerek, ágensek közötti kommunikációra és heterogén adatok integrálására (E2/28, E8/8).
+  \item \textbf{Újrafelhasználható és bővíthető}: más ontológiák importálhatják, kiegészíthetik
+        \sajatjel.
+  \item \textbf{Nyitott világ feltételezés} (open world assumption) \sajatjel: ami nincs kimondva, az nem
+        hamis, hanem \emph{ismeretlen} -- szemben az adatbázisok zárt világával; és nincs egyedi név feltételezés
+        (két URI jelölheti ugyanazt).
+  \item \textbf{Tipikus következtetési feladatok} (V40, kiegészítve \sajatjel): konzisztencia- és
+        kielégíthetőség-ellenőrzés, osztályozás (melyik osztály melyiknek alosztálya/ekvivalense), egyedek
+        besorolása (realization), lekérdezés-megválaszolás.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\subsection{Ontológiafejlesztés a gyakorlatban (kitekintő olvasmány, V40)}
+\label{sec:t7onteng}
+% ---------------------------------------------------------------------
+\textbf{Mi számít ontológiának?} Két szemlélet létezik: a \emph{formális} szerint az ontológia a világ egy
+\emph{logikai elmélete} (filozófiai alapokon), a \emph{pragmatikus} szerint ontológia minden leíró logikai (DL)
+alapú nyelven, pl.\ OWL-ban írt számítógépes artefaktum. A gyakorlatban \textbf{az ontológia egy DL-tudásbázissal
+egyenértékű}, és az ontológia a \textbf{fogalmi modellek} speciális fajtája (vö.\ \ref{sec:t5}.\ tétel); a DL-ek
+adták a szemantikus hálók pontos jellemzését is.
+
+\textbf{A fejlesztés folyamata.} Az ontológiafejlesztők és a \emph{szakterületi szakértők} (pl.\ biológusok a
+BiGeOnto biodiverzitás-ontológiánál) eltérő szókészlettel és értelmezéssel dolgoznak, ezért közös nyelv
+(módszertan) és eszköz kell. A szakértők \emph{vizuális diagramokon} (UML osztálydiagram, EER, ORM\,2, VOWL)
+értik meg a taxonómiát és a kapcsolatokat, visszajelzést adnak, a fejlesztők elkészítik az új verziót, amit
+\emph{logikai ellenőrzés} követ. Végül az ontológiát \textbf{szemantikus web kompatibilisen} publikálják
+(W3C-szabványok, globális névadás, \emph{állandó URI-k}), a nyers adatokat RDF-be alakítják, és a weben más
+forrásokkal összekapcsolják -- ez a szemantikus web működése a gyakorlatban.
+
+\textbf{Diagramból DL-axiómák.} A vizuális modellt az eszköz OWL\,2-be (DL-be) kódolja. Pl.\ egy UML-asszociáció,
+amely szerint minden hívásnak (\texttt{Call}) van kiinduló telefonja (\texttt{Phone}, \texttt{origin} kapcsolat):
+\[
+\exists\,\mathit{origin}.\top \sqsubseteq \mathit{Call},\qquad
+\exists\,\mathit{origin}^{-}.\top \sqsubseteq \mathit{Phone},\qquad
+\mathit{Call} \sqsubseteq (\geq 1\ \mathit{origin}.\top)\sqcap(\leq n\ \mathit{origin}.\top),
+\]
+azaz értelmezési tartomány, értékkészlet és kardinalitás. Ugyanannak a modellnek több, szemantikailag egyenértékű
+OWL\,2 alakja lehet (\texttt{SubClassOf} vs.\ \texttt{ObjectPropertyDomain/Range}), amelyekből a vizualizáló
+eszközök különböző, hiányos diagramot rajzolhatnak.
+
+\textbf{Következtetési szolgáltatások.} A DL-kódolt modellt egy következtető (pl.\ Konclude, Racer; OWLlink
+protokollal, SPARQL-DL lekérdezéssel) ellenőrzi: minden osztály, attribútum és kapcsolat
+\textbf{kielégíthetőségét} (nem lehet szükségszerűen üres), az ekvivalens és ősosztályokat, a szigorúbb
+kardinalitásokat, vagyis \textbf{implicit axiómákat} vezet le. A \emph{crowd} eszköz ezeket visszarajzolja a
+diagramba: a kielégíthetetlen osztály piros, a levezetett új tudás zöld, és a felhasználó dönti el, megtartja-e.
+Tanulság: a bonyolult modellek helyességét automatikus következtetés biztosítja, vizuálisan a hibák már nem
+vehetők észre.
+
+% ---------------------------------------------------------------------
+\subsection{Példa: ontológia alapú gyártási folyamattervezés (E8/18--29)}
+% ---------------------------------------------------------------------
+\textbf{Feladat:} hogyan gyártsunk le egy munkadarabot -- milyen szerszámgépet, befogást, szerszámot,
+műveletelemeket használjunk, és hogyan írjuk le a feladatot úgy, hogy a technológiai szakismeretek
+hozzárendelhetők legyenek? \textbf{Megoldás:} alaksajátosság alapú (feature-based) tervezés, GD\&T
+(geometria + tűrések) alapján (E8/18). A lépések: alaksajátosságok felismerése, megmunkálási stratégiák
+hozzárendelése, precedencia gráf, majd az \textbf{ontológia alapú keretrendszer} (E8/19--23).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\linewidth]{img/e8_d23_ont.png}
+\caption{Az ontológia fő osztályai és objektum-tulajdonságai kardinalitásokkal (E8/23); adat-tulajdonságok pl.\
+\texttt{hasTolerance} (E8/24), a konkrét elemek példányok (E8/25).}
+\label{fig:t7ont}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.64\linewidth]{img/e8_d27_reasoner.png}
+\caption{A következtetőgép folyamata (E8/27): a Pellet következtető a tudásbázis (TBox, ABox, SWRL
+szabálybázis) alapján kikövetkezteti a műveleteket, a precedenciát, a szerszámot és a gépet, majd generálja a
+sorrendtervet (E8/28--29).}
+\label{fig:t7reas}
+\end{figure}
+
+\paragraph{Kidolgozott példa (a diák alapján, a hármasok saját megfogalmazásban).} A E8/26 szabálya: a
+\textbf{tűrésosztály alapján} megállapíthatók a lehetséges megmunkálási eljárások, amelyekből további geometriai
+és technológiai szempontok alapján választunk:
+\begin{center}\footnotesize
+\begin{tabular}{l|*{3}{>{\centering\arraybackslash}p{2.6cm}|}>{\centering\arraybackslash}p{1.6cm}}
+tűrésosztály & IT13--IT11 & IT10--IT9 & IT8--IT7 & IT6 \\ \hline
+eljárás (furatra) & fúrás, nagyoló kiesztergálás & félsimító kiesztergálás & simító kiesztergálás & köszörülés\\
+\end{tabular}
+\end{center}
+Legyen az \texttt{:P1} alkatrésznek egy $\varnothing 20$ mm-es, IT7 tűrésű \texttt{:F1} furata. Az ABox
+hármasai (Turtle-szerű jelöléssel):
+\begin{center}\small
+\texttt{:P1 :hasFeature :F1 .}\qquad \texttt{:F1 rdf:type :MfgFeature .}\\
+\texttt{:F1 :hasTolerance "IT7" .}\qquad \texttt{:F1 :hasDiameter 20.0 .}
+\end{center}
+Egy SWRL-jellegű szabály \sajatjel:
+\[
+\texttt{MfgFeature(?f)} \wedge \texttt{hasTolerance(?f,"IT7")} \;\Rightarrow\;
+\exists o:\ \texttt{processedBy(?f,?o)} \wedge \texttt{FinishBoring(?o)} .
+\]
+A következtető ebből levezeti, hogy \texttt{:F1}-et egy \texttt{FinishBoring} típusú \texttt{:O3} művelet
+munkálja meg, majd a \texttt{hasCandidateMachine} szabályok alapján jelölt gépet rendel hozzá
+(\ref{fig:t7rdf}.\ ábra). Mivel a pontos furat a durvább tűrésű előmunkálást is igényli, a precedencia-szabályok
+a fúrás $\to$ nagyoló $\to$ félsimító $\to$ simító sorrendet adják.
+
+\begin{figure}[H]
+\centering
+\scalebox{0.75}{\input{figs/t7_rdf.tex}}
+\caption{A példa RDF-gráfja \sajatjel: folytonos él = megadott tény (ABox), szaggatott = levezetett hármas.}
+\label{fig:t7rdf}
+\end{figure}
+
+\forras{E8/7--8, 18--29; E2/27--28, 30, 32; E7/3, 5; V40. Részben saját (W3C, Gruber 1993, Studer 1998).}

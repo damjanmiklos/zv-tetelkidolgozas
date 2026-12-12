@@ -1,0 +1,126 @@
+% =====================================================================
+%  7. TÉTEL – Alapjelkompenzáció: állapot-visszacsatolástól FÜGGETLEN
+% =====================================================================
+\clearpage
+\section{Állapot-visszacsatolás alapjelkompenzációval -- visszacsatolástól független alapjelkompenzáció}
+\label{sec:t7}
+\markboth{7.\ Visszacsatolástól független alapjelkompenzáció}{}
+
+\begin{tetelszoveg}
+\textbf{7.} Folytonos idejű, lineáris, időinvariáns (LTI) rendszerek esetén ismertesse az alapjelkompenzációval kiegészített
+állapot-visszacsatolás tervezésének lépéseit! Vezesse le az állapot-visszacsatolástól független alapjelkompenzáció meghatározására
+szolgáló összefüggéseket!
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Kiindulás: \(u=\tilde r-\mat K\vec x\); konstans alapjelre \(y(\infty)=-\mat C\tilde{\mat A}^{-1}\mat B\tilde r_0\ne r_0\): maradó hiba. (3 perc)
+  \item \textbf{Tervezés lépései}: irányíthatóság, pólusok, \(\mat K\), alapjelkompenzáció. (3 perc)
+  \item \textbf{Levezetés}: \(\mat K_r=\mat K_{ru}+\mat K\mat K_{rx}\); \(\mat K_{rx}r_0=\vec x(\infty)\), \(\mat C\mat K_{rx}=\mat I\),
+        \(\mat A\mat K_{rx}+\mat B\mat K_{ru}=\mat0\) \(\Rightarrow\) blokkmátrixos egyenlet; miért ,,független''. (6 perc)
+  \item Példa (GY10), ellenőrzés a függő \(\mat K_r\)-rel. (3 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Kiindulás és a tervezés lépései}
+% ---------------------------------------------------------------------
+\(u=\tilde r-\mat K\vec x\Rightarrow\xd=\tilde{\mat A}\vec x+\mat B\tilde r\), \(\tilde{\mat A}=\mat A-\mat B\mat K\). A \(\mat K\) pólusallokációval a tranzienst
+állítja be (\ref{sec:t5}.\ tétel). Az állapotegyenlet megoldásából (\ref{sec:t6}.\ tétel) stabil \(\tilde{\mat A}\) és konstans \(\tilde r_0\) mellett
+\[
+\vec x(\infty)=-\tilde{\mat A}^{-1}\mat B\tilde r_0,\qquad y(\infty)=-\mat C\tilde{\mat A}^{-1}\mat B\,\tilde r_0\ne r_0\ \text{(általában)}:
+\ \text{maradó hiba.}
+\]
+\textbf{Cél}: \(r=r_0\varepsilon(t)\) esetén \(y(\infty)=r_0\), statikus alapjelkompenzációval. Két változat: visszacsatolástól
+\emph{függő} (\(\mat K_r=-(\mat C\tilde{\mat A}^{-1}\mat B)^{-1}\), \ref{sec:t6}.\ tétel) és \emph{független} (ez a tétel).
+
+\begin{fontos}[Tervezés lépései (EA9; GY10)]
+\begin{enumerate}[leftmargin=*]
+  \setcounter{enumi}{-1}
+  \item \textbf{Irányíthatóság}: \(\rank\Mc=n\) (SISO: \(\det\Mc\ne0\)).
+  \item \textbf{Pólusok} a minőségi jellemzőkből \(\to\tilde p(s)\).
+  \item \textbf{\(\mat K\)}: hasonlósági transzformációval vagy Ackermann-formulával.
+  \item \textbf{Alapjelkompenzáció}: \(\begin{bmatrix}\mat K_{rx}\\ \mat K_{ru}\end{bmatrix}=\begin{bmatrix}\mat A&\mat B\\ \mat C&\mat0\end{bmatrix}^{-1}\begin{bmatrix}\mat0\\ \mat I\end{bmatrix}\)
+        (a 2.\ lépéstől függetlenül, akár előtte is elvégezhető).
+  \item Szabályozó: \(u=\mat K_{ru}r+\mat K(\mat K_{rx}r-\vec x)\); ellenőrzés: \(\mat K_r=\mat K_{ru}+\mat K\mat K_{rx}\) egyezik a függő \(\mat K_r\)-rel.
+\end{enumerate}
+\end{fontos}
+
+% ---------------------------------------------------------------------
+\subsection{A visszacsatolástól független alapjelkompenzáció levezetése}
+% ---------------------------------------------------------------------
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small]
+  \node[pnt] (r0) at (-0.6,0) {};
+  \node[blk, fill=plotC!15] (ku) at (0.7,0) {$\mat K_{ru}$};
+  \node[sumn] (s) at (2.3,0) {};
+  \node[blk, minimum width=26mm] (p) at (4.6,0) {$\xd=\mat A\vec x+\mat B u$};
+  \node[blk] (c) at (7.5,0) {$\mat C$};
+  \node[blk, fill=plotB!8] (k) at (2.3,-1.25) {$\mat K$};
+  \node[sumn] (s2) at (2.3,-2.5) {};
+  \node[blk, fill=plotD!15] (kx) at (0.7,-2.5) {$\mat K_{rx}$};
+  \draw[thick] (-1.6,0) node[left]{$r$} -- (r0);
+  \draw[sig] (r0) -- (ku);
+  \draw[sig] (r0) |- (kx);
+  \draw[sig] (ku) -- (s);
+  \draw[sig] (s) -- node[above]{$u$} (p);
+  \draw[sig] (p) -- node[above]{$\vec x$} (c);
+  \draw[sig] (c) -- (8.7,0) node[right]{$y$};
+  \draw[sig] (kx) -- node[above, pos=0.4]{\scriptsize$\vec x_{\text{áll}}$} (s2);
+  \draw[sig] (6.4,0) node[pnt]{} |- (s2);
+  \node at (2.7,-2.85) {$-$};
+  \draw[sig] (s2) -- node[right]{\scriptsize$\vec x_{\text{áll}}-\vec x$} (k);
+  \draw[sig] (k) -- (s);
+  \node[slbl, align=right, anchor=east] at (1.75,-1.25) {állapothiba\\visszacsatolása};
+\end{tikzpicture}
+\caption{Visszacsatolástól független alapjelkompenzáció (zh2 dia 20., 23.): \(u=\mat K_{ru}r+\mat K(\mat K_{rx}r-\vec x)\)
+(a dián \(\mat N_u\equiv\mat K_{ru}\), \(\mat N_x\equiv\mat K_{rx}\)).}
+\label{fig:t7_nunx}
+\end{figure}
+\clearpage
+\begin{fontos}[Levezetés (zh2 dia 20., EA9 4--6.\ o.)]
+\textbf{1) Felbontás.} Feltételezzük, hogy a függő kompenzáció \(\mat K_r\)-je felbontható \(\mat K_r=\mat K_{ru}+\mat K\mat K_{rx}\) alakra
+(\(\mat K_{ru}\): független, \(\mat K\mat K_{rx}\): \(\mat K\)-tól függő rész). Ekkor
+\[
+u=\mat K_rr-\mat K\vec x=\mat K_{ru}r+\mat K\mat K_{rx}r-\mat K\vec x=\mat K_{ru}r+\mat K\bigl(\mat K_{rx}r-\vec x\bigr).
+\]
+A \(\mat K\)-tól való függéstől szeretnénk megszabadulni: legyen \(\mat K(\mat K_{rx}r-\vec x)\) állandósult állapotban \(\mat0\)!
+\[
+\vec u(\infty)=\mat K_{ru}r_0+\mat K\bigl(\underbrace{\mat K_{rx}r_0-\vec x(\infty)}_{\text{legyen }\mat0!}\bigr)
+\ \Rightarrow\ \boxed{\mat K_{rx}r_0=\vec x(\infty)},\qquad \vec u(\infty)=\mat K_{ru}r_0 .
+\]
+\textbf{2) Kimeneti feltétel} (\(y(\infty)=r_0\)):
+\(y(\infty)=\mat C\vec x(\infty)=\mat C\mat K_{rx}r_0\stackrel{!}{=}\mat Ir_0\ \Rightarrow\ \boxed{\mat C\mat K_{rx}=\mat I}\).\\[1mm]
+\textbf{3) Állandósult állapot feltétele}: \(\vec x(\infty)\) már nem változik, \(\xd(\infty)=\mat0\):
+\[
+\xd(\infty)=\mat A\vec x(\infty)+\mat B\vec u(\infty)=\mat A\mat K_{rx}r_0+\mat B\mat K_{ru}r_0=(\mat A\mat K_{rx}+\mat B\mat K_{ru})r_0=\mat0
+\]
+\[
+\stackrel{r_0\ne0}{\Rightarrow}\ \boxed{\mat A\mat K_{rx}+\mat B\mat K_{ru}=\mat0}.
+\]
+\textbf{4) Egyenletrendszer blokkmátrixos alakban:}
+\[
+\begin{bmatrix}\mat A&\mat B\\ \mat C&\mat0\end{bmatrix}\begin{bmatrix}\mat K_{rx}\\ \mat K_{ru}\end{bmatrix}=\begin{bmatrix}\mat0\\ \mat I\end{bmatrix}
+\quad\Rightarrow\quad
+\boxed{\begin{bmatrix}\mat K_{rx}\\ \mat K_{ru}\end{bmatrix}=\begin{bmatrix}\mat A&\mat B\\ \mat C&\mat0\end{bmatrix}^{-1}\begin{bmatrix}\mat0\\ \mat I\end{bmatrix}} .
+\]
+\textbf{Mit látunk?} Csak \(\mat A\), \(\mat B\), \(\mat C\) szerepel benne, \(\mat K\) nem \(\Rightarrow\) \textbf{állapot-visszacsatolástól független}
+(EA9 6.\ o.). A szabályozó: \(u=\mat K_{ru}r+\mat K(\mat K_{rx}r-\vec x)\), ill.\ \(\mat K_r=\mat K_{ru}+\mat K\mat K_{rx}\).
+\end{fontos}
+\noindent\textbf{Értelmezés:} \(\mat K_{rx}r_0\) az alapjelhez tartozó \emph{állandósult állapot}, \(\mat K_{ru}r_0\) az ehhez szükséges
+\emph{állandósult beavatkozó jel}; a \(\mat K\) csak az állapothibára hat, ami állandósult állapotban nulla.
+Az inverzhez \(m=p\) kell (annyi bemenet, ahány kimenet).\sajatjel{}
+A két kompenzáció konstans alapjelre ugyanazt a szabályozót adja; a független előnye, hogy \(\mat K\) újratervezésekor
+\(\mat K_{rx},\mat K_{ru}\) nem változik.
+
+\paragraph{Példa (GY10 1.).} \(\mat A=\begin{bmatrix}0&1\\-8&-6\end{bmatrix}\), \(\mat B=\begin{bmatrix}0\\1\end{bmatrix}\), \(\mat C=[1\ \ 1]\), pólusok \(-1,-2\):
+\(\mat K=[-6\ \ -3]\), a függő kompenzáció \(\mat K_r=2\) (\ref{sec:t6}.\ tétel).
+\[
+\begin{bmatrix}0&1&0\\-8&-6&1\\1&1&0\end{bmatrix}\begin{bmatrix}K_{rx,1}\\K_{rx,2}\\K_{ru}\end{bmatrix}=\begin{bmatrix}0\\0\\1\end{bmatrix}
+\ \Rightarrow\ K_{rx,2}=0,\quad K_{rx,1}=1,\quad K_{ru}=8K_{rx,1}+6K_{rx,2}=8 .
+\]
+(Kézzel gyorsabb soronként megoldani, mint invertálni -- GY10 3.\ o.)
+\textbf{Ellenőrzés}: \(\mat K_r=K_{ru}+\mat K\mat K_{rx}=8+[-6\ \ -3]\begin{bmatrix}1\\0\end{bmatrix}=2\) \checkmark.
+Értelmezés: \(r_0=1\)-re \(\vec x(\infty)=[1\ \ 0]\T\), \(y(\infty)=1\), \(u(\infty)=8\) (valóban \(\dot x_2=-8+8=0\)).\sajatjel
+\forras{zh2 diák 18--23.; EA9 2--6.\ o.; GY10 1--5.\ o.; 10.\ gyakorló feladat.}

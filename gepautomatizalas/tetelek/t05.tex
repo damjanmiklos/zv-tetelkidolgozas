@@ -1,0 +1,154 @@
+% =====================================================================
+%  5. TÉTEL – Állapotgép, állapotátmenet létradiagramban, léptetőlánc relékkel
+% =====================================================================
+\clearpage
+\section{Állapotgép, állapotátmenet létradiagramban, léptetőlánc}
+\label{sec:t5}
+\markboth{5.\ Állapotgép, léptetőlánc}{}
+
+\begin{tetelszoveg}
+\textbf{5.} Állapotgép fogalma. Állapotátmenet sémája létradiagramban. Léptetőlánc megvalósítása relés kapcsolással.
+\end{tetelszoveg}
+
+\begin{vazlat}
+\begin{enumerate}[leftmargin=*]
+  \item Állapot, állapotváltozó; az állapotgép fogalma és jellemzői; megadása gráffal / táblázattal
+        (LED-es példa). (4 perc)
+  \item Példa: csomagemelés A+B+A--B-- (út-lépés diagram, állapotgép modell); miért kell állapot-memória
+        (csomagemelés II.). (4 perc)
+  \item Állapotátmenet általános sémája létradiagramban: kiinduló állapot ÉS feltétel \(\to\) R(kiinduló),
+        S(cél). (2 perc)
+  \item Léptetőlánc relékkel: átmenet-relék (\(L_k\)) és állapot-relék (\(ST_k\)) öntartással, egyenletek,
+        a csomagemelés kapcsolása. (5 perc)
+\end{enumerate}
+\end{vazlat}
+
+% ---------------------------------------------------------------------
+\subsection{Állapot és állapotgép}
+% ---------------------------------------------------------------------
+\begin{itemize}
+  \item \textbf{Állapot}: memória jellegű rendszerekben a \emph{múlt összesített hatása}. Bármely pillanatban a
+        kimenet (a rendszer viselkedése) az adott pillanatbeli állapot és bemenőjel ismeretében egyértelműen
+        meghatározható (\textbf{kimeneti egyenlet}).
+  \item \textbf{Állapotváltozó}: az állapot egyértelmű leírására szolgál; általában egy tároló elemhez kapcsolódik.
+        Digitális rendszerben logikai változó, amely egy-egy \emph{esemény} (bemenetváltozás) hatására
+        \emph{ugrásszerűen} változik. A szekvenciális hálózatok tipikusan diszkrét állapotú rendszerek
+        (\ref{sec:t3}.\ tétel).
+\end{itemize}
+\begin{fontos}[Állapotgép (state machine)]
+Olyan gép (program), amely a bemenetei hatására \textbf{véges számú belső állapot} között lépked. Minden
+\emph{bemenet--állapot} párhoz \textbf{egy és csakis egy} következő állapot tartozik; mindig pontosan egy
+állapotban van, és attól függően reagál az eseményekre. Jellemzői:
+\begin{itemize}[nosep]
+  \item az állapotok véges halmaza, ezek egyike a \textbf{kiindulási állapot};
+  \item a bemenő és a kimenő adatok véges halmaza;
+  \item az \textbf{állapotátmenetek} -- az átmenet a pillanatnyi állapot és a bemenetek függvénye;
+  \item a kimenetek előállításának szabályai (a pillanatnyi állapot és a bemenetek függvénye).
+\end{itemize}
+Megadása \textbf{állapotátmeneti gráffal} vagy \textbf{állapotátmeneti táblázattal}. Az állapotgép minden feladatot
+\emph{szekvenciális hálózatként} modellez.
+\end{fontos}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{img/d181_led.png}
+\caption{Állapotgép példa: egy nyomógombbal (SW) be-ki kapcsolt LED (dia 181). Állapotátmeneti táblázat és gráf;
+az átmenet az SW lenyomásakor (\(SW=1\)) a LED-et ellentétesre váltja. Két állapot kell, különben a lenyomva
+tartott gomb a LED-et folyamatosan villogtatná.\sajatjel{}}
+\label{fig:t5_led}
+\end{figure}
+
+\paragraph{Példa: csomagemelés I.} Az \textbf{A} henger felemeli a csomagot, a \textbf{B} henger áttolja a felső
+szállítószalagra; ütem: \textbf{A+ B+ A-- B--}. Végálláskapcsolók: \(S1/S2\) (A hátsó/első), \(S3/S4\) (B
+hátsó/első). Kettős működésű hengerek kétoldalt vezérelt (bistabil) szelepekkel: \(YA+\), \(YA-\), \(YB+\), \(YB-\).
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.46\textwidth]{img/d183_csomag.png}
+\caption{Csomagemelés I.: elrendezés és út-lépés diagram (dia 183).}
+\label{fig:t5_csomag}
+\end{figure}
+Itt minden lépés más érzékelő-kombinációnál indul, ezért \textbf{kombinációs} hálózattal is megoldható
+(dia 185): \(YA+=\text{START}\cdot S3\), \(YB+=S2\), \(YA-=S4\), \(YB-=S1\). Az állapotgép modellben az
+állapotokat a hengerhelyzetek adják: \((A-B-)=(S1\,S3)\), \((A+B-)=(S2\,S3)\), \((A+B+)=(S2\,S4)\),
+\((A-B+)=(S1\,S4)\):
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{img/d186_graf.png}
+\caption{Csomagemelés I.\ -- állapotgép modell (dia 186). Az önhurkok (pl.\ \(S2=0\)) jelzik, hogy amíg a feltétel
+nem teljesül, az állapot megmarad.}
+\label{fig:t5_graf}
+\end{figure}
+
+\paragraph{Csomagemelés II.: A+ B+ B-- A--.} Itt az \((A+B-)=(S2\,S3)\) érzékelő-kombináció \textbf{kétszer}
+fordul elő (a 2.\ és a 4.\ lépés előtt), de utána mást kell tenni (\(B+\), illetve \(A-\)). A bemenetek alapján
+tehát nem dönthető el a teendő -- \textbf{szekvenciális hálózat} kell, amely tárolja, hol tart a folyamat
+(állapot-memória). Ezt valósítja meg a léptetőlánc.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.42\textwidth]{img/d190_cs2.png}
+\caption{Csomagemelés II.\ állapotgép modellje: a *-gal jelölt két állapot azonos érzékelő-képet ad (dia 190).}
+\label{fig:t5_cs2}
+\end{figure}
+
+% ---------------------------------------------------------------------
+\subsection{Az állapotátmenet sémája létradiagramban}
+% ---------------------------------------------------------------------
+\begin{minipage}[c]{0.44\textwidth}
+\centering\includegraphics[width=\linewidth]{img/d187_sema.png}\\[-1mm]
+{\footnotesize Az állapotátmenet általános sémája (dia 187)}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\textwidth}
+Minden állapothoz egy \textbf{tárolót} (bitet, relét) rendelünk; egyszerre csak egy aktív.
+Egy átmenet egy létra-sor (rung):
+\begin{itemize}[nosep]
+  \item feltétel: \textbf{kiinduló állapot} \emph{ÉS} \textbf{átmenet feltétele} (soros érintkezők);
+  \item ha teljesül: a kiinduló állapot tárolóját \textbf{törli} \((R)\), a cél állapotét \textbf{beírja} \((S)\).
+\end{itemize}
+Így minden átmenet egy sor, a gráf éleiből mechanikusan felírható. A kimeneteket az állapotbitekből
+képezzük (pl.\ \(YB+=\) \(\langle A+B+\rangle\) állapot).
+\end{minipage}
+
+% ---------------------------------------------------------------------
+\subsection{Léptetőlánc megvalósítása relés kapcsolással}
+% ---------------------------------------------------------------------
+\textbf{Léptetőlánc}: lefutó (szekvenciális) vezérlés, amelynek lépései (állapotai) láncszerűen követik egymást;
+mindig csak egy lépés aktív, a következő lépés \emph{csak az előző aktív állapotából} és a léptetési feltétel
+teljesülésekor indulhat. Relével a Set/Reset tárolót \textbf{öntartó (memória) kapcsolás} helyettesíti
+(\ref{sec:t3}.\ tétel, törlő-domináns R-S tároló). A dián minden lépéshez két relé tartozik:
+\begin{figure}[H]
+\centering
+\input{figs/t5_lanc.tex}
+\caption{A léptetőlánc \(k\)-adik lépése létradiagramban (a dia 188 kapcsolásának általánosítása).
+\(L_k\) -- \emph{átmenet} relé, \(ST_k\) -- \emph{állapot} relé, \(S_k\) -- a léptetési feltétel érzékelője.}
+\label{fig:t5_lanc}
+\end{figure}
+
+\begin{fontos}[A csomagemelés I.\ léptetőlánca (dia 188)]
+Érzékelő-relék: \(R_i=S_i\) (\(i=1..4\)). Egyenletek:
+\[
+\begin{aligned}
+L_1&=\text{START}\cdot R1\cdot R3, & L_2&=ST_1\cdot R2, & L_3&=ST_2\cdot R4, & L_4&=ST_3\cdot R1,\\
+ST_1&=(L_1+ST_1)\nem{L_2}, & ST_2&=(L_2+ST_2)\nem{L_3}, & ST_3&=(L_3+ST_3)\nem{L_4}, &
+ST_4&=(L_4+ST_4)\nem{L_1},
+\end{aligned}
+\]
+kimenetek: \(YA+=ST_1,\ YB+=ST_2,\ YA-=ST_3,\ YB-=ST_4\). Az \(L_1\) (alaphelyzet \((S1\,S3)\) + START) törli az
+utolsó lépést, így a lánc körbezárul.
+\end{fontos}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\textwidth]{img/d188_lanc.png}
+\caption{Csomagemelés I.\ relés léptetőlánca (dia 188). Felül: érzékelő-relék (1--8) és a szelepek tekercsei
+állapot-relé érintkezőkkel (9--12); alul: átmenet-relék \(L1..L4\) (13--16) és öntartó állapot-relék
+\(ST1..ST4\) (17--28). A piros keretek a 2.\ lépés útját emelik ki: \(S2\) érzékelő-relé \(\to\) \(L2=ST1\cdot R2\) \(\to\)
+\(ST1\) törlése (\(\nem{L2}\)), \(ST2\) beírása és öntartása \(\to\) \(YB+\). A csomagemelés II.\ (dia 191) ugyanilyen felépítésű, csak a feltételek és
+a kimenetek sorrendje más -- az ismétlődő érzékelő-kép itt már nem okoz gondot.}
+\label{fig:t5_rele}
+\end{figure}
+\textbf{Tulajdonságok:} a lánc \emph{önellenőrző} -- ha egy mozgás elakad, a következő feltétel nem teljesül, a
+lánc megáll (folyamatvezérelt, \ref{sec:t4}.\ tétel); egyszerre csak egy lépés aktív, mert a következő lépés
+törli az előzőt. A laborban az A+B+A--B-- ciklust elektropneumatikusan, kidomináns öntartó START/STOP körrel
+valósítottuk meg.
+
+\forras{dia 174--191 (állapot, állapotgép, LED-es példa, pneumatikus henger, csomagemelés I--II, állapotátmenet
+sémája, relés léptetőlánc); labor 2/d.}

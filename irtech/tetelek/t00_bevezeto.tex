@@ -1,0 +1,39 @@
+% =====================================================================
+%  Bevezető: jelölések, források
+% =====================================================================
+\section*{Jelölések és források}
+\addcontentsline{toc}{section}{Jelölések és források}
+
+\paragraph{Jelölések} (a tárgy diáinak jelölését követve):
+\begin{center}\small
+\begin{tabular}{@{}p{2.6cm}p{4.9cm}p{2.3cm}p{5.4cm}@{}}
+\toprule
+\(r,\ R(s)\) & alapjel (referencia) & \(\Wc\) & szabályozó átviteli függvénye\\
+\(e,\ E(s)\) & hibajel (rendelkező jel) & \(\Wp\) & szakasz (plant) átviteli függvénye\\
+\(u,\ U(s)\) & beavatkozó jel & \(\Wv\) & visszacsatoló tag (érzékelő)\\
+\(y,\ Y(s)\) & szabályozott jellemző & \(\Wo=\Wc\Wp\Wv\) & hurok (felnyitott kör) átviteli fv.\\
+\(d,\ D(s)\) & zavarás (\(D_i\) bemeneti, \(D_o\) kimeneti) & \(\Wcl\) & zárt kör átviteli függvénye\\
+\(n,\ N(s)\) & (mérési) zaj & \(\eps(t),\ \delta(t)\) & egységugrás, Dirac-impulzus\\
+\(\vec x,\ \mat A,\mat B,\mat C,\mat D\) & állapotvektor, állapottér-mátrixok & \(\mat K\) & állapot-visszacsatolási mátrix\\
+\(\tilde{\mat A}=\mat A-\mat B\mat K\) & visszacsatolt (zárt) rendszermátrix & \(\mat K_r\) (\(\mat K_{rx},\mat K_{ru}\)) & alapjelkompenzáció\\
+\(\mat A_c,\mat B_c,\mat C_c\) & irányíthatósági kanonikus alak & \(\mat T\) & hasonlósági transzformáció\\
+\(\Mc,\ \Mo\) & irányíthatósági / megfigyelhetőségi mátrix & \(\mat L\), \(\hat{\vec x}\) & megfigyelő erősítése, becsült állapot\\
+\(\mat A_d,\mat B_d,\mat C_d\) & diszkrét idejű (ZOH) modell & \(\mat K_d,\ \mat K_{rd}\) & diszkrét idejű megfelelők\\
+\(\vec x[k]=\vec x(kT)\) & \(k\)-adik minta & \(T\ (T_s)\) & mintavételi idő (9--10.\ tétel)\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Források} (minden a \texttt{5 semester/irtech/class materials} mappából):
+\begin{itemize}
+  \item \textbf{EA1--EA12}: kézírásos előadásjegyzetek (\emph{az EA11 hiányzik} az anyagok közül);
+  \item \textbf{zh1 / zh2 diák}: \texttt{BMRI\_2025\_zh1.pdf} (1--6.\ előadás) és \texttt{BMRI\_2025\_zh2.pdf} (7--10.\ előadás);
+  \item \textbf{GY1--GY11}: kézírásos gyakorlati jegyzetek; \textbf{Gyakorló feladat 1--10};
+  \item \textbf{Labor 1--7} (a 7.\ a mintavételes szabályozásról szól); \textbf{Képletek-ZH1/ZH2} képletlapok.
+\end{itemize}
+
+\begin{megj}[A tételsorokról]
+A dokumentum a záróvizsga hivatalos, 10 tételes listáját (ZVEGEMIBMIE) követi, a tételek szövegét szó szerint
+idézve. A tárgy saját 2025-ös szóbeli tételsora (\texttt{szóbeli tételsor-2025.pdf}) 14 tételes és más bontású
+(pl.\ külön tétel a szimmetrikus optimum, a szeparációs elv). Ebből a jegyzetből csak az
+került be, amit a ZV-tételek szövege kér.
+\end{megj}

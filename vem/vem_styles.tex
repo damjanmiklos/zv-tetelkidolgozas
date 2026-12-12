@@ -1,0 +1,46 @@
+% =====================================================================
+%  Közös stílusok: a fődokumentum ÉS az egyedi ábra-tesztek is ezt használják
+% =====================================================================
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,shapes.misc,
+  decorations.markings,decorations.pathreplacing,fit,backgrounds,babel,patterns,matrix}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{/pgf/number format/use comma}
+
+% ---------- Színek ----------
+\definecolor{bmeblue}{RGB}{0,62,120}
+\definecolor{tealc}{RGB}{0,128,128}
+\definecolor{sajatc}{RGB}{205,95,0}
+\definecolor{fontosc}{RGB}{0,120,60}
+\definecolor{megjc}{RGB}{110,110,110}
+\definecolor{plotA}{RGB}{0,90,181}
+\definecolor{plotB}{RGB}{220,50,32}
+\definecolor{plotC}{RGB}{0,150,70}
+\definecolor{plotD}{RGB}{160,80,200}
+
+% ---------- Jelölések (a diák jelölését követve) ----------
+% mátrix: kétszer aláhúzott félkövér (diák: \underline{\underline{K}}), vektor: egyszer aláhúzott
+\newcommand{\mx}[1]{\underline{\underline{\mathbf{#1}}}}
+\newcommand{\vc}[1]{\underline{\mathbf{#1}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\T}{^{\mathsf{T}}}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\divg}{div}
+
+% ---------- TikZ stílusok ----------
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  node/.style={circle, draw, thick, fill=white, inner sep=1pt, minimum size=4.5mm, font=\footnotesize},
+  elemnum/.style={draw, rectangle, inner sep=1.5pt, font=\footnotesize},
+  dof/.style={->, thick, blue!70!black},
+  force/.style={->, very thick, red!80!black},
+  bar/.style={line width=2.2pt},
+  dim/.style={<->, thin},
+  lbl/.style={font=\small},
+  slbl/.style={font=\scriptsize},
+}
+% Kivágott dia-kép: \dia[szélesség]{fájl}
+\newcommand{\dia}[2][0.45\textwidth]{\includegraphics[width=#1]{#2}}
